@@ -24,11 +24,11 @@ export const Hero = () => {
 
       <div className="relative w-full">
         {/* Hero Image - positioned in background */}
-        <div className="absolute w-full top-4 md:top-16 left-0 right-0 h-full z-0 opacity-60 flex items-center">
+        <div className="absolute w-full top-4 md:top-0 md:bottom-0 left-0 right-0 h-full z-0 opacity-60 flex items-center justify-center overflow-hidden">
           <img
             src={heroImage}
             alt="Amichevoli Developer di Quartiere - Developers teaching coding in schools"
-            className="w-full h-full md:h-auto object-cover md:object-contain mix-blend-multiply md:scale-110"
+            className="min-w-full min-h-[70%] md:w-full md:h-auto object-cover md:object-contain mix-blend-multiply  md:scale-110"
           />
         </div>
 
@@ -43,7 +43,7 @@ export const Hero = () => {
               <img
                 src={logoImage}
                 alt="ADQ - Amichevoli Developer di Quartiere"
-                className="w-[80%] md:w-[80%] h-auto rotate-[-20deg]"
+                className="w-[90%] md:w-[80%] h-auto rotate-[-20deg]"
               />
             </div>
 
@@ -51,7 +51,7 @@ export const Hero = () => {
             <div className="relative  w-full">
               {/* Main title text - single line, italic, slanted */}
               <h1
-                className="relative inline-block font-comic text-3xl  xl:text-7xl text-white uppercase tracking-wide md:tracking-tight italic px-8 py-6 md:-mt-12"
+                className="relative inline-block font-comic text-3xl  xl:text-7xl text-white uppercase tracking-wide md:tracking-tight italic px-8 pt-0 py-6 md:-mt-12"
                 style={{
                   textShadow: "4px 4px 0px rgba(0, 0, 0, 1)",
                   rotate: "-2deg",
@@ -60,7 +60,7 @@ export const Hero = () => {
               >
                 {/* Red trapezoid shape behind text - positioned relative to text */}
                 <span
-                  className="absolute left-1/2 -translate-x-1/2 top-16 md:top-16 -translate-y-1/2 w-[90%] md:w-full h-[80%] bg-gradient-to-r from-red-600 to-red-700 -z-10"
+                  className="absolute left-1/2 -translate-x-1/2 top-10 md:top-16 -translate-y-1/2 w-[90%] md:w-full h-[80%] bg-gradient-to-r from-red-600 to-red-700 -z-10"
                   style={{
                     clipPath: "polygon(2% 0%, 98% 0%, 100% 100%, 0% 100%)",
                     transform: "translateX(-50%) translateY(-50%)",
@@ -73,7 +73,7 @@ export const Hero = () => {
             <Button
               onClick={scrollToContact}
               size="lg"
-              className="comic-border comic-shadow-lg bg-accent hover:bg-accent/90 text-black font-comic text-xl md:text-3xl md:px-12 py-4 md:py-8 uppercase transform hover:scale-105 transition-all border-black mt-12 flex items-center justify-center mx-auto"
+              className="comic-border comic-shadow-lg bg-accent hover:bg-accent/90 text-black font-comic text-xl md:text-3xl md:px-12 py-4 md:py-8 uppercase transform hover:scale-105 transition-all border-black mt-4 md:mt-12 flex items-center justify-center mx-auto"
             >
               Scopri di più
               <ArrowDown className="ml-3 w-8 h-8" />
