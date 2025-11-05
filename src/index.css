@@ -8,44 +8,56 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Comic Book Color System */
-    --background: 45 100% 98%;
-    --foreground: 220 40% 10%;
+    /* RAW Magazine Color System - Vibrant and Bold */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 40% 10%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 40% 10%;
+    --popover-foreground: 0 0% 10%;
 
-    /* Comic Red - Bold and heroic */
-    --primary: 0 85% 55%;
+    /* Hot Pink/Magenta - Hero vibrant */
+    --primary: 340 95% 50%;
     --primary-foreground: 0 0% 100%;
 
-    /* Comic Blue - Dynamic */
-    --secondary: 215 85% 50%;
+    /* Electric Blue - Navy sections */
+    --secondary: 210 100% 25%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Comic Yellow - Pop accent */
-    --accent: 48 100% 50%;
-    --accent-foreground: 220 40% 10%;
+    /* Vibrant Yellow - Bold accent */
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 10%;
 
-    --muted: 45 20% 95%;
-    --muted-foreground: 220 20% 40%;
+    /* Green/Teal - Alternative sections */
+    --teal: 165 70% 45%;
+    --teal-foreground: 0 0% 100%;
+
+    /* Pure Red - Awards/highlights */
+    --red: 355 85% 50%;
+    --red-foreground: 0 0% 100%;
+
+    /* Pure Black - Product showcase */
+    --black: 0 0% 8%;
+    --black-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
 
     --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 40% 20%;
-    --input: 220 40% 95%;
-    --ring: 0 85% 55%;
+    --border: 0 0% 20%;
+    --input: 0 0% 95%;
+    --ring: 340 95% 50%;
 
-    --radius: 0.25rem;
+    --radius: 0rem;
 
-    /* Comic Book Effects */
-    --comic-shadow: 0 4px 0 hsl(220 40% 10%);
-    --comic-shadow-lg: 0 6px 0 hsl(220 40% 10%);
-    
+    /* Comic Book Effects - Stronger shadows for RAW style */
+    --comic-shadow: 0 6px 0 hsl(0 0% 0%);
+    --comic-shadow-lg: 0 8px 0 hsl(0 0% 0%);
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -111,9 +123,9 @@ All colors MUST be HSL.
 }
 
 @layer components {
-  /* Comic book effects */
+  /* Comic book effects - RAW Magazine style */
   .comic-border {
-    @apply border-4 border-foreground;
+    @apply border-[6px] border-black;
   }
 
   .comic-shadow {
@@ -128,13 +140,173 @@ All colors MUST be HSL.
     @apply comic-border comic-shadow bg-card p-6 relative;
   }
 
+  /* RAW Magazine specific styles */
+  .raw-section-pink {
+    background: linear-gradient(135deg, hsl(340, 95%, 50%) 0%, hsl(330, 85%, 45%) 100%);
+  }
+
+  .raw-section-yellow {
+    background: hsl(45, 100%, 51%);
+  }
+
+  .raw-section-black {
+    background: hsl(0, 0%, 8%);
+  }
+
+  .raw-section-teal {
+    background: linear-gradient(135deg, hsl(165, 70%, 45%) 0%, hsl(175, 65%, 40%) 100%);
+  }
+
+  .raw-section-red {
+    background: linear-gradient(135deg, hsl(355, 85%, 50%) 0%, hsl(345, 80%, 45%) 100%);
+  }
+
+  .raw-section-blue {
+    background: linear-gradient(135deg, hsl(210, 100%, 25%) 0%, hsl(215, 95%, 30%) 100%);
+  }
+
   .halftone-bg {
-    background-image: radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px);
-    background-size: 8px 8px;
-    opacity: 0.1;
+    background-image: radial-gradient(circle, hsl(var(--foreground)) 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+    opacity: 0.15;
+  }
+
+  .halftone-yellow {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.2) 2px, transparent 2px);
+    background-size: 14px 14px;
   }
 
   .action-lines {
     background: linear-gradient(45deg, transparent 40%, hsl(var(--foreground) / 0.1) 40%, hsl(var(--foreground) / 0.1) 60%, transparent 60%);
+  }
+
+  /* Diagonal stripe pattern */
+  .diagonal-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.1) 10px,
+      rgba(0, 0, 0, 0.1) 20px
+    );
+  }
+
+  /* Starburst effect */
+  .starburst {
+    position: relative;
+    background:
+      radial-gradient(ellipse farthest-corner at 45% 45%, transparent 0%, transparent 60%, rgba(0, 0, 0, 0.1) 100%),
+      conic-gradient(from 0deg,
+        hsl(45, 100%, 51%) 0deg 15deg,
+        hsl(45, 100%, 60%) 15deg 30deg,
+        hsl(45, 100%, 51%) 30deg 45deg,
+        hsl(45, 100%, 60%) 45deg 60deg,
+        hsl(45, 100%, 51%) 60deg 75deg,
+        hsl(45, 100%, 60%) 75deg 90deg,
+        hsl(45, 100%, 51%) 90deg 105deg,
+        hsl(45, 100%, 60%) 105deg 120deg,
+        hsl(45, 100%, 51%) 120deg 135deg,
+        hsl(45, 100%, 60%) 135deg 150deg,
+        hsl(45, 100%, 51%) 150deg 165deg,
+        hsl(45, 100%, 60%) 165deg 180deg,
+        hsl(45, 100%, 51%) 180deg 195deg,
+        hsl(45, 100%, 60%) 195deg 210deg,
+        hsl(45, 100%, 51%) 210deg 225deg,
+        hsl(45, 100%, 60%) 225deg 240deg,
+        hsl(45, 100%, 51%) 240deg 255deg,
+        hsl(45, 100%, 60%) 255deg 270deg,
+        hsl(45, 100%, 51%) 270deg 285deg,
+        hsl(45, 100%, 60%) 285deg 300deg,
+        hsl(45, 100%, 51%) 300deg 315deg,
+        hsl(45, 100%, 60%) 315deg 330deg,
+        hsl(45, 100%, 51%) 330deg 345deg,
+        hsl(45, 100%, 60%) 345deg 360deg
+      );
+  }
+
+  /* Comic burst shape - speech bubble/explosion style */
+  .comic-burst {
+    position: relative;
+    background: white;
+    clip-path: polygon(
+      50% 0%,
+      61% 5%,
+      75% 2%,
+      84% 11%,
+      95% 8%,
+      98% 18%,
+      100% 30%,
+      98% 42%,
+      100% 55%,
+      95% 65%,
+      98% 77%,
+      89% 85%,
+      85% 95%,
+      75% 92%,
+      65% 98%,
+      50% 100%,
+      35% 98%,
+      25% 92%,
+      15% 95%,
+      11% 85%,
+      2% 77%,
+      5% 65%,
+      0% 55%,
+      2% 42%,
+      0% 30%,
+      2% 18%,
+      5% 8%,
+      16% 11%,
+      25% 2%,
+      39% 5%
+    );
+  }
+
+  /* Comic burst with shadow - black outline effect */
+  .comic-burst-shadow {
+    position: relative;
+  }
+
+  .comic-burst-shadow::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    background: black;
+    clip-path: polygon(
+      50% 0%,
+      61% 5%,
+      75% 2%,
+      84% 11%,
+      95% 8%,
+      98% 18%,
+      100% 30%,
+      98% 42%,
+      100% 55%,
+      95% 65%,
+      98% 77%,
+      89% 85%,
+      85% 95%,
+      75% 92%,
+      65% 98%,
+      50% 100%,
+      35% 98%,
+      25% 92%,
+      15% 95%,
+      11% 85%,
+      2% 77%,
+      5% 65%,
+      0% 55%,
+      2% 42%,
+      0% 30%,
+      2% 18%,
+      5% 8%,
+      16% 11%,
+      25% 2%,
+      39% 5%
+    );
+    z-index: -1;
   }
 }

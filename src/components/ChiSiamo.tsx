@@ -1,71 +1,87 @@
 import { Heart, Lightbulb, Gift } from "lucide-react";
-import { Button } from "./ui/button";
 
 export const ChiSiamo = () => {
-  const values = [
-    {
-      icon: Heart,
-      title: "Impatto Reale",
-      description: "Developer che vogliono avere un impatto concreto sulla prossima generazione di programmatori.",
-      color: "bg-primary",
-    },
-    {
-      icon: Lightbulb,
-      title: "Divulgazione Tecnica",
-      description: "Condividiamo conoscenza e esperienze del mondo tech in modo accessibile e pratico.",
-      color: "bg-secondary",
-    },
-    {
-      icon: Gift,
-      title: "100% Gratuito",
-      description: "No profit, no costi. Solo passione per l'insegnamento e la tecnologia.",
-      color: "bg-accent",
-    },
-  ];
-
   return (
-    <section className="py-20 px-4 relative overflow-hidden">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="font-comic text-5xl md:text-6xl text-primary uppercase mb-4 transform -skew-x-3">
-            Chi Siamo
+    <section id="chi-siamo" className="relative overflow-hidden  py-24 px-4">
+      {/* Halftone pattern overlay */}
+      <div className="absolute inset-0 top-8 w-72 h-64 halftone-yellow pointer-events-none" />
+
+      <div className="container mx-auto max-w-7xl relative z-10">
+        {/* Editorial-style header */}
+        <div className="mb-16">
+          <h2 className="font-comic text-6xl md:text-8xl text-black uppercase mb-6 leading-tight transform -skew-x-2">
+            CHI SIAMO
           </h2>
-          <div className="w-32 h-2 bg-accent mx-auto transform rotate-1" />
+          <div className="h-3 bg-black w-48 transform -rotate-1" />
         </div>
+        <p className="text-black text-xl md:text-2xl py-8 pb-16">
+          Siamo un'associazione di{" "}
+          <span className="font-comic text-blue-600 text-3xl">
+            sviluppatori
+          </span>{" "}
+          appassionati di tecnologia e innovazione. Crediamo nel potere del{" "}
+          <span className="font-comic text-3xl text-[#E91E63]">coding</span> e
+          dell'intelligenza artificiale per trasformare il futuro, e siamo qui
+          per condividerlo con le nuove generazioni.
+        </p>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          {values.map((value, index) => (
-            <div
-              key={index}
-              className="comic-panel transform hover:-rotate-1 transition-all duration-300 hover:scale-105"
-            >
-              <div className={`${value.color} w-16 h-16 rounded-full flex items-center justify-center mb-4 comic-shadow mx-auto`}>
-                <value.icon className="w-8 h-8 text-white" />
+        {/* Main content grid - editorial style */}
+        <div className="grid md:grid-cols-3 gap-12 items-start">
+          <div className=" text-black comic-border comic-shadow p-6 border-black transform -rotate-1">
+            <div className="flex items-start gap-4">
+              <Heart className="w-12 h-12 flex-shrink-0 text-red-500" />
+              <div>
+                <h3 className="font-comic tracking-wide text-3xl uppercase mb-2">
+                  IMPATTO REALE
+                </h3>
+                <p className="text-lg">
+                  Developer che vogliono avere un impatto concreto sulla
+                  prossima generazione.
+                </p>
               </div>
-              <h3 className="font-comic text-2xl mb-3 uppercase text-center">
-                {value.title}
-              </h3>
-              <p className="text-muted-foreground text-center leading-relaxed">
-                {value.description}
-              </p>
             </div>
-          ))}
+          </div>
+
+          {/* Value 2 - Blue */}
+          <div className=" text-black comic-border comic-shadow p-6 border-black transform rotate-1">
+            <div className="flex items-start gap-4">
+              <Lightbulb className="w-12 h-12 flex-shrink-0 text-blue-500" />
+              <div>
+                <h3 className="font-comic text-3xl tracking-wide uppercase mb-2">
+                  DIVULGAZIONE
+                </h3>
+                <p className="text-lg">
+                  Condividiamo tech knowledge in modo accessibile. No BS. Just
+                  code.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Value 3 - Black */}
+          <div className=" text-black comic-border comic-shadow p-6 border-black transform -rotate-1">
+            <div className="flex items-start gap-4">
+              <Gift className="w-12 h-12 flex-shrink-0 text-green-500" />
+              <div>
+                <h3 className="font-comic text-3xl tracking-wide uppercase mb-2">
+                  NO PROFIT
+                </h3>
+                <p className="text-lg">
+                  Zero profit. Zero costi. Solo passione per l'insegnamento e la
+                  tecnologia.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="text-center">
-          <Button
-            variant="outline"
-            className="comic-border comic-shadow hover:bg-primary hover:text-primary-foreground transition-all font-bold uppercase"
-            asChild
-          >
-            <a href="#manifesto">Leggi il nostro manifesto</a>
-          </Button>
-        </div>
+        {/* Bottom tagline
+        <div className="mt-16 text-center">
+          <p className="font-comic text-4xl md:text-5xl text-black uppercase transform skew-x-2">
+            Join our movement. Seriously.
+          </p>
+        </div> */}
       </div>
-
-      {/* Decorative halftone */}
-      <div className="absolute top-0 right-0 w-64 h-64 halftone-bg opacity-30 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 halftone-bg opacity-30 pointer-events-none" />
     </section>
   );
 };
