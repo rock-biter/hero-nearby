@@ -1,5 +1,8 @@
 import { Calendar, Clock, Sparkles, Smartphone, Globe } from "lucide-react";
 
+import ai from "@/assets/ai.png";
+import app from "@/assets/app.png";
+import react from "@/assets/react.png";
 export const Workshops = () => {
   const oneDayWorkshops = [
     {
@@ -27,7 +30,7 @@ export const Workshops = () => {
   const threeDayWorkshops = [
     {
       title: "AI Deep Dive",
-      logo: "/src/assets/ai.png",
+      logo: ai,
       icon: Sparkles,
       days: [
         "Cos'è e come funziona - Pericoli e etica",
@@ -37,7 +40,7 @@ export const Workshops = () => {
     },
     {
       title: "Creare un'App Mobile",
-      logo: "/src/assets/app.png",
+      logo: app,
       icon: Smartphone,
       days: [
         "Introduzione e setup ambiente di sviluppo",
@@ -47,7 +50,7 @@ export const Workshops = () => {
     },
     {
       title: "Sviluppo Web con React",
-      logo: "/src/assets/react.png",
+      logo: react,
       icon: Globe,
       days: [
         "Introduzione a React e setup",

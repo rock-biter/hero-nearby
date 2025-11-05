@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
-
+import logoImage from "@/assets/logo.png";
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -27,11 +27,7 @@ export const Navigation = () => {
             onClick={() => scrollToSection("home")}
             className="hover:scale-110 transition-transform"
           >
-            <img
-              src="/src/assets/logo.png"
-              alt="Logo"
-              className="h-12 md:h-20 w-auto"
-            />
+            <img src={logoImage} alt="Logo" className="h-12 md:h-20 w-auto" />
           </button>
 
           {/* Desktop Menu - Bold RAW style buttons */}
