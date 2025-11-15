@@ -1,62 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bebas+Neue&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
 All colors MUST be HSL.
+Metro/City Map Style - Clean, Modern, Accessible
 */
 
 @layer base {
   :root {
-    /* RAW Magazine Color System - Vibrant and Bold */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 10%;
+    /* Metro Map Color System - Inspired by subway/transit maps */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 0 0% 15%;
 
-    /* Hot Pink/Magenta - Hero vibrant */
-    --primary: 340 95% 50%;
+    /* Metro Red Line - Primary action */
+    --primary: 0 85% 55%;
     --primary-foreground: 0 0% 100%;
 
-    /* Electric Blue - Navy sections */
-    --secondary: 210 100% 25%;
+    /* Metro Blue Line - Secondary/Info */
+    --secondary: 210 90% 50%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Vibrant Yellow - Bold accent */
-    --accent: 45 100% 51%;
-    --accent-foreground: 0 0% 10%;
+    /* Metro Yellow Line - Accent/Warning */
+    --accent: 48 95% 55%;
+    --accent-foreground: 0 0% 15%;
 
-    /* Green/Teal - Alternative sections */
-    --teal: 165 70% 45%;
-    --teal-foreground: 0 0% 100%;
+    /* Metro Green Line - Success */
+    --green: 142 70% 45%;
+    --green-foreground: 0 0% 100%;
 
-    /* Pure Red - Awards/highlights */
-    --red: 355 85% 50%;
-    --red-foreground: 0 0% 100%;
+    /* Metro Orange Line - Alternative */
+    --orange: 25 95% 53%;
+    --orange-foreground: 0 0% 100%;
 
-    /* Pure Black - Product showcase */
-    --black: 0 0% 8%;
-    --black-foreground: 0 0% 100%;
+    /* Metro Purple Line - Creative */
+    --purple: 270 70% 55%;
+    --purple-foreground: 0 0% 100%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
 
     --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%;
+    --border: 0 0% 85%;
     --input: 0 0% 95%;
-    --ring: 340 95% 50%;
+    --ring: 0 85% 55%;
 
-    --radius: 0rem;
+    --radius: 0.5rem;
 
-    /* Comic Book Effects - Stronger shadows for RAW style */
-    --comic-shadow: 0 6px 0 hsl(0 0% 0%);
-    --comic-shadow-lg: 0 8px 0 hsl(0 0% 0%);
+    /* Metro Line Shadows - Subtle depth */
+    --metro-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --metro-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -69,34 +71,34 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 40% 10%;
-    --foreground: 45 100% 98%;
+    --background: 220 20% 12%;
+    --foreground: 0 0% 95%;
 
-    --card: 220 35% 15%;
-    --card-foreground: 45 100% 98%;
+    --card: 220 20% 15%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 220 35% 15%;
-    --popover-foreground: 45 100% 98%;
+    --popover: 220 20% 15%;
+    --popover-foreground: 0 0% 95%;
 
     --primary: 0 85% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 85% 55%;
+    --secondary: 210 90% 55%;
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 48 100% 55%;
-    --accent-foreground: 220 40% 10%;
+    --accent: 48 95% 60%;
+    --accent-foreground: 220 20% 12%;
 
-    --muted: 220 35% 20%;
-    --muted-foreground: 45 20% 70%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 0 0% 60%;
 
     --destructive: 0 85% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 45 20% 30%;
-    --input: 220 35% 20%;
+    --border: 220 20% 25%;
+    --input: 220 20% 20%;
     --ring: 0 85% 60%;
-    
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -113,200 +115,371 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold;
   }
 }
 
 @layer components {
-  /* Comic book effects - RAW Magazine style */
-  .comic-border {
-    @apply border-[6px] border-black;
+  /* Metro/Map UI Components */
+  .metro-card {
+    @apply bg-card rounded-lg p-6 relative;
+    box-shadow: var(--metro-shadow);
+    border: 2px solid hsl(var(--border));
   }
 
-  .comic-shadow {
-    box-shadow: var(--comic-shadow);
+  .metro-card:hover {
+    box-shadow: var(--metro-shadow-lg);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
   }
 
-  .comic-shadow-lg {
-    box-shadow: var(--comic-shadow-lg);
+  .metro-station {
+    @apply relative flex items-center gap-4 p-4 rounded-lg bg-card;
+    border: 2px solid hsl(var(--border));
   }
 
-  .comic-panel {
-    @apply comic-border comic-shadow bg-card p-6 relative;
-  }
-
-  /* RAW Magazine specific styles */
-  .raw-section-pink {
-    background: linear-gradient(135deg, hsl(340, 95%, 50%) 0%, hsl(330, 85%, 45%) 100%);
-  }
-
-  .raw-section-yellow {
-    background: hsl(45, 100%, 51%);
-  }
-
-  .raw-section-black {
-    background: hsl(0, 0%, 8%);
-  }
-
-  .raw-section-teal {
-    background: linear-gradient(135deg, hsl(165, 70%, 45%) 0%, hsl(175, 65%, 40%) 100%);
-  }
-
-  .raw-section-red {
-    background: linear-gradient(135deg, hsl(355, 85%, 50%) 0%, hsl(345, 80%, 45%) 100%);
-  }
-
-  .raw-section-blue {
-    background: linear-gradient(135deg, hsl(210, 100%, 25%) 0%, hsl(215, 95%, 30%) 100%);
-  }
-
-  .halftone-bg {
-    background-image: radial-gradient(circle, hsl(var(--foreground)) 1.5px, transparent 1.5px);
-    background-size: 12px 12px;
-    opacity: 0.15;
-  }
-
-  .halftone-yellow {
-    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.2) 2px, transparent 2px);
-    background-size: 14px 14px;
-  }
-
-  .action-lines {
-    background: linear-gradient(45deg, transparent 40%, hsl(var(--foreground) / 0.1) 40%, hsl(var(--foreground) / 0.1) 60%, transparent 60%);
-  }
-
-  /* Diagonal stripe pattern */
-  .diagonal-stripes {
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 10px,
-      rgba(0, 0, 0, 0.1) 10px,
-      rgba(0, 0, 0, 0.1) 20px
-    );
-  }
-
-  /* Starburst effect */
-  .starburst {
-    position: relative;
-    background:
-      radial-gradient(ellipse farthest-corner at 45% 45%, transparent 0%, transparent 60%, rgba(0, 0, 0, 0.1) 100%),
-      conic-gradient(from 0deg,
-        hsl(45, 100%, 51%) 0deg 15deg,
-        hsl(45, 100%, 60%) 15deg 30deg,
-        hsl(45, 100%, 51%) 30deg 45deg,
-        hsl(45, 100%, 60%) 45deg 60deg,
-        hsl(45, 100%, 51%) 60deg 75deg,
-        hsl(45, 100%, 60%) 75deg 90deg,
-        hsl(45, 100%, 51%) 90deg 105deg,
-        hsl(45, 100%, 60%) 105deg 120deg,
-        hsl(45, 100%, 51%) 120deg 135deg,
-        hsl(45, 100%, 60%) 135deg 150deg,
-        hsl(45, 100%, 51%) 150deg 165deg,
-        hsl(45, 100%, 60%) 165deg 180deg,
-        hsl(45, 100%, 51%) 180deg 195deg,
-        hsl(45, 100%, 60%) 195deg 210deg,
-        hsl(45, 100%, 51%) 210deg 225deg,
-        hsl(45, 100%, 60%) 225deg 240deg,
-        hsl(45, 100%, 51%) 240deg 255deg,
-        hsl(45, 100%, 60%) 255deg 270deg,
-        hsl(45, 100%, 51%) 270deg 285deg,
-        hsl(45, 100%, 60%) 285deg 300deg,
-        hsl(45, 100%, 51%) 300deg 315deg,
-        hsl(45, 100%, 60%) 315deg 330deg,
-        hsl(45, 100%, 51%) 330deg 345deg,
-        hsl(45, 100%, 60%) 345deg 360deg
-      );
-  }
-
-  /* Comic burst shape - speech bubble/explosion style */
-  .comic-burst {
-    position: relative;
-    background: white;
-    clip-path: polygon(
-      50% 0%,
-      61% 5%,
-      75% 2%,
-      84% 11%,
-      95% 8%,
-      98% 18%,
-      100% 30%,
-      98% 42%,
-      100% 55%,
-      95% 65%,
-      98% 77%,
-      89% 85%,
-      85% 95%,
-      75% 92%,
-      65% 98%,
-      50% 100%,
-      35% 98%,
-      25% 92%,
-      15% 95%,
-      11% 85%,
-      2% 77%,
-      5% 65%,
-      0% 55%,
-      2% 42%,
-      0% 30%,
-      2% 18%,
-      5% 8%,
-      16% 11%,
-      25% 2%,
-      39% 5%
-    );
-  }
-
-  /* Comic burst with shadow - black outline effect */
-  .comic-burst-shadow {
-    position: relative;
-  }
-
-  .comic-burst-shadow::before {
-    content: '';
+  .metro-station::before {
+    content: "";
     position: absolute;
-    top: -8px;
-    left: -8px;
-    right: -8px;
-    bottom: -8px;
-    background: black;
-    clip-path: polygon(
-      50% 0%,
-      61% 5%,
-      75% 2%,
-      84% 11%,
-      95% 8%,
-      98% 18%,
-      100% 30%,
-      98% 42%,
-      100% 55%,
-      95% 65%,
-      98% 77%,
-      89% 85%,
-      85% 95%,
-      75% 92%,
-      65% 98%,
-      50% 100%,
-      35% 98%,
-      25% 92%,
-      15% 95%,
-      11% 85%,
-      2% 77%,
-      5% 65%,
-      0% 55%,
-      2% 42%,
-      0% 30%,
-      2% 18%,
-      5% 8%,
-      16% 11%,
-      25% 2%,
-      39% 5%
-    );
-    z-index: -1;
+    left: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 4px solid hsl(var(--primary));
+    background: white;
   }
+
+  /* Metro Line Colors */
+  .metro-line-red {
+    background: linear-gradient(
+      135deg,
+      hsl(0, 85%, 55%) 0%,
+      hsl(0, 75%, 50%) 100%
+    );
+  }
+
+  .metro-line-blue {
+    background: linear-gradient(
+      135deg,
+      hsl(210, 90%, 50%) 0%,
+      hsl(210, 80%, 45%) 100%
+    );
+  }
+
+  .metro-line-yellow {
+    background: linear-gradient(
+      135deg,
+      hsl(48, 95%, 55%) 0%,
+      hsl(48, 85%, 50%) 100%
+    );
+  }
+
+  .metro-line-green {
+    background: linear-gradient(
+      135deg,
+      hsl(142, 70%, 45%) 0%,
+      hsl(142, 60%, 40%) 100%
+    );
+  }
+
+  .metro-line-orange {
+    background: linear-gradient(
+      135deg,
+      hsl(25, 95%, 53%) 0%,
+      hsl(25, 85%, 48%) 100%
+    );
+  }
+
+  .metro-line-purple {
+    background: linear-gradient(
+      135deg,
+      hsl(270, 70%, 55%) 0%,
+      hsl(270, 60%, 50%) 100%
+    );
+  }
+
+  /* Grid pattern like city map */
+  .city-grid {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--border)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Dotted line pattern like metro connections */
+  .metro-dots {
+    background-image: radial-gradient(
+      circle,
+      hsl(var(--border)) 2px,
+      transparent 2px
+    );
+    background-size: 20px 20px;
+    opacity: 0.5;
+  }
+
+  /* Station marker badge */
+  .station-badge {
+    @apply inline-flex items-center justify-center rounded-full font-bold text-sm;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Connection line visual */
+  .connection-line {
+    position: relative;
+  }
+
+  .connection-line::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: hsl(var(--border));
+  }
+
+  /* Route/path indicator */
+  .metro-route {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .metro-route::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: hsl(var(--primary));
+    border-radius: 2px;
+  }
+
+  /* Stop indicator dots */
+  .route-stop {
+    position: relative;
+  }
+
+  .route-stop::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid hsl(var(--primary));
+  }
+
+  /* Neighborhood/district sections */
+  .district-section {
+    @apply relative p-8 rounded-2xl;
+    border: 3px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .district-section::before {
+    content: attr(data-district);
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    padding: 4px 16px;
+    background: hsl(var(--background));
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+.pixel-corners,
+.pixel-corners--wrapper {
+  clip-path: polygon(
+    0px calc(100% - 40px),
+    8px calc(100% - 40px),
+    8px calc(100% - 24px),
+    16px calc(100% - 24px),
+    16px calc(100% - 16px),
+    24px calc(100% - 16px),
+    24px calc(100% - 8px),
+    40px calc(100% - 8px),
+    40px 100%,
+    calc(100% - 40px) 100%,
+    calc(100% - 40px) calc(100% - 8px),
+    calc(100% - 24px) calc(100% - 8px),
+    calc(100% - 24px) calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 24px),
+    calc(100% - 8px) calc(100% - 24px),
+    calc(100% - 8px) calc(100% - 40px),
+    100% calc(100% - 40px),
+    100% 40px,
+    calc(100% - 8px) 40px,
+    calc(100% - 8px) 24px,
+    calc(100% - 16px) 24px,
+    calc(100% - 16px) 16px,
+    calc(100% - 24px) 16px,
+    calc(100% - 24px) 8px,
+    calc(100% - 40px) 8px,
+    calc(100% - 40px) 0px,
+    40px 0px,
+    40px 8px,
+    24px 8px,
+    24px 16px,
+    16px 16px,
+    16px 24px,
+    8px 24px,
+    8px 40px,
+    0px 40px
+  );
+  position: relative;
+}
+.pixel-corners {
+  border: 8px solid transparent;
+}
+.pixel-corners--wrapper {
+  width: fit-content;
+  height: fit-content;
+}
+.pixel-corners--wrapper .pixel-corners {
+  display: block;
+  clip-path: polygon(
+    8px 40px,
+    16px 40px,
+    16px 24px,
+    24px 24px,
+    24px 16px,
+    40px 16px,
+    40px 8px,
+    calc(100% - 40px) 8px,
+    calc(100% - 40px) 16px,
+    calc(100% - 24px) 16px,
+    calc(100% - 24px) 24px,
+    calc(100% - 16px) 24px,
+    calc(100% - 16px) 40px,
+    calc(100% - 8px) 40px,
+    calc(100% - 8px) calc(100% - 40px),
+    calc(100% - 16px) calc(100% - 40px),
+    calc(100% - 16px) calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 16px),
+    calc(100% - 40px) calc(100% - 16px),
+    calc(100% - 40px) calc(100% - 8px),
+    40px calc(100% - 8px),
+    40px calc(100% - 16px),
+    24px calc(100% - 16px),
+    24px calc(100% - 24px),
+    16px calc(100% - 24px),
+    16px calc(100% - 40px),
+    8px calc(100% - 40px)
+  );
+}
+.pixel-corners::after,
+.pixel-corners--wrapper::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(
+    0px calc(100% - 40px),
+    8px calc(100% - 40px),
+    8px calc(100% - 24px),
+    16px calc(100% - 24px),
+    16px calc(100% - 16px),
+    24px calc(100% - 16px),
+    24px calc(100% - 8px),
+    40px calc(100% - 8px),
+    40px 100%,
+    calc(100% - 40px) 100%,
+    calc(100% - 40px) calc(100% - 8px),
+    calc(100% - 24px) calc(100% - 8px),
+    calc(100% - 24px) calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 24px),
+    calc(100% - 8px) calc(100% - 24px),
+    calc(100% - 8px) calc(100% - 40px),
+    100% calc(100% - 40px),
+    100% 40px,
+    calc(100% - 8px) 40px,
+    calc(100% - 8px) 24px,
+    calc(100% - 16px) 24px,
+    calc(100% - 16px) 16px,
+    calc(100% - 24px) 16px,
+    calc(100% - 24px) 8px,
+    calc(100% - 40px) 8px,
+    calc(100% - 40px) 0px,
+    40px 0px,
+    40px 8px,
+    24px 8px,
+    24px 16px,
+    16px 16px,
+    16px 24px,
+    8px 24px,
+    8px 40px,
+    0px 40px,
+    0px 50%,
+    8px 50%,
+    8px 40px,
+    16px 40px,
+    16px 24px,
+    24px 24px,
+    24px 16px,
+    40px 16px,
+    40px 8px,
+    calc(100% - 40px) 8px,
+    calc(100% - 40px) 16px,
+    calc(100% - 24px) 16px,
+    calc(100% - 24px) 24px,
+    calc(100% - 16px) 24px,
+    calc(100% - 16px) 40px,
+    calc(100% - 8px) 40px,
+    calc(100% - 8px) calc(100% - 40px),
+    calc(100% - 16px) calc(100% - 40px),
+    calc(100% - 16px) calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 16px),
+    calc(100% - 40px) calc(100% - 16px),
+    calc(100% - 40px) calc(100% - 8px),
+    40px calc(100% - 8px),
+    40px calc(100% - 16px),
+    24px calc(100% - 16px),
+    24px calc(100% - 24px),
+    16px calc(100% - 24px),
+    16px calc(100% - 40px),
+    8px calc(100% - 40px),
+    8px 50%,
+    0px 50%
+  );
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  display: block;
+  pointer-events: none;
+}
+.pixel-corners::after {
+  margin: -8px;
 }

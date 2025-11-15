@@ -1,85 +1,93 @@
-import heroImage from "@/assets/hero-comic4.png";
-import logoImage from "@/assets/logo.png";
-import { Button } from "./ui/button";
-import { ArrowDown } from "lucide-react";
 import { Navigation } from "./Navigation";
+// import { MetroMap } from "./MetroMap";
+import { Map } from "./Map";
+import MatrixCard from "./smoothui/matrix-card";
 
 export const Hero = () => {
-  const scrollToContact = () => {
-    document.getElementById("contatti")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       id="home"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[100vh] flex items-center justify-center overflow-hidden to-muted bg-[#cfebfb]"
     >
       <Navigation />
-      {/* Diagonal action lines */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-1 h-full bg-white transform -rotate-45 origin-top" />
-        <div className="absolute top-0 right-1/4 w-1 h-full bg-white transform rotate-45 origin-top" />
-        <div className="absolute top-0 left-1/2 w-2 h-full bg-white/50 transform -rotate-12 origin-top" />
+
+      {/* Matrix Card Overlay
+      <div className="absolute inset-0 pointer-events-none bg-white">
+        <MatrixCard
+          className="!h-full !max-w-none !w-full !rounded-none !border-0 !bg-transparent"
+          fontSize={24}
+          chars="01{}<>[]();,.DEVS"
+        />
+      </div> */}
+
+      {/* Map background */}
+      <div className="absolute bottom-0 left-0 right-0 flex items-end justify-center pointer-events-none overflow-hidden opacity-100">
+        <Map />
       </div>
 
-      <div className="relative w-full">
-        {/* Hero Image - positioned in background */}
-        <div className="absolute w-full top-4 md:top-0 md:bottom-0 left-0 right-0 h-full z-0 opacity-60 flex items-center justify-center overflow-hidden">
-          <img
-            src={heroImage}
-            alt="Amichevoli Developer di Quartiere - Developers teaching coding in schools"
-            className="min-w-full min-h-[70%] md:w-full md:h-auto object-cover md:object-contain mix-blend-multiply  md:scale-110"
-          />
+      {/* Metro Map background - commented out */}
+      {/* <div className="absolute inset-0 flex items-start justify-center pointer-events-none overflow-hidden opacity-80">
+        <div className="w-full h-full flex items-center opacity-70">
+          <MetroMap />
+        </div>
+        x
+      </div> */}
+
+      {/* Metro Station Signs */}
+      {/* <div className="w-full max-w-full mx-auto space-y-8">
+        <div className="metro-line-red w-full py-8 md:py-6 flex flex-col justify-center border-y-8 border-black relative shadow-2xl">
+          <h1 className="font-display text-4xl md:text-6xl lg:text-8xl text-white uppercase leading-none relative z-10 px-4 text-center">
+            DEVELOPERS DI QUARTIERE
+          </h1>
+          <h2 className="font-display text-2xl md:text-4xl text-white uppercase leading-none relative z-10 px-4 text-center">
+            DIVULGAZIONE TECH SUL TERRITORIO
+          </h2>
+        </div>
+ */}
+
+      {/* badges */}
+      <div className="">
+        <h1 className="font-display text-6xl md:text-6xl lg:text-9xl text-black uppercase leading-none relative z-10 px-4 text-center">
+          DEVELOPERS DI QUARTIERE
+        </h1>
+        <p className=" text-lg md:text-4xl  text-black  leading-none relative z-10 px-4 text-center pb-8 uppercase">
+          divulgazione tech sul territorio
+        </p>
+        <div className=" w-full py-2 md:py-4x flex justify-center items-center gap-4 md:gap-16  relative">
+          <h2 className="font-display text-lg md:text-4xl  text-black uppercase leading-none relative z-10 px-2 md:px-6 text-center metro-line-red py-2 rounded-full border-4 border-white ">
+            WORKSHOP
+          </h2>
+
+          <h2 className="font-display text-lg md:text-4xl  text-black uppercase leading-none relative z-10 px-2 md:px-6 text-center metro-line-yellow py-2 rounded-full border-4 border-white ">
+            CODING & AI
+          </h2>
+
+          <h2 className="font-display text-lg md:text-4xl  text-black uppercase leading-none relative z-10 px-2 md:px-6 text-center metro-line-green py-2 rounded-full border-4 border-white ">
+            NO PROFIT
+          </h2>
         </div>
 
-        {/* Black transparent overlay */}
-        <div className="absolute inset-0 z-[1] bg-black/10" />
-
-        {/* Content */}
-        <div className="relative z-10  mx-auto md:px-4 text-center py-32 pt-48">
-          <div className="mx-auto">
-            {/* Logo with comic burst style */}
-            <div className="max-w-3xl mx-auto transform rotate-6 flex justify-center">
-              <img
-                src={logoImage}
-                alt="ADQ - Amichevoli Developer di Quartiere"
-                className="w-[90%] md:w-[80%] h-auto rotate-[-20deg]"
-              />
+        {/* Animated Pixel Arrow */}
+        <a
+          href="#chi-siamo"
+          className="flex justify-center mt-8 md:mt-8 animate-bounce "
+        >
+          <div className="relative w-16 h-16 md:w-24 md:h-24 p-8">
+            {/* Pixel Arrow Down */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="flex flex-col items-center gap-0">
+                {/* Arrow shaft */}
+                <div className="w-2 h-4 md:w-3  bg-white"></div>
+                {/* Arrow head - pixel style */}
+                <div className="flex flex-col items-center">
+                  <div className="w-6 h-2 md:w-7 md:h-2 bg-white"></div>
+                  <div className="w-4 h-2 md:w-5 md:h-2 bg-white"></div>
+                  <div className="w-2 h-2 md:w-3 md:h-2 bg-white"></div>
+                </div>
+              </div>
             </div>
-
-            {/* Single line title with red trapezoid behind - RAW Magazine style */}
-            <div className="relative  w-full">
-              {/* Main title text - single line, italic, slanted */}
-              <h1
-                className="relative inline-block font-comic text-3xl  xl:text-7xl text-white uppercase tracking-wide md:tracking-tight italic px-8 pt-0 py-6 md:-mt-12"
-                style={{
-                  textShadow: "4px 4px 0px rgba(0, 0, 0, 1)",
-                  rotate: "-2deg",
-                  letterSpacing: "0.09em",
-                }}
-              >
-                {/* Red trapezoid shape behind text - positioned relative to text */}
-                <span
-                  className="absolute left-1/2 -translate-x-1/2 top-10 md:top-16 -translate-y-1/2 w-[90%] md:w-full h-[80%] bg-gradient-to-r from-red-600 to-red-700 -z-10"
-                  style={{
-                    clipPath: "polygon(2% 0%, 98% 0%, 100% 100%, 0% 100%)",
-                    transform: "translateX(-50%) translateY(-50%)",
-                  }}
-                />
-                AMICHEVOLI DEVELOPERS DI QUARTIERE
-              </h1>
-            </div>
-
-            <Button
-              onClick={scrollToContact}
-              size="lg"
-              className="comic-border comic-shadow-lg bg-accent hover:bg-accent/90 text-black font-comic text-xl md:text-3xl md:px-12 py-4 md:py-8 uppercase transform hover:scale-105 transition-all border-black mt-4 md:mt-12 flex items-center justify-center mx-auto"
-            >
-              Scopri di più
-              <ArrowDown className="ml-3 w-8 h-8" />
-            </Button>
           </div>
-        </div>
+        </a>
       </div>
     </section>
   );
