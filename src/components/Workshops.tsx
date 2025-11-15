@@ -13,19 +13,19 @@ export const Workshops = () => {
       line: "metro-line-purple",
     },
     {
-      title: "Imparare con l'AI",
+      title: "Studiare con l'AI",
       description:
         "Strumenti e tecniche per sfruttare l'AI come supporto nello studio e nell'apprendimento.",
       line: "metro-line-blue",
     },
     {
-      title: "Lavorare da Programmatore",
+      title: "Lavorare da Developer",
       description:
         "Strumenti, contratti, freelancing: tutto quello che serve sapere per iniziare.",
       line: "metro-line-orange",
     },
     {
-      title: "Il Programmatore nel 2025",
+      title: "FARE Il DEVELOPER nel 2025",
       description:
         "Come lavora un developer oggi: metodologie, team, tecnologie e prospettive future.",
       line: "metro-line-green",
@@ -115,7 +115,7 @@ export const Workshops = () => {
             <div className="inline-flex items-center gap-3 bg-accent text-foreground px-6 py-4 border-4 border-black mb-8">
               <Clock className="w-8 h-8" strokeWidth={3} />
               <h3 className="font-display text-3xl md:text-4xl uppercase tracking-tight font-black">
-                WORKSHOP DI UN GIORNO
+                1 GIORNO
               </h3>
             </div>
 
@@ -123,33 +123,24 @@ export const Workshops = () => {
               {oneDayWorkshops.map((workshop, index) => (
                 <div
                   key={index}
-                  className="bg-background border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform"
+                  className="bg-background grid grid-rows-2  border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform"
                 >
-                  <h4 className="font-display text-xl md:text-2xl mb-3 text-foreground font-black uppercase">
+                  <p className=" text-xl self-center md:text-2xl mb-3 text-foreground font-black uppercase">
                     {workshop.title}
-                  </h4>
+                  </p>
                   <p className="text-sm text-foreground/90 leading-relaxed font-semibold">
                     {workshop.description}
                   </p>
-                  <div className="mt-4 pt-4 border-t-2 border-black flex items-center gap-2">
-                    <Clock
-                      className="w-4 h-4 text-foreground"
-                      strokeWidth={3}
-                    />
-                    <span className="text-xs text-foreground font-bold">
-                      1 giornata
-                    </span>
-                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-3 bg-primary text-white px-6 py-4 border-4 border-black mb-8">
+            <div className="inline-flex items-center gap-3 bg-red-600/90 text-white px-6 py-4 border-4 border-black mb-8">
               <Calendar className="w-8 h-8" strokeWidth={3} />
-              <h3 className="font-display text-3xl md:text-4xl uppercase tracking-tight font-black">
-                WORKSHOP DI 3 GIORNATE
+              <h3 className="font-display text-3xl md:text-4xl uppercase font-black">
+                3 GIORNI
               </h3>
             </div>
 
@@ -177,7 +168,7 @@ export const Workshops = () => {
                         key={dayIndex}
                         className="border-l-4 border-black pl-4 py-2"
                       >
-                        <div className="font-black text-sm text-foreground mb-1 uppercase">
+                        <div className="font-black  text-foreground mb-1 uppercase">
                           Giorno {dayIndex + 1}
                         </div>
                         <p className="text-sm text-foreground/90 leading-relaxed font-semibold">
