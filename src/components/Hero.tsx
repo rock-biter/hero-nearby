@@ -1,7 +1,8 @@
 import { Navigation } from "./Navigation";
 // import { MetroMap } from "./MetroMap";
-import { Map } from "./Map";
+// import { Map } from "./Map";
 import MatrixCard from "./smoothui/matrix-card";
+import heroVideo from "../assets/hero2.mp4";
 
 export const Hero = () => {
   return (
@@ -20,10 +21,16 @@ export const Hero = () => {
         />
       </div> */}
 
-      {/* Map background */}
-      <div className="absolute bottom-0 left-0 right-0 flex items-end justify-center pointer-events-none overflow-hidden opacity-100">
-        <Map />
-      </div>
+      {/* Video background */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      >
+        <source src={heroVideo} type="video/mp4" />
+      </video>
 
       {/* Metro Map background - commented out */}
       {/* <div className="absolute inset-0 flex items-start justify-center pointer-events-none overflow-hidden opacity-80">
@@ -53,7 +60,7 @@ export const Hero = () => {
         <p className=" text-lg md:text-4xl  text-black  leading-none relative z-10 px-4 text-center pb-8 uppercase">
           divulgazione tech sul territorio
         </p>
-        <div className=" w-full py-2 md:py-4x flex justify-center items-center gap-4 md:gap-16  relative">
+        <div className="hidden w-full py-2 md:py-4x flex justify-center items-center gap-4 md:gap-16  relative">
           <h2 className="font-display text-lg md:text-4xl  text-black uppercase leading-none relative z-10 px-2 md:px-6 text-center metro-line-red py-2 rounded-full border-4 border-white ">
             WORKSHOP
           </h2>
