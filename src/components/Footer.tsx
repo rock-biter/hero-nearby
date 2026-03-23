@@ -33,28 +33,28 @@ export const Footer = () => {
           {/* Navigation links - metro stops style */}
           <div className="flex justify-center gap-4 md:gap-8 flex-wrap mb-8">
             <a
-              href="#home"
+              href="/#home"
               className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
               <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Home
             </a>
             <a
-              href="#chi-siamo"
+              href="/#chi-siamo"
               className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
               <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Chi Siamo
             </a>
             <a
-              href="#workshop"
+              href="/#workshop"
               className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
               <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Workshop
             </a>
             <a
-              href="#contatti"
+              href="/#contatti"
               className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
               <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
