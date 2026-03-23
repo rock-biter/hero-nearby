@@ -1,3 +1,5 @@
+import logoImage from "/logo.jpeg";
+
 export const Footer = () => {
   return (
     <footer className="py-16 px-4 bg-foreground text-white relative overflow-hidden">
@@ -18,9 +20,11 @@ export const Footer = () => {
             />
           </div>
 
-          <h3 className="font-pixel text-xl md:text-2xl mb-2 uppercase tracking-tight">
-            Informatici di Quartiere
-          </h3>
+          <img
+            src={logoImage}
+            alt="Informatici di Quartiere"
+            className="h-16 md:h-20 mx-auto mb-2 object-contain"
+          />
           <p className="text-white/80 mb-8 text-lg">
             Portiamo le competenze digitali fuori dalla nostra bolla, per un
             impatto concreto sul territorio.

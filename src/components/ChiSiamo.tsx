@@ -73,7 +73,7 @@ export const ChiSiamo = () => {
         </p>
 
         {/* Main content - brutal pixel style */}
-        <div className="grid md:grid-cols-3 gap-8 items-start">
+        <div className="grid md:grid-cols-3 gap-8">
           {stations.map((station, index) => (
             <div
               key={index}
