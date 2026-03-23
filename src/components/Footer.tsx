@@ -26,8 +26,8 @@ export const Footer = () => {
             className="h-16 md:h-20 mx-auto mb-2 object-contain"
           />
           <p className="text-white/80 mb-8 text-lg">
-            Portiamo le competenze digitali fuori dalla nostra bolla, per un
-            impatto concreto sul territorio.
+            Portiamo le competenze digitali dove servono, per un impatto
+            concreto sul territorio.
           </p>
 
           {/* Navigation links - metro stops style */}
@@ -102,8 +102,8 @@ export const Footer = () => {
           {/* Bottom copyright */}
           <div className="pt-8 border-t border-white/20">
             <p className="text-sm text-white/60">
-              © {new Date().getFullYear()} Informatici di Quartiere. Con passione
-              per l'educazione tech.
+              © {new Date().getFullYear()} Informatici di Quartiere. Con
+              passione per l'educazione tech.
             </p>
           </div>
         </div>

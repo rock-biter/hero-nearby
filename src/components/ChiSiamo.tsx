@@ -60,7 +60,7 @@ export const ChiSiamo = () => {
             DEVELOPERS
           </span>
           , sistemisti e professionisti tech.
-          <br /> Portiamo le competenze digitali fuori dalla nostra bolla per un{" "}
+          <br /> Portiamo le competenze digitali dove servono, per un{" "}
           <span className="font-display text-3xl text-primary bg-primary/10 px-2 py-1 ">
             IMPATTO
           </span>{" "}
