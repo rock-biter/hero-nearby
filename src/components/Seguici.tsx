@@ -1,5 +1,7 @@
 import { Mail } from "lucide-react";
 import { Button } from "./ui/button";
+import { PixelCharacter } from "./characters/PixelCharacter";
+import { characters } from "./characters/spriteData";
 
 export const Seguici = () => {
   return (
@@ -9,7 +11,7 @@ export const Seguici = () => {
         <div className="mb-16">
           <div className="inline-flex items-center gap-4 mb-6">
             <div
-              className="w-6 h-6 bg-secondary border-4 border-black"
+              className="w-6 h-6 bg-green-700 border-4 border-black"
               style={{ imageRendering: "pixelated" }}
             />
             <h2
@@ -19,7 +21,7 @@ export const Seguici = () => {
               SEGUICI
             </h2>
           </div>
-          <div className="h-2 bg-secondary w-32 border-2 border-black" />
+          <div className="h-2 bg-green-700 w-32 border-2 border-black" />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
@@ -30,7 +32,7 @@ export const Seguici = () => {
         {/* Cards grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {/* Newsletter Card */}
-          <div className="bg-white border-4 border-black p-8 md:p-10 flex flex-col gap-6 hover:translate-x-1 hover:translate-y-1 transition-transform">
+          <div className="bg-white border-4 border-black p-8 md:p-10 flex flex-col gap-6">
             <div className="inline-flex items-center gap-3 text-black">
               <Mail className="w-7 h-7 md:w-10 md:h-10" strokeWidth={3} />
               <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
@@ -42,15 +44,15 @@ export const Seguici = () => {
               per riceverli via email o leggili direttamente online.
             </p>
             <Button
-              className="mt-auto bg-black hover:translate-x-1 hover:translate-y-1 text-white font-display text-xl px-8 py-6 border-4 border-black w-fit transition-all uppercase font-black"
-              size="lg"
+              variant="comicGreen"
+              size="comic"
+              className="mt-auto"
               asChild
             >
               <a
                 href="https://informaticidiquartiere.substack.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2"
               >
                 <Mail className="w-5 h-5" strokeWidth={3} />
                 Iscriviti
@@ -59,7 +61,7 @@ export const Seguici = () => {
           </div>
 
           {/* YouTube Card */}
-          <div className="bg-white border-4 border-black p-8 md:p-10 flex flex-col gap-6 hover:translate-x-1 hover:translate-y-1 transition-transform">
+          <div className="bg-white relative border-4 border-black p-8 md:p-10 flex flex-col gap-6">
             <div className="inline-flex items-center gap-3 text-black">
               <svg
                 className="w-7 h-7 md:w-10 md:h-10"
@@ -75,20 +77,35 @@ export const Seguici = () => {
             <p className="text-lg font-bold text-foreground">
               Video dal territorio, workshop, riflessioni sul digitale.
             </p>
-            <Button
-              className="mt-auto bg-red-600/90 hover:translate-x-1 hover:translate-y-1 text-white font-display text-xl px-8 py-6 border-4 border-black w-fit transition-all uppercase font-black"
-              size="lg"
-              asChild
-            >
+            <Button variant="comicGreen" size="comic" className="mt-auto" asChild>
               <a
                 href="https://www.youtube.com/@informaticidiquartiere"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2"
               >
                 Vai al canale
               </a>
             </Button>
+            <div
+              className="absolute z-10 hidden md:block"
+              style={{
+                right: `0`,
+                bottom: "0",
+                transform: `translate(-10%, calc(-${characters["blondeLaptop"].seatLine}% + ${25}px))`,
+              }}
+            >
+              <PixelCharacter characterId="blondeLaptop" flipped={false} />
+            </div>
+            <div
+              className="absolute z-10 block md:hidden"
+              style={{
+                right: `0`,
+                bottom: "0",
+                transform: `translate(-10%, calc(-${characters["blondeLaptop"].seatLine}% + ${21}px))`,
+              }}
+            >
+              <PixelCharacter characterId="blondeLaptop" flipped={false} />
+            </div>
           </div>
         </div>
       </div>

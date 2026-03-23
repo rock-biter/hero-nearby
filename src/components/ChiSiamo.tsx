@@ -1,37 +1,32 @@
-import { Heart, Lightbulb, Gift, type LucideIcon } from "lucide-react";
+import impattoImg from "@/assets/impatto.jpg";
+import divulgazioneImg from "@/assets/divulgazione.jpg";
+import noprofitImg from "@/assets/noprofit.jpg";
+import { Button } from "./ui/button";
 
 interface Station {
-  icon: LucideIcon;
+  image: string;
   title: string;
   description: string;
-  bgColor: string;
-  textColor: string;
 }
 
 const stations: Station[] = [
   {
-    icon: Heart,
+    image: impattoImg,
     title: "IMPATTO REALE",
     description:
       "Competenze tecnologiche concrete portate nel territorio e nelle comunità locali.",
-    bgColor: "bg-primary",
-    textColor: "text-white",
   },
   {
-    icon: Lightbulb,
+    image: divulgazioneImg,
     title: "DIVULGAZIONE",
     description:
       "Spieghiamo la tecnologia in modo accessibile a tutti, senza paroloni tecnici.",
-    bgColor: "bg-secondary",
-    textColor: "text-white",
   },
   {
-    icon: Gift,
+    image: noprofitImg,
     title: "NO PROFIT",
     description:
       "Tutto quello che entra finanzia le attività e la crescita del progetto.",
-    bgColor: "bg-accent",
-    textColor: "text-black",
   },
 ];
 
@@ -77,14 +72,20 @@ export const ChiSiamo = () => {
           {stations.map((station, index) => (
             <div
               key={index}
-              className={`${station.bgColor} ${station.textColor} border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform`}
+              className="border-4 border-black bg-white  transition-transform"
             >
-              <div className="flex flex-col items-center gap-4">
-                <station.icon className="w-16 h-16" strokeWidth={3} />
-                <h3 className="font-display text-2xl md:text-4xl uppercase font-black text-center">
+              <div className="overflow-hidden">
+                <img
+                  src={station.image}
+                  alt={station.title}
+                  className="w-full h-48 md:h-56 object-cover"
+                />
+              </div>
+              <div className="p-6 bg-white">
+                <h3 className="font-display text-2xl md:text-3xl uppercase font-black text-foreground">
                   {station.title}
                 </h3>
-                <p className="text-sm font-normal leading-relaxed text-center">
+                <p className="text-sm text-muted-foreground leading-relaxed mt-2">
                   {station.description}
                 </p>
               </div>
@@ -94,12 +95,9 @@ export const ChiSiamo = () => {
 
         {/* CTA Button */}
         <div className="mt-16 flex justify-center">
-          <a
-            href="/manifesto"
-            className="font-display text-xl md:text-2xl uppercase bg-primary text-white px-8 py-4 border-4 border-black hover:translate-x-1 hover:translate-y-1 transition-transform font-black"
-          >
-            Leggi il nostro manifesto
-          </a>
+          <Button variant="comic" size="comic" asChild>
+            <a href="/manifesto">Leggi il nostro manifesto</a>
+          </Button>
         </div>
       </div>
     </section>

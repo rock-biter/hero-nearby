@@ -141,12 +141,6 @@ Metro/City Map Style - Clean, Modern, Accessible
     border: 2px solid hsl(var(--border));
   }
 
-  .metro-card:hover {
-    box-shadow: var(--metro-shadow-lg);
-    transform: translateY(-2px);
-    transition: all 0.3s ease;
-  }
-
   .metro-station {
     @apply relative flex items-center gap-4 p-4 rounded-lg bg-card;
     border: 2px solid hsl(var(--border));

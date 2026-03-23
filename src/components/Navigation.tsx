@@ -29,9 +29,9 @@ export const Navigation = () => {
   };
 
   const menuItems = [
-    { label: "CHI SIAMO", id: "chi-siamo", color: "bg-secondary" },
-    { label: "WORKSHOP", id: "workshop", color: "bg-accent" },
-    { label: "CONTATTI", id: "contatti", color: "bg-primary" },
+    { label: "CHI SIAMO", id: "chi-siamo", color: "rgb(239, 68, 68)" },
+    { label: "WORKSHOP", id: "workshop", color: "rgb(234, 179, 8)" },
+    { label: "CONTATTI", id: "contatti", color: "rgb(59, 130, 246)" },
   ];
 
   return (
@@ -71,7 +71,8 @@ export const Navigation = () => {
                 className="group relative px-6 py-3 font-display text-3xl uppercase hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
               >
                 <div
-                  className={`absolute bottom-0 left-0 right-0 h-1 ${item.color} opacity-0 group-hover:opacity-100 transition-opacity`}
+                  className="absolute bottom-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ backgroundColor: item.color }}
                 />
                 <span className="relative z-10">{item.label}</span>
               </button>
@@ -100,7 +101,8 @@ export const Navigation = () => {
                   className="relative text-left px-6 py-4 font-display text-sm uppercase hover:bg-muted border-2 border-transparent hover:border-foreground transition-all overflow-hidden"
                 >
                   <div
-                    className={`absolute left-0 top-0 bottom-0 w-1 ${item.color}`}
+                    className="absolute left-0 top-0 bottom-0 w-1"
+                    style={{ backgroundColor: item.color }}
                   />
                   <span className="pl-4">{item.label}</span>
                 </button>

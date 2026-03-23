@@ -11,11 +11,39 @@ const Index = () => {
     <main className="min-h-screen relative">
       <Hero />
       <ChiSiamo />
-      <SectionDivider className="bg-muted" />
+      <SectionDivider
+        bgTop="bg-background"
+        bgBottom="bg-muted"
+        characterId="sittingA"
+        characterPosition={25}
+      />
       <Workshops />
-      <SectionDivider className="bg-background" />
+      <div className="hidden md:block">
+        <SectionDivider
+          bgTop="bg-muted"
+          bgBottom="bg-background"
+          characterId="redHairLaptop"
+          characterPosition={75}
+          characterOffsetY={-20}
+        />
+      </div>
+      <div className="block md:hidden">
+        <SectionDivider
+          bgTop="bg-muted"
+          bgBottom="bg-background"
+          characterId="redHairLaptop"
+          characterPosition={75}
+          characterOffsetY={-14}
+        />
+      </div>
       <Seguici />
-      <SectionDivider />
+      <SectionDivider
+        bgTop="bg-background"
+        bgBottom="bg-background"
+        characterId="redHoodieLaptop"
+        characterPosition={10}
+        characterOffsetY={-5}
+      />
       <CTASection />
       <Footer />
     </main>

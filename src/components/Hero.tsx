@@ -2,13 +2,13 @@ import { Navigation } from "./Navigation";
 // import { MetroMap } from "./MetroMap";
 // import { Map } from "./Map";
 import MatrixCard from "./smoothui/matrix-card";
-import heroVideo from "../assets/hero6.mp4";
+import heroVideo from "../assets/hero9.mp4";
 
 export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[100vh] flex items-center justify-center overflow-hidden to-muted bg-[#cfebfb]"
+      className="relative min-h-[100vh] flex items-center justify-center overflow-hidden to-muted bg-[#cfebfb] border-b-4 border-black"
     >
       <Navigation />
 

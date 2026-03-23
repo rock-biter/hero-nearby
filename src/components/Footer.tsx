@@ -34,44 +34,30 @@ export const Footer = () => {
           <div className="flex justify-center gap-4 md:gap-8 flex-wrap mb-8">
             <a
               href="#home"
-              className="inline-flex items-center gap-2 hover:text-primary transition-colors font-medium group"
+              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
-              <div className="w-2 h-2 rounded-full bg-primary/50 group-hover:bg-primary transition-colors" />
+              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Home
             </a>
             <a
               href="#chi-siamo"
-              className="inline-flex items-center gap-2 hover:text-secondary transition-colors font-medium group"
+              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
-              <div className="w-2 h-2 rounded-full bg-secondary/50 group-hover:bg-secondary transition-colors" />
+              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Chi Siamo
             </a>
             <a
               href="#workshop"
-              className="inline-flex items-center gap-2 hover:text-accent transition-colors font-medium group"
+              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
-              <div className="w-2 h-2 rounded-full bg-accent/50 group-hover:bg-accent transition-colors" />
+              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Workshop
             </a>
             <a
               href="#contatti"
-              className="inline-flex items-center gap-2 group transition-colors font-medium"
-              style={{ color: "inherit" }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "hsl(var(--green))")
-              }
-              onMouseLeave={(e) => (e.currentTarget.style.color = "inherit")}
+              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
             >
-              <div
-                className="w-2 h-2 rounded-full transition-colors"
-                style={{ background: "hsl(var(--green) / 0.5)" }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.background = "hsl(var(--green))")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.background = "hsl(var(--green) / 0.5)")
-                }
-              />
+              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
               Contatti
             </a>
           </div>

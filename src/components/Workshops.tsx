@@ -61,7 +61,7 @@ export const Workshops = () => {
         <div className="mb-20">
           <div className="inline-flex items-center gap-4 mb-6">
             <div
-              className="w-6 h-6 bg-primary border-4 border-black"
+              className="w-6 h-6 bg-yellow-500 border-4 border-black"
               style={{ imageRendering: "pixelated" }}
             />
             <h2
@@ -71,14 +71,15 @@ export const Workshops = () => {
               I WORKSHOP
             </h2>
           </div>
-          <div className="h-2 bg-primary w-32 border-2 border-black mb-8" />
+          <div className="h-2 bg-yellow-500 w-32 border-2 border-black mb-8" />
           <p className="text-foreground text-xl md:text-2xl max-w-5xl leading-relaxed font-bold">
             Proponiamo{" "}
             <span className="font-display text-green-500 text-3xl bg-green-500/10 px-2 py-1">
               SINGOLE GIORNATE
             </span>{" "}
-            su AI e tecnologia per scuole, comuni e associazioni. Per chi vuole
-            andare più a fondo, un percorso strutturato di{" "}
+            su AI e tecnologia per scuole, comuni e associazioni.
+            <br />
+            Per chi vuole andare più a fondo, un percorso strutturato di{" "}
             <span className="font-display text-3xl text-primary bg-primary/10 px-2 py-1 ">
               3 GIORNI
             </span>
@@ -101,7 +102,7 @@ export const Workshops = () => {
               {oneDayWorkshops.map((workshop, index) => (
                 <div
                   key={index}
-                  className="bg-background border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform"
+                  className="bg-background border-4 border-black p-6"
                 >
                   <p className="text-xl md:text-2xl mb-3 text-foreground font-black uppercase">
                     {workshop.title}
@@ -116,7 +117,7 @@ export const Workshops = () => {
 
           {/* Three Day Workshop */}
           <div>
-            <div className="inline-flex items-center gap-3 bg-red-600/90 text-white px-6 py-4 border-4 border-black mb-8">
+            <div className="inline-flex items-center gap-3 bg-accent text-foreground px-6 py-4 border-4 border-black mb-8">
               <Calendar className="w-8 h-8" strokeWidth={3} />
               <h3 className="font-display text-3xl md:text-4xl uppercase font-black">
                 PERCORSO 3 GIORNI
@@ -124,7 +125,7 @@ export const Workshops = () => {
             </div>
 
             <div className="max-w-3xl">
-              <div className="bg-background border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform">
+              <div className="bg-background border-4 border-black p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <img
                     src={threeDayWorkshop.logo}
