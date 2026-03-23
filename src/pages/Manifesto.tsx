@@ -28,22 +28,16 @@ const Manifesto = () => {
       {/* Content Section */}
       <section className="relative py-16 md:py-24 px-4 bg-background">
         <div className="container mx-auto max-w-4xl relative z-10">
-          {/* Manifesto */}
+          {/* Intro */}
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-5xl text-foreground uppercase tracking-tight font-black mb-6">
-              Manifesto
-            </h2>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Siamo programmatori, sistemisti, nerd e curiosi di tecnologia.
+              Siamo developers, sistemisti, nerd e curiosi di tecnologia.
             </p>
-            <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
+            <p className="text-foreground text-lg md:text-xl leading-relaxed">
               Viviamo ogni giorno immersi nel digitale, ma crediamo che il suo
-              vero valore nasca quando tocca la vita reale delle persone.
-            </p>
-            <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Le competenze non devono restare chiuse nella nostra bolla: devono
-              servire a qualcosa di concreto, devono migliorare il mondo intorno
-              a noi.
+              vero valore nasca quando tocca la vita reale delle persone. Le
+              competenze non devono restare chiuse nella nostra bolla: devono
+              servire a qualcosa di concreto.
             </p>
           </div>
 
@@ -53,128 +47,50 @@ const Manifesto = () => {
               Il problema
             </h2>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              La tecnologia va sempre più veloce, soprattutto ora con la
-              rivoluzione portata dall'intelligenza artificiale.
+              La tecnologia va sempre più veloce. Ma mentre tutto si trasforma,
+              molti restano indietro.
             </p>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Ma mentre tutto si trasforma, molti restano indietro.
+              Gli studenti imparano tecnologie vecchie di dieci o vent'anni. Una
+              persona non riesce a capire se un video sia vero o falso. Gli
+              anziani usano strumenti che non comprendono. Le associazioni che
+              aiutano il territorio non hanno le competenze per farlo anche
+              online.
             </p>
-            <ul className="list-none space-y-3 ml-4">
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Gli studenti
-                imparano tecnologie vecchie di dieci o vent'anni.
-              </li>
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Una persona si
-                trova a vedere un video senza capire se sia vero o fake.
-              </li>
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Gli anziani
-                sono costretti a usare strumenti che non capiscono.
-              </li>
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Le
-                associazioni che aiutano concretamente il territorio non hanno
-                le risorse o le competenze per farlo anche online.
-              </li>
-            </ul>
-            <p className="text-foreground text-lg md:text-xl leading-relaxed mt-4">
-              E chi potrebbe aiutarle, noi sviluppatori, nella maggior parte dei
-              casi lavora per aziende lontane, su progetti di cui spesso ignora
-              l'impatto.
-            </p>
-            <p className="text-foreground text-lg md:text-xl leading-relaxed mt-4">
-              E anche quando condividiamo quello che impariamo, lo facciamo
-              all'interno della nostra bolla tech.
+            <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
+              E chi potrebbe aiutarle — noi developers — lavora per aziende
+              lontane, su progetti di cui spesso ignora l'impatto. Quando
+              condividiamo quello che impariamo, lo facciamo all'interno della
+              nostra bolla tech.
             </p>
           </div>
 
           {/* La nostra missione */}
-          <div className="mb-12 ">
+          <div className="mb-12">
             <h2 className="font-display text-3xl md:text-5xl text-black uppercase tracking-tight font-black mb-6">
               La nostra missione
             </h2>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Vogliamo cambiare questa distanza.
+              Vogliamo colmare questa distanza.
             </p>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Vogliamo riportare i programmatori nei quartieri, nel mondo reale.
+              Portare i developers nei quartieri, nel mondo reale. Creare ponti
+              tra chi costruisce la tecnologia e chi ne subisce gli effetti
+              senza comprenderla.
             </p>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-              Creare ponti tra chi costruisce la tecnologia e chi ne subisce gli
-              effetti senza comprenderla.
+              Lo facciamo attraverso workshop nelle scuole, nei comuni e nelle
+              associazioni locali — con i primi pilot già avviati. Portiamo
+              professionisti che lavorano davvero con l'intelligenza artificiale
+              a parlare con studenti, insegnanti e cittadini. Aiutiamo chiunque
+              a capire, scegliere e usare la tecnologia in modo consapevole.
             </p>
-            <ul className="list-none space-y-3 ml-4">
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Portare nelle
-                scuole persone che lavorano davvero con l'intelligenza
-                artificiale.
-              </li>
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Aiutare le
-                comunità a difendersi dai video falsi, dalle truffe vocali,
-                dall'ignoranza digitale.
-              </li>
-              <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                <span className="text-primary font-bold">→</span> Far sì che
-                chiunque possa capire, scegliere e usare la tecnologia in modo
-                consapevole.
-              </li>
-            </ul>
-          </div>
-
-          {/* Come lo facciamo */}
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-5xl text-foreground uppercase tracking-tight font-black mb-6">
-              Come lo facciamo
-            </h2>
-
-            <div className="mb-8">
-              <h3 className="font-display text-2xl md:text-3xl text-black uppercase font-black mb-4">
-                Per i nostri soci
-              </h3>
-              <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-                Creiamo un luogo dove sviluppatori e professionisti del digitale
-                possano crescere insieme, studiare nuove tecnologie, scambiarsi
-                competenze e costruire progetti utili.
-              </p>
-              <p className="text-foreground text-lg md:text-xl leading-relaxed">
-                Li aiutiamo a superare la burocrazia necessaria per collaborare
-                con enti pubblici, a lavorare in team, a trasformare la
-                conoscenza in impatto concreto.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h3 className="font-display text-2xl md:text-3xl text-black uppercase font-black mb-4">
-                Per la comunità
-              </h3>
-              <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
-                Portiamo la competenza digitale dove serve: nelle scuole, nei
-                comuni, nelle associazioni, tra artigiani e piccoli
-                imprenditori.
-              </p>
-              <ul className="list-none space-y-3 ml-4">
-                <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                  <span className="text-secondary font-bold">→</span>{" "}
-                  Organizziamo workshop accessibili sull'intelligenza
-                  artificiale e le tecnologie emergenti.
-                </li>
-                <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                  <span className="text-secondary font-bold">→</span> Formiamo
-                  insegnanti che vogliono aggiornare la didattica.
-                </li>
-                <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                  <span className="text-secondary font-bold">→</span> Offriamo
-                  supporto pratico a chi vuole usare il digitale per lavorare
-                  meglio o comunicare in modo più efficace.
-                </li>
-                <li className="text-foreground text-lg md:text-xl leading-relaxed">
-                  <span className="text-secondary font-bold">→</span> Creiamo
-                  eventi pubblici per parlare insieme di tecnologia e futuro.
-                </li>
-              </ul>
-            </div>
+            <p className="text-foreground text-lg md:text-xl leading-relaxed">
+              Siamo un'associazione no-profit del terzo settore. Il nostro
+              obiettivo è costruire un modello in cui chi porta formazione nelle
+              scuole e negli enti venga compensato per il lavoro svolto: non
+              volontariato puro, ma impatto sostenibile.
+            </p>
           </div>
 
           {/* I nostri principi */}
@@ -212,7 +128,7 @@ const Manifesto = () => {
                 </h3>
                 <p className="text-foreground text-lg md:text-xl leading-relaxed">
                   Non importa età, origine o livello di alfabetizzazione
-                  digitale. Chi vuole capire, merita qualcuno che lo aiuti a
+                  digitale. Chi vuole capire merita qualcuno che lo aiuti a
                   farlo.
                 </p>
               </div>
@@ -229,11 +145,12 @@ const Manifesto = () => {
 
               <div>
                 <h3 className="font-display text-xl md:text-2xl text-foreground uppercase font-black mb-2">
-                  Community-driven
+                  Competenze condivise
                 </h3>
                 <p className="text-foreground text-lg md:text-xl leading-relaxed">
-                  Nessun guru, nessuna gerarchia. Solo persone che imparano
-                  insieme e mettono in comune quello che sanno.
+                  Nessun esperto solitario. Persone che imparano insieme e
+                  mettono in comune quello che sanno — con ruoli chiari e
+                  responsabilità concrete.
                 </p>
               </div>
             </div>

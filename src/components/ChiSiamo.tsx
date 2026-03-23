@@ -4,7 +4,8 @@ interface Station {
   icon: LucideIcon;
   title: string;
   description: string;
-  color: string;
+  bgColor: string;
+  textColor: string;
 }
 
 const stations: Station[] = [
@@ -12,22 +13,25 @@ const stations: Station[] = [
     icon: Heart,
     title: "IMPATTO REALE",
     description:
-      "Developer che vogliono avere un impatto concreto sulla prossima generazione.",
-    color: "text-primary",
+      "Competenze tecnologiche concrete portate nel territorio e nelle comunità locali.",
+    bgColor: "bg-primary",
+    textColor: "text-white",
   },
   {
     icon: Lightbulb,
     title: "DIVULGAZIONE",
     description:
-      "Condividiamo tech knowledge in modo accessibile. No BS. Just code.",
-    color: "text-secondary",
+      "Spieghiamo la tecnologia in modo accessibile a tutti, senza paroloni tecnici.",
+    bgColor: "bg-secondary",
+    textColor: "text-white",
   },
   {
     icon: Gift,
     title: "NO PROFIT",
     description:
-      "Zero profit. Zero costi. Solo passione per l'insegnamento e la tecnologia.",
-    color: "text-accent",
+      "Tutto quello che entra finanzia le attività e la crescita del progetto.",
+    bgColor: "bg-accent",
+    textColor: "text-black",
   },
 ];
 
@@ -46,7 +50,7 @@ export const ChiSiamo = () => {
               style={{ imageRendering: "pixelated" }}
             />
             <h2
-              className="font-display text-5xl md:text-7xl text-foreground uppercase tracking-tight font-black"
+              className="font-pixel text-2xl md:text-4xl text-foreground uppercase tracking-tight font-black"
               style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.1)" }}
             >
               CHI SIAMO
@@ -56,17 +60,16 @@ export const ChiSiamo = () => {
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
-          Siamo un'associazione di{" "}
+          Siamo un'associazione no-profit di{" "}
           <span className="font-display text-secondary text-3xl bg-secondary/10 px-2 py-1 ">
-            SVILUPPATORI
-          </span>{" "}
-          appassionati di tecnologia e innovazione.
-          <br /> Crediamo nel potere del{" "}
+            DEVELOPERS
+          </span>
+          , sistemisti e professionisti tech.
+          <br /> Portiamo le competenze digitali fuori dalla nostra bolla per un{" "}
           <span className="font-display text-3xl text-primary bg-primary/10 px-2 py-1 ">
-            CODING
+            IMPATTO
           </span>{" "}
-          e dell'intelligenza artificiale per trasformare il futuro, e siamo qui
-          per condividerlo con le nuove generazioni.
+          concreto sul territorio.
         </p>
 
         {/* Main content - brutal pixel style */}
@@ -74,19 +77,14 @@ export const ChiSiamo = () => {
           {stations.map((station, index) => (
             <div
               key={index}
-              className="bg-background border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform"
+              className={`${station.bgColor} ${station.textColor} border-4 border-black p-6 hover:translate-x-1 hover:translate-y-1 transition-transform`}
             >
-              <div className="flex flex-col items-start gap-4 mb-4">
-                <div className="flex items-center gap-4 justify-center">
-                  <div className={station.color}>
-                    <station.icon className="w-12 h-12" strokeWidth={3} />
-                  </div>
-
-                  <h3 className="font-display text-2xl md:text-4xl uppercase text-foreground font-black">
-                    {station.title}
-                  </h3>
-                </div>
-                <p className="text-foreground/90 leading-relaxed font-semibold">
+              <div className="flex flex-col items-center gap-4">
+                <station.icon className="w-16 h-16" strokeWidth={3} />
+                <h3 className="font-display text-2xl md:text-4xl uppercase font-black text-center">
+                  {station.title}
+                </h3>
+                <p className="text-sm font-normal leading-relaxed text-center">
                   {station.description}
                 </p>
               </div>

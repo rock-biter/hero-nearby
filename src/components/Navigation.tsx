@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
-import logoImage from "@/assets/logo.png";
+import logoImage from "/logo.jpeg";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -55,14 +55,11 @@ export const Navigation = () => {
             href="/"
             className="hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform"
           >
-            <div className="flex justify-center gap-2">
-              <div className="w-4 h-4 md:w-8 md:h-8 bg-primary border-2 border-foreground flex items-center justify-center rounded-full"></div>
-              <div className="w-4 h-4 md:w-8 md:h-8 bg-accent border-2 border-foreground flex items-center justify-center rounded-full"></div>
-              <div
-                className="w-4 h-4 md:w-8 md:h-8 border-2 border-foreground flex items-center justify-center rounded-full"
-                style={{ background: "hsl(var(--green))" }}
-              ></div>
-            </div>
+            <img
+              src={logoImage}
+              alt="Logo"
+              className="w-10 h-10 md:w-14 md:h-14 rounded-full border-2 border-black object-cover"
+            />
           </a>
 
           {/* Desktop Menu - pixel art style */}

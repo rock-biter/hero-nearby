@@ -21,6 +21,7 @@ export default {
       fontFamily: {
         sans: ["DM Sans", "system-ui", "sans-serif"],
         display: ["Bebas Neue", "sans-serif"],
+        pixel: ['"Press Start 2P"', "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

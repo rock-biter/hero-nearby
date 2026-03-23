@@ -1,5 +1,5 @@
 import { Button } from "./ui/button";
-import { GraduationCap, Code2, Mail, MapPin } from "lucide-react";
+import { GraduationCap, Code2, Mail } from "lucide-react";
 
 export const CTASection = () => {
   return (
@@ -13,7 +13,7 @@ export const CTASection = () => {
               style={{ imageRendering: "pixelated" }}
             />
             <h2
-              className="font-display text-5xl md:text-7xl text-black uppercase tracking-tight font-black"
+              className="font-pixel text-2xl md:text-4xl text-black uppercase tracking-tight font-black"
               style={{ textShadow: "6px 6px 0px rgba(0,0,0,0.1)" }}
             >
               CONTATTACI
@@ -33,41 +33,17 @@ export const CTASection = () => {
                   strokeWidth={3}
                 />
                 <h3 className="font-display text-2xl md:text-5xl uppercase tracking-tight font-black">
-                  PER LE SCUOLE
+                  PER SCUOLE, COMUNI E ASSOCIAZIONI
                 </h3>
               </div>
 
               <p className="text-lg font-bold text-foreground">
-                Professori, studenti, presidi: portate i workshop nella vostra
-                scuola.
+                Professori, presidi, amministratori, referenti di associazioni:
+                contattateci per portare i workshop nel vostro contesto.
+                <br />
+                <br />
+                Sei uno studente? Scrivici per portarci nella tua scuola.
               </p>
-
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-primary border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <MapPin className="w-3 h-3 text-white" strokeWidth={3} />
-                  </div>
-                  <span className="text-foreground font-semibold">
-                    Workshop dal vivo
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-primary border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <MapPin className="w-3 h-3 text-white" strokeWidth={3} />
-                  </div>
-                  <span className="text-foreground font-semibold">
-                    Completamente gratuito
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-primary border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <MapPin className="w-3 h-3 text-white" strokeWidth={3} />
-                  </div>
-                  <span className="text-foreground font-semibold">
-                    Developer esperti dal campo
-                  </span>
-                </li>
-              </ul>
 
               <Button
                 className="bg-red-600/90 hover:translate-x-1 hover:translate-y-1 text-white font-display text-xl px-8 py-6 border-4 border-black w-fit transition-all uppercase font-black"
@@ -75,7 +51,7 @@ export const CTASection = () => {
                 asChild
               >
                 <a
-                  href="mailto:info@giuppi.dev"
+                  href="mailto:informaticidiquartiere@gmail.com"
                   className="flex items-center justify-center gap-2"
                 >
                   <Mail className="w-5 h-5" strokeWidth={3} />
@@ -88,17 +64,32 @@ export const CTASection = () => {
             <div className="bg-white border-8 border-black p-8 md:p-10 space-y-6">
               <div className="inline-flex items-center gap-3  text-black ">
                 <Code2 className="w-7 h-7 md:w-10 md:h-10" strokeWidth={3} />
-                <h3 className="font-display text-2xl md:text-5xl uppercase tracking-tight font-black">
-                  PER DEVS
-                </h3>
+                <div>
+                  <h3 className="font-display text-2xl md:text-5xl uppercase tracking-tight font-black">
+                    UNISCITI A NOI
+                  </h3>
+                  <p className="text-sm md:text-base font-semibold text-foreground/70 mt-1">
+                    Developer, sistemisti e professionisti tech
+                  </p>
+                </div>
               </div>
               <p className="text-lg font-bold text-foreground">
-                Sei un developer e vuoi avere un impatto reale con le tue
-                competenze?{" "}
-                <a href="mailto:info@giuppi.dev" className="underline">
-                  Unisciti a noi.
-                </a>
+                Vuoi avere un impatto reale con le tue competenze? Unisciti a
+                noi.
               </p>
+              <Button
+                className="bg-black hover:translate-x-1 hover:translate-y-1 text-white font-display text-xl px-8 py-6 border-4 border-black w-fit transition-all uppercase font-black"
+                size="lg"
+                asChild
+              >
+                <a
+                  href="mailto:informaticidiquartiere@gmail.com"
+                  className="flex items-center justify-center gap-2"
+                >
+                  <Mail className="w-5 h-5" strokeWidth={3} />
+                  Unisciti a noi
+                </a>
+              </Button>
             </div>
           </div>
         </div>

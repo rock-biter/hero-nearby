@@ -2,7 +2,7 @@ import { Navigation } from "./Navigation";
 // import { MetroMap } from "./MetroMap";
 // import { Map } from "./Map";
 import MatrixCard from "./smoothui/matrix-card";
-import heroVideo from "../assets/hero2.mp4";
+import heroVideo from "../assets/hero5.mp4";
 
 export const Hero = () => {
   return (
@@ -44,7 +44,7 @@ export const Hero = () => {
       {/* <div className="w-full max-w-full mx-auto space-y-8">
         <div className="metro-line-red w-full py-8 md:py-6 flex flex-col justify-center border-y-8 border-black relative shadow-2xl">
           <h1 className="font-display text-4xl md:text-6xl lg:text-8xl text-white uppercase leading-none relative z-10 px-4 text-center">
-            DEVELOPERS DI QUARTIERE
+            INFORMATICI DI QUARTIERE
           </h1>
           <h2 className="font-display text-2xl md:text-4xl text-white uppercase leading-none relative z-10 px-4 text-center">
             DIVULGAZIONE TECH SUL TERRITORIO
@@ -54,11 +54,12 @@ export const Hero = () => {
 
       {/* badges */}
       <div className="">
-        <h1 className="font-display text-6xl md:text-6xl lg:text-9xl text-black uppercase leading-none relative z-10 px-4 text-center">
-          DEVELOPERS DI QUARTIERE
+        <h1 className="font-pixel text-balance text-2xl md:text-3xl lg:text-4xl text-black leading-none relative z-10 px-4 text-center tracking-tight">
+          {" "}
+          INFORMATICI DI QUARTIERE
         </h1>
-        <p className=" text-lg md:text-4xl  text-black  leading-none relative z-10 px-4 text-center pb-8 uppercase">
-          divulgazione tech sul territorio
+        <p className="mt-2 text-balance md:mt-4 text-lg md:text-3xl  text-black  leading-none relative z-10 px-4 text-center pb-8 uppercase">
+          Divulgazione tech sul territorio
         </p>
         <div className="hidden w-full py-2 md:py-4x flex justify-center items-center gap-4 md:gap-16  relative">
           <h2 className="font-display text-lg md:text-4xl  text-black uppercase leading-none relative z-10 px-2 md:px-6 text-center metro-line-red py-2 rounded-full border-4 border-white ">
