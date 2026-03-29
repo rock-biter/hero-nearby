@@ -1,9 +1,9 @@
 import {
+  type CharacterId,
+  characters,
+  SPRITE_HEIGHT,
   SPRITE_URL,
   SPRITE_WIDTH,
-  SPRITE_HEIGHT,
-  characters,
-  type CharacterId,
 } from "./spriteData";
 
 interface PixelCharacterProps {
@@ -25,8 +25,10 @@ export const PixelCharacter = ({
   const bgSizeX = (SPRITE_WIDTH / width) * 100;
   const bgSizeY = (SPRITE_HEIGHT / height) * 100;
 
-  const bgPosX = width === SPRITE_WIDTH ? 0 : (x / (SPRITE_WIDTH - width)) * 100;
-  const bgPosY = height === SPRITE_HEIGHT ? 0 : (y / (SPRITE_HEIGHT - height)) * 100;
+  const bgPosX =
+    width === SPRITE_WIDTH ? 0 : (x / (SPRITE_WIDTH - width)) * 100;
+  const bgPosY =
+    height === SPRITE_HEIGHT ? 0 : (y / (SPRITE_HEIGHT - height)) * 100;
 
   return (
     <div

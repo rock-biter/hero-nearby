@@ -1,5 +1,5 @@
 import { PixelCharacter } from "./characters/PixelCharacter";
-import { characters, type CharacterId } from "./characters/spriteData";
+import { type CharacterId, characters } from "./characters/spriteData";
 
 interface SectionDividerProps {
   bgTop?: string;
