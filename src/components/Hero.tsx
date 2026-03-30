@@ -1,8 +1,5 @@
-import { Navigation } from "./Navigation";
-// import { MetroMap } from "./MetroMap";
-// import { Map } from "./Map";
-import MatrixCard from "./smoothui/matrix-card";
 import heroVideo from "../assets/hero9.mp4";
+import { Navigation } from "./Navigation";
 
 export const Hero = () => {
   return (
@@ -27,6 +24,8 @@ export const Hero = () => {
         loop
         muted
         playsInline
+        poster="/logo.jpeg"
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src={heroVideo} type="video/mp4" />

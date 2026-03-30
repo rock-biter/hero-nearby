@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
-import { Button } from "./ui/button";
 import { PixelCharacter } from "./characters/PixelCharacter";
 import { characters } from "./characters/spriteData";
+import { Button } from "./ui/button";
 
 export const Seguici = () => {
   return (
@@ -77,7 +77,12 @@ export const Seguici = () => {
             <p className="text-lg font-bold text-foreground">
               Video dal territorio, workshop, riflessioni sul digitale.
             </p>
-            <Button variant="comicGreen" size="comic" className="mt-auto" asChild>
+            <Button
+              variant="comicGreen"
+              size="comic"
+              className="mt-auto"
+              asChild
+            >
               <a
                 href="https://www.youtube.com/@informaticidiquartiere"
                 target="_blank"
@@ -91,7 +96,7 @@ export const Seguici = () => {
               style={{
                 right: `0`,
                 bottom: "0",
-                transform: `translate(-10%, calc(-${characters["blondeLaptop"].seatLine}% + ${25}px))`,
+                transform: `translate(-10%, calc(-${characters.blondeLaptop.seatLine}% + ${25}px))`,
               }}
             >
               <PixelCharacter characterId="blondeLaptop" flipped={false} />
@@ -101,7 +106,7 @@ export const Seguici = () => {
               style={{
                 right: `0`,
                 bottom: "0",
-                transform: `translate(-10%, calc(-${characters["blondeLaptop"].seatLine}% + ${21}px))`,
+                transform: `translate(-10%, calc(-${characters.blondeLaptop.seatLine}% + ${21}px))`,
               }}
             >
               <PixelCharacter characterId="blondeLaptop" flipped={false} />

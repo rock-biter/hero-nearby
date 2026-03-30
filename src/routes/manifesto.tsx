@@ -1,8 +1,22 @@
-import { Navigation } from "@/components/Navigation";
-import { Map } from "@/components/Map";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/Footer";
+import { Map } from "@/components/Map";
+import { Navigation } from "@/components/Navigation";
+import { seo } from "@/lib/seo";
 
-const Manifesto = () => {
+export const Route = createFileRoute("/manifesto")({
+  head: () => ({
+    ...seo({
+      title: "Il nostro Manifesto | Informatici di Quartiere",
+      description:
+        "I principi e valori che guidano la nostra mission di educazione digitale sul territorio.",
+      canonical: "/manifesto",
+    }),
+  }),
+  component: ManifestoPage,
+});
+
+function ManifestoPage() {
   return (
     <main className="min-h-screen relative">
       {/* Hero Section */}
@@ -75,8 +89,8 @@ const Manifesto = () => {
             </p>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
               Portare i developers nei quartieri, nel mondo reale. Creare ponti
-              tra chi costruisce la tecnologia e chi ne subisce gli effetti
-              senza comprenderla.
+              tra chi costruisce la tecnologia e chi ne subisce gli effetti senza
+              comprenderla.
             </p>
             <p className="text-foreground text-lg md:text-xl leading-relaxed mb-4">
               Lo facciamo attraverso workshop nelle scuole, nei comuni e nelle
@@ -116,9 +130,8 @@ const Manifesto = () => {
                   Impatto locale, visione globale
                 </h3>
                 <p className="text-foreground text-lg md:text-xl leading-relaxed">
-                  Lavoriamo con persone e territori reali, ma condividiamo
-                  online tutto ciò che impariamo, perché altri possano
-                  replicarlo.
+                  Lavoriamo con persone e territori reali, ma condividiamo online
+                  tutto ciò che impariamo, perché altri possano replicarlo.
                 </p>
               </div>
 
@@ -175,12 +188,12 @@ const Manifesto = () => {
 
           {/* Back to home button */}
           <div className="mt-16 flex justify-center">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="font-display text-xl md:text-2xl uppercase bg-primary text-white px-8 py-4 border-4 border-black hover:translate-x-1 hover:translate-y-1 transition-transform font-black"
             >
               Torna alla home
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -188,6 +201,4 @@ const Manifesto = () => {
       <Footer />
     </main>
   );
-};
-
-export default Manifesto;
+}
