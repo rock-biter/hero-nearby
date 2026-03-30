@@ -95,7 +95,7 @@ function IndexPage() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {videos.slice(0, 6).map((video) => (
+              {videos.slice(0, 3).map((video) => (
                 <VideoCard key={video.id} video={video} />
               ))}
             </div>
