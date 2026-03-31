@@ -15,5 +15,16 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  plugins: [tanstackStart({}), netlify(), tailwindcss(), react()],
+  plugins: [
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        crawlLinks: false,
+        routes: ["/", "/manifesto"],
+      },
+    }),
+    netlify(),
+    tailwindcss(),
+    react(),
+  ],
 });
