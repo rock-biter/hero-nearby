@@ -1,3 +1,13 @@
 [build]
   command = "vite build"
   publish = "dist/client"
+[[redirects]]
+  from = "https://quartiere.dev/*"
+  to = "https://informaticidiquartiere.org/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.quartiere.dev/*"
+  to = "https://informaticidiquartiere.org/:splat"
+  status = 301
+  force = true
