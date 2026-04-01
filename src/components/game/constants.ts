@@ -2,6 +2,11 @@ export const GROUND_Y = -2
 export const GROUND_HEIGHT = 8
 export const PLAYER_SIZE = 3.5
 export const JUMP_FORCE = 20
+export const GAME_SPEED = 8
+export const OBSTACLE_FREEZE_X = -20
+export const OBSTACLE_SPAWN_X = 20
+export const OBSTACLE_POOL_SIZE = 5
+export const SPAWN_DISTANCE_INTERVAL = 12
 
 export interface SpriteAnimation {
 	row: number
