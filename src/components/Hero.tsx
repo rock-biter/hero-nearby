@@ -15,7 +15,7 @@ export const Hero = () => {
         loop
         muted
         playsInline
-        poster="/logo.webp"
+        poster="/poster.webp"
         aria-hidden="true"
         tabIndex={-1}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
