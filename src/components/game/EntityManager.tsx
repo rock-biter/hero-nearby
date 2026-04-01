@@ -1,5 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
+import { BouncyObstacle } from './BouncyObstacle'
 import { Obstacle, type ObstacleHandle } from './Obstacle'
 import {
 	GAME_SPEED,
@@ -12,9 +13,12 @@ interface EntityManagerProps {
 	playing: boolean
 }
 
+const BOUNCY_POOL_SIZE = 3
+
 export function EntityManager({ playing }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
-	const queueRef = useRef<number[]>([...Array(OBSTACLE_POOL_SIZE).keys()])
+	const totalPool = OBSTACLE_POOL_SIZE + BOUNCY_POOL_SIZE
+	const queueRef = useRef<number[]>([...Array(totalPool).keys()])
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 
@@ -26,9 +30,9 @@ export function EntityManager({ playing }: EntityManagerProps) {
 			for (const handle of obstacleRefs.current) {
 				handle?.freeze()
 			}
-			queueRef.current = [...Array(OBSTACLE_POOL_SIZE).keys()]
+			queueRef.current = [...Array(totalPool).keys()]
 		}
-	}, [playing])
+	}, [playing, totalPool])
 
 	const handleFreeze = useCallback((id: number) => {
 		queueRef.current.push(id)
@@ -57,6 +61,17 @@ export function EntityManager({ playing }: EntityManagerProps) {
 					id={i}
 					ref={(el) => {
 						obstacleRefs.current[i] = el
+					}}
+					playing={playing}
+					onFreeze={handleFreeze}
+				/>
+			))}
+			{Array.from({ length: BOUNCY_POOL_SIZE }, (_, i) => (
+				<BouncyObstacle
+					key={`bouncy-${i}`}
+					id={OBSTACLE_POOL_SIZE + i}
+					ref={(el) => {
+						obstacleRefs.current[OBSTACLE_POOL_SIZE + i] = el
 					}}
 					playing={playing}
 					onFreeze={handleFreeze}

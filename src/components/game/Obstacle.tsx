@@ -5,6 +5,7 @@ import {
 	type RapierRigidBody,
 } from '@react-three/rapier'
 import { forwardRef, useImperativeHandle, useRef } from 'react'
+import type { Mesh } from 'three'
 import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X } from './constants'
 
 export interface ObstacleHandle {
@@ -27,14 +28,17 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 		ref,
 	) {
 		const rigidBodyRef = useRef<RapierRigidBody>(null)
+		const meshRef = useRef<Mesh>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
+		const showDelayRef = useRef(-1)
 		const yPos = GROUND_Y + height / 2
 
 		useImperativeHandle(ref, () => ({
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
+				showDelayRef.current = 2
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x,
 					y: yPos,
@@ -44,6 +48,7 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 			freeze() {
 				activeRef.current = false
 				posXRef.current = OBSTACLE_FREEZE_X
+				if (meshRef.current) meshRef.current.visible = false
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x: OBSTACLE_FREEZE_X,
 					y: yPos,
@@ -55,10 +60,20 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 		useFrame((_, delta) => {
 			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
+			if (showDelayRef.current > 0) {
+				showDelayRef.current--
+				return
+			}
+			if (showDelayRef.current === 0) {
+				if (meshRef.current) meshRef.current.visible = true
+				showDelayRef.current = -1
+			}
+
 			posXRef.current -= GAME_SPEED * speedFactor * delta
 
 			if (posXRef.current < OBSTACLE_FREEZE_X) {
 				activeRef.current = false
+				if (meshRef.current) meshRef.current.visible = false
 				rigidBodyRef.current.setNextKinematicTranslation({
 					x: OBSTACLE_FREEZE_X,
 					y: yPos,
@@ -81,9 +96,10 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				type='kinematicPosition'
 				position={[OBSTACLE_FREEZE_X, yPos, 0]}
 				colliders={false}
+				userData={{ type: 'deadly' }}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<mesh>
+				<mesh ref={meshRef} visible={false}>
 					<boxGeometry args={[width, height, 0.5]} />
 					<meshBasicMaterial color='#666' />
 				</mesh>

@@ -5,7 +5,13 @@ import {
 	type RapierRigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { GROUND_Y, JUMP_FORCE, PLAYER_SIZE, PLAYER_SPRITE } from './constants'
+import {
+	BOUNCE_FORCE,
+	GROUND_Y,
+	JUMP_FORCE,
+	PLAYER_SIZE,
+	PLAYER_SPRITE,
+} from './constants'
 import { useSprite } from './useSprite'
 
 // Jump phases: 'none' | 'launch' | 'rising' | 'falling' | 'landing'
@@ -143,8 +149,26 @@ export function Player({
 			mass={1}
 			gravityScale={2.5}
 			colliders={false}
-			onIntersectionEnter={() => {
-				if (playing) onHit?.()
+			onIntersectionEnter={({ other }) => {
+				if (!playing || !rigidBodyRef.current) return
+				const data = other.rigidBody?.userData as
+					| { type?: string; onStomp?: () => void }
+					| undefined
+				if (data?.type === 'stomped') return
+				if (data?.type === 'bouncy') {
+					const vel = rigidBodyRef.current.linvel()
+					if (vel.y < 0) {
+						rigidBodyRef.current.setLinvel(
+							{ x: 0, y: BOUNCE_FORCE, z: 0 },
+							true,
+						)
+						setCanJump(false)
+						setJumpPhase('rising')
+						data.onStomp?.()
+						return
+					}
+				}
+				onHit?.()
 			}}
 		>
 			<CuboidCollider
