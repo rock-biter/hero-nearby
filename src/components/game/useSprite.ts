@@ -3,7 +3,12 @@ import { useEffect, useMemo, useRef } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import type { SpritesheetConfig } from './constants'
 
-export function useSprite(config: SpritesheetConfig, animation: string, fps = 10) {
+export function useSprite(
+	config: SpritesheetConfig,
+	animation: string,
+	fps = 10,
+	manualFrame?: number,
+) {
 	const texture = useLoader(TextureLoader, config.url)
 	const frameRef = useRef(0)
 	const elapsedRef = useRef(0)
@@ -26,15 +31,20 @@ export function useSprite(config: SpritesheetConfig, animation: string, fps = 10
 	useFrame((_, delta) => {
 		if (!texture || !anim) return
 
-		elapsedRef.current += delta
-		const frameDuration = 1 / fps
+		const frame =
+			manualFrame !== undefined
+				? manualFrame
+				: (() => {
+						elapsedRef.current += delta
+						const frameDuration = 1 / fps
+						if (elapsedRef.current >= frameDuration) {
+							elapsedRef.current -= frameDuration
+							frameRef.current = (frameRef.current + 1) % anim.frames
+						}
+						return frameRef.current
+					})()
 
-		if (elapsedRef.current >= frameDuration) {
-			elapsedRef.current -= frameDuration
-			frameRef.current = (frameRef.current + 1) % anim.frames
-		}
-
-		const col = anim.startCol + frameRef.current
+		const col = anim.startCol + frame
 		const row = anim.row
 
 		// UV offset: X goes left-to-right, Y is flipped (bottom = 0)

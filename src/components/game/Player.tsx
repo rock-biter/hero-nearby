@@ -8,9 +8,21 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { GROUND_Y, JUMP_FORCE, PLAYER_SIZE, PLAYER_SPRITE } from './constants'
 import { useSprite } from './useSprite'
 
-function PlayerSprite({ isJumping }: { isJumping: boolean }) {
+// Jump phases: 'none' | 'launch' | 'rising' | 'falling' | 'landing'
+type JumpPhase = 'none' | 'launch' | 'rising' | 'falling' | 'landing'
+
+const JUMP_FRAME_MAP: Record<Exclude<JumpPhase, 'none'>, number> = {
+	launch: 0,
+	rising: 1,
+	falling: 2,
+	landing: 3,
+}
+
+function PlayerSprite({ jumpPhase }: { jumpPhase: JumpPhase }) {
+	const isJumping = jumpPhase !== 'none'
 	const animation = isJumping ? 'jump' : 'run'
-	const texture = useSprite(PLAYER_SPRITE, animation, 16)
+	const manualFrame = isJumping ? JUMP_FRAME_MAP[jumpPhase] : undefined
+	const texture = useSprite(PLAYER_SPRITE, animation, 16, manualFrame)
 
 	return (
 		<mesh>
@@ -23,7 +35,8 @@ function PlayerSprite({ isJumping }: { isJumping: boolean }) {
 export function Player() {
 	const rigidBodyRef = useRef<RapierRigidBody>(null)
 	const [canJump, setCanJump] = useState(true)
-	const [isJumping, setIsJumping] = useState(false)
+	const [jumpPhase, setJumpPhase] = useState<JumpPhase>('none')
+	const launchTimerRef = useRef(0)
 
 	const jump = useCallback(() => {
 		if (!rigidBodyRef.current || !canJump) return
@@ -33,20 +46,49 @@ export function Player() {
 		if (Math.abs(velocity.y) < 0.1) {
 			rigidBodyRef.current.setLinvel({ x: 0, y: JUMP_FORCE, z: 0 }, true)
 			setCanJump(false)
-			setIsJumping(true)
+			setJumpPhase('launch')
+			launchTimerRef.current = 0
 		}
 	}, [canJump])
 
-	// Re-enable jump when landing
-	useFrame(() => {
+	useFrame((_, delta) => {
 		if (!rigidBodyRef.current) return
 		const velocity = rigidBodyRef.current.linvel()
-		if (!canJump && Math.abs(velocity.y) < 0.1) {
-			const pos = rigidBodyRef.current.translation()
-			if (pos.y < GROUND_Y + PLAYER_SIZE / 2 + 0.5) {
-				setCanJump(true)
-				setIsJumping(false)
-			}
+		const pos = rigidBodyRef.current.translation()
+		const onGround =
+			Math.abs(velocity.y) < 0.1 && pos.y < GROUND_Y + PLAYER_SIZE / 2 + 0.5
+
+		switch (jumpPhase) {
+			case 'launch':
+				// Show frames 0→1 quickly, then transition to rising
+				launchTimerRef.current += delta
+				if (launchTimerRef.current > 0.1) {
+					setJumpPhase('rising')
+				}
+				break
+			case 'rising':
+				if (velocity.y <= 0) {
+					setJumpPhase('falling')
+				}
+				break
+			case 'falling':
+				if (onGround) {
+					setJumpPhase('landing')
+					launchTimerRef.current = 0
+				}
+				break
+			case 'landing':
+				launchTimerRef.current += delta
+				if (launchTimerRef.current > 0.1) {
+					setJumpPhase('none')
+					setCanJump(true)
+				}
+				break
+			default:
+				if (!canJump && onGround) {
+					setCanJump(true)
+				}
+				break
 		}
 	})
 
@@ -74,7 +116,7 @@ export function Player() {
 			colliders={false}
 		>
 			<CuboidCollider args={[PLAYER_SIZE / 2, PLAYER_SIZE / 2, 0.25]} />
-			<PlayerSprite isJumping={isJumping} />
+			<PlayerSprite jumpPhase={jumpPhase} />
 		</RigidBody>
 	)
 }
