@@ -79,13 +79,13 @@ export const Navigation = () => {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {menuItems.map((item) =>
               item.href ? (
                 <Link
                   key={item.label}
                   to={item.href}
-                  className="group relative px-6 py-3 font-display text-3xl uppercase hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
+                  className="group relative px-3 lg:px-6 py-3 font-display text-xl lg:text-3xl uppercase whitespace-nowrap hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
                 >
                   <div
                     className="absolute bottom-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -98,7 +98,7 @@ export const Navigation = () => {
                   type="button"
                   key={item.label}
                   onClick={() => handleSectionClick(item)}
-                  className="group relative px-6 py-3 font-display text-3xl uppercase hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
+                  className="group relative px-3 lg:px-6 py-3 font-display text-xl lg:text-3xl uppercase whitespace-nowrap hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
                 >
                   <div
                     className="absolute bottom-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity"

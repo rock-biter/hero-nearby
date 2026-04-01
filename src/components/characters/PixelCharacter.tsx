@@ -40,6 +40,8 @@ export const PixelCharacter = ({
         backgroundRepeat: "no-repeat",
         imageRendering: "pixelated",
         aspectRatio: `${width} / ${height}`,
+        maxWidth: "6rem",
+        maxHeight: "7rem",
       }}
     />
   );
