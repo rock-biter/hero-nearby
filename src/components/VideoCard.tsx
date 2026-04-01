@@ -19,6 +19,9 @@ export function VideoCard({ video }: { video: YouTubeVideo }) {
         <img
           src={video.thumbnail}
           alt={video.title}
+          width={480}
+          height={360}
+          decoding="async"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
         />
@@ -29,9 +32,9 @@ export function VideoCard({ video }: { video: YouTubeVideo }) {
         </h3>
         <div className="flex items-center justify-between">
           {publishedDate && (
-            <span className="text-sm text-foreground/60">{publishedDate}</span>
+            <span className="text-sm text-foreground/80">{publishedDate}</span>
           )}
-          <ExternalLink className="w-4 h-4 text-foreground/40 group-hover:text-primary transition-colors" />
+          <ExternalLink className="w-4 h-4 text-foreground/70 group-hover:text-primary transition-colors" />
         </div>
       </div>
     </a>

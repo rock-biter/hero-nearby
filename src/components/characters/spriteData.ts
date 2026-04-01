@@ -1,4 +1,4 @@
-import tuttiSprite from "@/assets/characters/tutti.png";
+import tuttiSprite from "@/assets/characters/tutti.webp";
 
 export const SPRITE_URL = tuttiSprite;
 export const SPRITE_WIDTH = 1387;

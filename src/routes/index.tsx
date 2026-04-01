@@ -5,6 +5,7 @@ import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { SectionDivider } from "@/components/SectionDivider";
+import { SectionHeader } from "@/components/SectionHeader";
 import { Seguici } from "@/components/Seguici";
 import { VideoCard } from "@/components/VideoCard";
 import { Workshops } from "@/components/Workshops";
@@ -39,7 +40,7 @@ function IndexPage() {
   const { videos } = Route.useLoaderData();
 
   return (
-    <main className="min-h-screen relative">
+    <main id="main-content" className="min-h-screen relative">
       <Hero />
       <ChiSiamo />
       <SectionDivider
@@ -76,22 +77,16 @@ function IndexPage() {
       />
 
       {videos.length > 0 && (
-        <section id="video" className="py-24 px-4 bg-background">
-          <div className="container mx-auto max-w-7xl">
+        <section
+          id="video"
+          className="py-24 px-4 relative overflow-hidden bg-muted"
+        >
+          <div className="absolute inset-0 opacity-60 pointer-events-none">
+            <div className="city-grid h-full w-full" />
+          </div>
+          <div className="container mx-auto max-w-7xl relative z-10">
             <div className="mb-12">
-              <div className="inline-flex items-center gap-4 mb-6">
-                <div
-                  className="w-6 h-6 bg-violet-500 border-4 border-black"
-                  style={{ imageRendering: "pixelated" }}
-                />
-                <h2
-                  className="font-pixel text-2xl md:text-4xl text-foreground uppercase tracking-tight font-black"
-                  style={{ textShadow: "6px 6px 0px rgba(0,0,0,0.1)" }}
-                >
-                  I NOSTRI VIDEO
-                </h2>
-              </div>
-              <div className="h-2 bg-violet-500 w-32 border-2 border-black" />
+              <SectionHeader title="I NOSTRI VIDEO" color="bg-violet-500" />
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

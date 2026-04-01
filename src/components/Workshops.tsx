@@ -1,6 +1,7 @@
 import { Calendar, Clock, Sparkles } from "lucide-react";
 
-import ai from "@/assets/ai.png";
+import ai from "@/assets/ai.webp";
+import { SectionHeader } from "./SectionHeader";
 
 export const Workshops = () => {
   const oneDayWorkshops = [
@@ -59,19 +60,7 @@ export const Workshops = () => {
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-4 mb-6">
-            <div
-              className="w-6 h-6 bg-yellow-500 border-4 border-black"
-              style={{ imageRendering: "pixelated" }}
-            />
-            <h2
-              className="font-pixel text-2xl md:text-4xl text-foreground uppercase tracking-tight font-black"
-              style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.1)" }}
-            >
-              I WORKSHOP
-            </h2>
-          </div>
-          <div className="h-2 bg-yellow-500 w-32 border-2 border-black mb-8" />
+          <SectionHeader title="I WORKSHOP" color="bg-yellow-500" />
           <p className="text-foreground text-xl md:text-2xl max-w-5xl leading-relaxed font-bold">
             Proponiamo{" "}
             <span className="font-display text-green-500 text-3xl bg-green-500/10 px-2 py-1">
@@ -130,6 +119,10 @@ export const Workshops = () => {
                   <img
                     src={threeDayWorkshop.logo}
                     alt={`${threeDayWorkshop.title} logo`}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    decoding="async"
                     className="w-8 h-8 object-contain bg-transparent"
                     style={{ imageRendering: "pixelated" }}
                   />

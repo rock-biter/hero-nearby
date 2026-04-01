@@ -1,13 +1,13 @@
 import {
+  createRootRoute,
   HeadContent,
   Outlet,
   Scripts,
-  createRootRoute,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { organizationJsonLd } from "@/lib/seo";
 import appCss from "@/index.css?url";
+import { organizationJsonLd } from "@/lib/seo";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -17,17 +17,14 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#ffffff" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bebas+Neue&family=Press+Start+2P&display=swap",
-      },
       { rel: "stylesheet", href: appCss },
+      {
+        rel: "preload",
+        href: "/logo.webp",
+        as: "image",
+        type: "image/webp",
+        fetchPriority: "high",
+      } as any,
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
@@ -46,6 +43,8 @@ export const Route = createRootRoute({
         href: "/favicon-16x16.png",
       },
       { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "preconnect", href: "https://i.ytimg.com" },
+      { rel: "dns-prefetch", href: "https://i.ytimg.com" },
     ],
     scripts: [
       {
@@ -73,9 +72,13 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <HeadContent />
       </head>
       <body>
-        <TooltipProvider>
-          {children}
-        </TooltipProvider>
+        <a
+          href="#main-content"
+          className="sr-only border-0 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:border-2 focus:border-black focus:font-bold"
+        >
+          Salta al contenuto principale
+        </a>
+        <TooltipProvider>{children}</TooltipProvider>
         <Scripts />
       </body>
     </html>
@@ -84,12 +87,12 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 
 function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-background">
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
+        <p className="mb-4 text-xl text-muted-foreground">Pagina non trovata</p>
+        <a href="/" className="text-primary underline hover:text-primary/80">
+          Torna alla Home
         </a>
       </div>
     </div>

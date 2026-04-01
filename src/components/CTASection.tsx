@@ -2,6 +2,7 @@ import { Check, Code2, GraduationCap, Mail } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PixelCharacter } from "./characters/PixelCharacter";
 import { characters } from "./characters/spriteData";
+import { SectionHeader } from "./SectionHeader";
 import { Button } from "./ui/button";
 
 const EMAIL = "informaticidiquartiere@gmail.com";
@@ -40,19 +41,7 @@ export const CTASection = () => {
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-16">
-          <div className="inline-flex items-center gap-4 mb-6">
-            <div
-              className="w-6 h-6 bg-blue-500 border-4 border-black"
-              style={{ imageRendering: "pixelated" }}
-            />
-            <h2
-              className="font-pixel text-2xl md:text-4xl text-foreground uppercase tracking-tight font-black"
-              style={{ textShadow: "6px 6px 0px rgba(0,0,0,0.1)" }}
-            >
-              CONTATTACI
-            </h2>
-          </div>
-          <div className="h-2 bg-blue-500 w-32 border-2 border-black" />
+          <SectionHeader title="CONTATTACI" color="bg-blue-500" />
         </div>
 
         {/* Contact cards */}
@@ -77,7 +66,12 @@ export const CTASection = () => {
               Sei uno studente? Scrivici per portarci nella tua scuola.
             </p>
 
-            <Button variant="comicBlue" size="comic" className="mt-auto" onClick={copySchools}>
+            <Button
+              variant="comicBlue"
+              size="comic"
+              className="mt-auto"
+              onClick={copySchools}
+            >
               {copiedSchools ? (
                 <Check className="w-5 h-5" strokeWidth={3} />
               ) : (
@@ -95,16 +89,20 @@ export const CTASection = () => {
                 <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
                   UNISCITI A NOI
                 </h3>
-                <p className="text-sm md:text-base font-semibold text-foreground/70 mt-1">
+                <p className="text-sm md:text-base font-semibold text-foreground/80 mt-1">
                   Developer, sistemisti e professionisti tech
                 </p>
               </div>
             </div>
             <p className="text-lg font-bold text-foreground">
-              Vuoi avere un impatto reale con le tue competenze? Unisciti a
-              noi.
+              Vuoi avere un impatto reale con le tue competenze? Unisciti a noi.
             </p>
-            <Button variant="comicBlue" size="comic" className="mt-auto" onClick={copyDevs}>
+            <Button
+              variant="comicBlue"
+              size="comic"
+              className="mt-auto"
+              onClick={copyDevs}
+            >
               {copiedDevs ? (
                 <Check className="w-5 h-5" strokeWidth={3} />
               ) : (

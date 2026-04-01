@@ -1,6 +1,7 @@
-import divulgazioneImg from "@/assets/divulgazione.jpg";
-import impattoImg from "@/assets/impatto.jpg";
-import noprofitImg from "@/assets/noprofit.jpg";
+import divulgazioneImg from "@/assets/divulgazione.webp";
+import impattoImg from "@/assets/impatto.webp";
+import noprofitImg from "@/assets/noprofit.webp";
+import { SectionHeader } from "./SectionHeader";
 import { Button } from "./ui/button";
 
 interface Station {
@@ -37,21 +38,8 @@ export const ChiSiamo = () => {
       className="relative overflow-hidden py-24 px-4 bg-background"
     >
       <div className="container mx-auto max-w-7xl relative z-10">
-        {/* Section header - brutal style */}
         <div className="mb-16">
-          <div className="inline-flex items-center gap-4 mb-6">
-            <div
-              className="w-6 h-6 bg-primary border-4 border-black"
-              style={{ imageRendering: "pixelated" }}
-            />
-            <h2
-              className="font-pixel text-2xl md:text-4xl text-foreground uppercase tracking-tight font-black"
-              style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.1)" }}
-            >
-              CHI SIAMO
-            </h2>
-          </div>
-          <div className="h-2 bg-primary w-32 border-2 border-black" />
+          <SectionHeader title="CHI SIAMO" color="bg-primary" />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
@@ -78,6 +66,10 @@ export const ChiSiamo = () => {
                 <img
                   src={station.image}
                   alt={station.title}
+                  width={700}
+                  height={700}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 md:h-56 object-cover"
                 />
               </div>

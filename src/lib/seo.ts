@@ -8,7 +8,7 @@ interface SeoParams {
 }
 
 export function seo({ title, description, canonical, ogImage }: SeoParams) {
-  const image = ogImage ?? `${BASE_URL}/logo.jpeg`;
+  const image = ogImage ?? `${BASE_URL}/logo.webp`;
   const url = `${BASE_URL}${canonical}`;
 
   return {
@@ -35,7 +35,7 @@ export const organizationJsonLd = {
   "@type": "Organization",
   name: "Informatici di Quartiere",
   url: BASE_URL,
-  logo: `${BASE_URL}/logo.jpeg`,
+  logo: `${BASE_URL}/logo.webp`,
   description:
     "Portiamo le competenze digitali dove servono, per un impatto concreto sul territorio.",
   sameAs: [
