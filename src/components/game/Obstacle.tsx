@@ -38,7 +38,8 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
-				showDelayRef.current = 2
+				showDelayRef.current = 1
+				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x,
 					y: yPos,
@@ -49,6 +50,10 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				activeRef.current = false
 				posXRef.current = OBSTACLE_FREEZE_X
 				if (meshRef.current) meshRef.current.visible = false
+				rigidBodyRef.current?.setTranslation(
+					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
+					true,
+				)
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x: OBSTACLE_FREEZE_X,
 					y: yPos,

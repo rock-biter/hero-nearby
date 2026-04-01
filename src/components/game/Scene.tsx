@@ -9,15 +9,23 @@ const debug =
 export function Scene({
 	playing,
 	onHit,
+	addDistance,
+	addBonus,
 }: {
 	playing: boolean
 	onHit: () => void
+	addDistance: (meters: number) => void
+	addBonus: (points: number) => void
 }) {
 	return (
 		<Physics gravity={[0, -20, 0]} debug={debug}>
 			<Player playing={playing} onHit={onHit} />
 			<Ground />
-			<EntityManager playing={playing} />
+			<EntityManager
+				playing={playing}
+				addDistance={addDistance}
+				addBonus={addBonus}
+			/>
 		</Physics>
 	)
 }

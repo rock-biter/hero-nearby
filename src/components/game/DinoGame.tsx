@@ -1,10 +1,12 @@
 import { Canvas } from '@react-three/fiber'
 import { Suspense, useCallback, useRef, useState } from 'react'
 import { Scene } from './Scene'
+import { useScore } from './useScore'
 
 export function DinoGame() {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [playing, setPlaying] = useState(false)
+	const { score, addDistance, addBonus, reset: resetScore } = useScore()
 
 	const handleClick = useCallback(() => {
 		if (!playing) return
@@ -18,7 +20,8 @@ export function DinoGame() {
 
 	const handleHit = useCallback(() => {
 		setPlaying(false)
-	}, [])
+		resetScore()
+	}, [resetScore])
 
 	return (
 		<div
@@ -62,9 +65,18 @@ export function DinoGame() {
 				}}
 			>
 				<Suspense fallback={null}>
-					<Scene playing={playing} onHit={handleHit} />
+					<Scene
+						playing={playing}
+						onHit={handleHit}
+						addDistance={addDistance}
+						addBonus={addBonus}
+					/>
 				</Suspense>
 			</Canvas>
+
+			<div className='absolute top-4 right-4 z-10 font-mono text-4xl font-bold text-white drop-shadow-md'>
+				{score}
+			</div>
 
 			{!playing && (
 				<button

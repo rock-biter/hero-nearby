@@ -1,0 +1,41 @@
+import { useCallback, useRef, useState } from 'react'
+
+export interface ScoreManager {
+	score: number
+	addDistance: (meters: number) => void
+	addBonus: (points: number) => void
+	reset: () => void
+}
+
+export function useScore(): ScoreManager {
+	const scoreRef = useRef(0)
+	const [score, setScore] = useState(0)
+
+	const flush = useCallback(() => {
+		const rounded = Math.floor(scoreRef.current)
+		setScore(rounded)
+	}, [])
+
+	const addDistance = useCallback(
+		(meters: number) => {
+			scoreRef.current += meters
+			flush()
+		},
+		[flush],
+	)
+
+	const addBonus = useCallback(
+		(points: number) => {
+			scoreRef.current += points
+			flush()
+		},
+		[flush],
+	)
+
+	const reset = useCallback(() => {
+		scoreRef.current = 0
+		setScore(0)
+	}, [])
+
+	return { score, addDistance, addBonus, reset }
+}

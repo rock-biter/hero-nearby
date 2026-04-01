@@ -11,6 +11,8 @@ import {
 
 interface EntityManagerProps {
 	playing: boolean
+	addDistance: (meters: number) => void
+	addBonus: (points: number) => void
 }
 
 const PRINTER_POOL_SIZE = 3
@@ -23,7 +25,11 @@ function shuffle(arr: number[]) {
 	return arr
 }
 
-export function EntityManager({ playing }: EntityManagerProps) {
+export function EntityManager({
+	playing,
+	addDistance,
+	addBonus,
+}: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
 	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
@@ -49,7 +55,9 @@ export function EntityManager({ playing }: EntityManagerProps) {
 	useFrame((_, delta) => {
 		if (!playing) return
 
-		distanceRef.current += GAME_SPEED * delta
+		const distance = GAME_SPEED * delta
+		distanceRef.current += distance
+		addDistance(distance)
 
 		if (
 			distanceRef.current >= nextSpawnDistanceRef.current &&
@@ -83,6 +91,7 @@ export function EntityManager({ playing }: EntityManagerProps) {
 					}}
 					playing={playing}
 					onFreeze={handleFreeze}
+					addBonus={addBonus}
 				/>
 			))}
 		</>
