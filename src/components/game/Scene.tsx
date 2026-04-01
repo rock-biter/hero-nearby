@@ -1,12 +1,23 @@
 import { Physics } from '@react-three/rapier'
+import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
 
-export function Scene({ playing }: { playing: boolean }) {
+const debug =
+	new URLSearchParams(window.location.search).get('debug') === 'true'
+
+export function Scene({
+	playing,
+	onHit,
+}: {
+	playing: boolean
+	onHit: () => void
+}) {
 	return (
-		<Physics gravity={[0, -20, 0]}>
-			<Player playing={playing} />
+		<Physics gravity={[0, -20, 0]} debug={debug}>
+			<Player playing={playing} onHit={onHit} />
 			<Ground />
+			<EntityManager playing={playing} />
 		</Physics>
 	)
 }

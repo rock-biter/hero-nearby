@@ -16,6 +16,10 @@ export function DinoGame() {
 		setPlaying(true)
 	}, [])
 
+	const handleHit = useCallback(() => {
+		setPlaying(false)
+	}, [])
+
 	return (
 		<div
 			ref={containerRef}
@@ -58,7 +62,7 @@ export function DinoGame() {
 				}}
 			>
 				<Suspense fallback={null}>
-					<Scene playing={playing} />
+					<Scene playing={playing} onHit={handleHit} />
 				</Suspense>
 			</Canvas>
 

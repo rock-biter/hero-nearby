@@ -42,11 +42,30 @@ function PlayerSprite({
 	)
 }
 
-export function Player({ playing }: { playing: boolean }) {
+export function Player({
+	playing,
+	onHit,
+}: {
+	playing: boolean
+	onHit?: () => void
+}) {
 	const rigidBodyRef = useRef<RapierRigidBody>(null)
 	const [canJump, setCanJump] = useState(true)
 	const [jumpPhase, setJumpPhase] = useState<JumpPhase>('none')
 	const launchTimerRef = useRef(0)
+
+	// Reset player state when game stops
+	useEffect(() => {
+		if (!playing && rigidBodyRef.current) {
+			rigidBodyRef.current.setTranslation(
+				{ x: -4, y: GROUND_Y + PLAYER_SIZE / 2 + 0.51, z: 0 },
+				true,
+			)
+			rigidBodyRef.current.setLinvel({ x: 0, y: 0, z: 0 }, true)
+			setJumpPhase('none')
+			setCanJump(true)
+		}
+	}, [playing])
 
 	const jump = useCallback(() => {
 		if (!rigidBodyRef.current || !canJump || !playing) return
@@ -124,8 +143,14 @@ export function Player({ playing }: { playing: boolean }) {
 			mass={1}
 			gravityScale={2.5}
 			colliders={false}
+			onIntersectionEnter={() => {
+				if (playing) onHit?.()
+			}}
 		>
-			<CuboidCollider args={[PLAYER_SIZE / 2, PLAYER_SIZE / 2, 0.25]} />
+			<CuboidCollider
+				args={[PLAYER_SIZE / 8, (PLAYER_SIZE * 3) / 8, 0.25]}
+				position={[0, +(PLAYER_SIZE * 3) / 8 - PLAYER_SIZE / 2, 0]}
+			/>
 			<PlayerSprite jumpPhase={jumpPhase} playing={playing} />
 		</RigidBody>
 	)

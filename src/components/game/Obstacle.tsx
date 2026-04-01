@@ -1,58 +1,93 @@
 import { useFrame } from '@react-three/fiber'
-import { CuboidCollider, RigidBody } from '@react-three/rapier'
-import { useRef } from 'react'
-import type { Group } from 'three'
+import {
+	CuboidCollider,
+	RigidBody,
+	type RapierRigidBody,
+} from '@react-three/rapier'
+import { forwardRef, useImperativeHandle, useRef } from 'react'
 import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X } from './constants'
 
-interface ObstacleProps {
-	width?: number
-	height?: number
-	x: number
-	speedFactor?: number
-	playing: boolean
-	active: boolean
-	onFreeze?: () => void
+export interface ObstacleHandle {
+	activate(x: number): void
+	freeze(): void
 }
 
-export function Obstacle({
-	width = 2,
-	height = 2,
-	x,
-	speedFactor = 1,
-	playing,
-	active,
-	onFreeze,
-}: ObstacleProps) {
-	const meshRef = useRef<Group>(null)
-	const posRef = useRef(x)
-	const frozenRef = useRef(false)
+interface ObstacleProps {
+	id: number
+	width?: number
+	height?: number
+	speedFactor?: number
+	playing: boolean
+	onFreeze: (id: number) => void
+}
 
-	useFrame((_, delta) => {
-		if (!meshRef.current || !playing || !active || frozenRef.current) return
+export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
+	function Obstacle(
+		{ id, width = 2, height = 2, speedFactor = 1, playing, onFreeze },
+		ref,
+	) {
+		const rigidBodyRef = useRef<RapierRigidBody>(null)
+		const activeRef = useRef(false)
+		const posXRef = useRef(OBSTACLE_FREEZE_X)
+		const yPos = GROUND_Y + height / 2
 
-		posRef.current -= GAME_SPEED * speedFactor * delta
+		useImperativeHandle(ref, () => ({
+			activate(x: number) {
+				posXRef.current = x
+				activeRef.current = true
+				rigidBodyRef.current?.setNextKinematicTranslation({
+					x,
+					y: yPos,
+					z: 0,
+				})
+			},
+			freeze() {
+				activeRef.current = false
+				posXRef.current = OBSTACLE_FREEZE_X
+				rigidBodyRef.current?.setNextKinematicTranslation({
+					x: OBSTACLE_FREEZE_X,
+					y: yPos,
+					z: 0,
+				})
+			},
+		}))
 
-		if (posRef.current < OBSTACLE_FREEZE_X) {
-			frozenRef.current = true
-			onFreeze?.()
-			return
-		}
+		useFrame((_, delta) => {
+			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
-		meshRef.current.position.x = posRef.current
-	})
+			posXRef.current -= GAME_SPEED * speedFactor * delta
 
-	return (
-		<group
-			ref={meshRef}
-			position={[posRef.current, GROUND_Y + height / 2, 0]}
-		>
-			<RigidBody type='fixed' colliders={false}>
-				<CuboidCollider args={[width / 2, height / 2, 0.25]} />
+			if (posXRef.current < OBSTACLE_FREEZE_X) {
+				activeRef.current = false
+				rigidBodyRef.current.setNextKinematicTranslation({
+					x: OBSTACLE_FREEZE_X,
+					y: yPos,
+					z: 0,
+				})
+				onFreeze(id)
+				return
+			}
+
+			rigidBodyRef.current.setNextKinematicTranslation({
+				x: posXRef.current,
+				y: yPos,
+				z: 0,
+			})
+		})
+
+		return (
+			<RigidBody
+				ref={rigidBodyRef}
+				type='kinematicPosition'
+				position={[OBSTACLE_FREEZE_X, yPos, 0]}
+				colliders={false}
+			>
+				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
 				<mesh>
 					<boxGeometry args={[width, height, 0.5]} />
 					<meshBasicMaterial color='#666' />
 				</mesh>
 			</RigidBody>
-		</group>
-	)
-}
+		)
+	},
+)

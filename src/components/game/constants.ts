@@ -6,7 +6,7 @@ export const GAME_SPEED = 8
 export const OBSTACLE_FREEZE_X = -20
 export const OBSTACLE_SPAWN_X = 20
 export const OBSTACLE_POOL_SIZE = 5
-export const SPAWN_DISTANCE_INTERVAL = 12
+export const SPAWN_DISTANCE_INTERVAL = 20
 
 export interface SpriteAnimation {
 	row: number
