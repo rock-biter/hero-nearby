@@ -67,7 +67,7 @@ export function EntityManager({
 			obstacleRefs.current[id]?.activate(OBSTACLE_SPAWN_X)
 			nextSpawnDistanceRef.current += SPAWN_DISTANCE_INTERVAL
 		}
-	})
+	}, -1)
 
 	return (
 		<>

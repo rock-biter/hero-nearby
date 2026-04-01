@@ -1,12 +1,43 @@
-import { RigidBody } from '@react-three/rapier'
-import { GROUND_HEIGHT, GROUND_Y } from './constants'
+import { useFrame, useLoader } from '@react-three/fiber'
+import { CuboidCollider, RigidBody } from '@react-three/rapier'
+import { useRef } from 'react'
+import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
+import { GAME_SPEED, GROUND_HEIGHT, GROUND_Y } from './constants'
 
-export function Ground() {
+const GROUND_WIDTH = 80
+const MESH_OVERFLOW = 1.2
+
+export function Ground({ playing }: { playing: boolean }) {
+	const texture = useLoader(TextureLoader, '/game/sprite/ground.png')
+	const initialized = useRef(false)
+
+	if (!initialized.current) {
+		texture.wrapS = RepeatWrapping
+		texture.magFilter = NearestFilter
+		texture.minFilter = NearestFilter
+		const aspect = texture.image.width / texture.image.height
+		texture.repeat.set(
+			GROUND_WIDTH / ((GROUND_HEIGHT + MESH_OVERFLOW) * aspect),
+			1,
+		)
+		initialized.current = true
+	}
+
+	useFrame((_, delta) => {
+		if (!playing) return
+		texture.offset.x += (GAME_SPEED * delta * texture.repeat.x) / GROUND_WIDTH
+	}, -1)
+
 	return (
-		<RigidBody type='fixed' position={[0, GROUND_Y - GROUND_HEIGHT / 2, 0]}>
-			<mesh>
-				<boxGeometry args={[80, GROUND_HEIGHT, 1]} />
-				<meshBasicMaterial color='#a3a3a3' />
+		<RigidBody
+			type='fixed'
+			position={[0, GROUND_Y - GROUND_HEIGHT / 2, 0]}
+			colliders={false}
+		>
+			<CuboidCollider args={[GROUND_WIDTH / 2, GROUND_HEIGHT / 2, 0.5]} />
+			<mesh position={[0, -MESH_OVERFLOW + GROUND_HEIGHT / 2, 0]}>
+				<planeGeometry args={[GROUND_WIDTH, GROUND_HEIGHT / 2]} />
+				<meshBasicMaterial map={texture} />
 			</mesh>
 		</RigidBody>
 	)

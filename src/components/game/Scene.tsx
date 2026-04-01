@@ -20,7 +20,7 @@ export function Scene({
 	return (
 		<Physics gravity={[0, -20, 0]} debug={debug}>
 			<Player playing={playing} onHit={onHit} />
-			<Ground />
+			<Ground playing={playing} />
 			<EntityManager
 				playing={playing}
 				addDistance={addDistance}

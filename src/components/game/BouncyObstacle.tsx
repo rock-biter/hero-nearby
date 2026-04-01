@@ -49,7 +49,6 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
 		const stompedRef = useRef(false)
 		const [stomped, setStomped] = useState(false)
-		const showDelayRef = useRef(-1)
 		const yPos = GROUND_Y + height / 2
 
 		const handleStomp = useCallback(() => {
@@ -68,15 +67,9 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				activeRef.current = true
 				stompedRef.current = false
 				setStomped(false)
-				if (groupRef.current) groupRef.current.visible = false
-				showDelayRef.current = 1
+				if (groupRef.current) groupRef.current.visible = true
 				onReset?.()
 				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
-				rigidBodyRef.current?.setNextKinematicTranslation({
-					x,
-					y: yPos,
-					z: 0,
-				})
 				if (rigidBodyRef.current) {
 					rigidBodyRef.current.userData = {
 						type: 'bouncy',
@@ -95,46 +88,30 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
 					true,
 				)
-				rigidBodyRef.current?.setNextKinematicTranslation({
-					x: OBSTACLE_FREEZE_X,
-					y: yPos,
-					z: 0,
-				})
 			},
 		}))
 
 		useFrame((_, delta) => {
 			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
-			if (showDelayRef.current > 0) {
-				showDelayRef.current--
-				return
-			}
-			if (showDelayRef.current === 0) {
-				if (groupRef.current) groupRef.current.visible = true
-				showDelayRef.current = -1
-			}
-
 			posXRef.current -= GAME_SPEED * speedFactor * delta
 
 			if (posXRef.current < OBSTACLE_FREEZE_X) {
 				activeRef.current = false
 				if (groupRef.current) groupRef.current.visible = false
-				rigidBodyRef.current.setNextKinematicTranslation({
-					x: OBSTACLE_FREEZE_X,
-					y: yPos,
-					z: 0,
-				})
+				rigidBodyRef.current.setTranslation(
+					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
+					true,
+				)
 				onFreeze(id)
 				return
 			}
 
-			rigidBodyRef.current.setNextKinematicTranslation({
-				x: posXRef.current,
-				y: yPos,
-				z: 0,
-			})
-		})
+			rigidBodyRef.current.setTranslation(
+				{ x: posXRef.current, y: yPos, z: 0 },
+				true,
+			)
+		}, -1)
 
 		return (
 			<RigidBody
