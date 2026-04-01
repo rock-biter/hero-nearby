@@ -1,11 +1,19 @@
 import { useLoader } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import type { GameState } from './DinoGame'
 import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
+import { CABLES_SPRITE, PLAYER_SPRITE, PRINTER_SPRITE } from './constants'
+
+// Preload ALL textures at module level so useLoader never suspends
+useLoader.preload(TextureLoader, PLAYER_SPRITE.url)
+useLoader.preload(TextureLoader, CABLES_SPRITE.url)
+useLoader.preload(TextureLoader, PRINTER_SPRITE.url)
+useLoader.preload(TextureLoader, '/game/sprite/ground.png')
+useLoader.preload(TextureLoader, '/game/ui/game-over.png')
 
 const debug =
 	new URLSearchParams(window.location.search).get('debug') === 'true'
@@ -69,7 +77,11 @@ export function Scene({
 				addDistance={addDistance}
 				addBonus={addBonus}
 			/>
-			{showGameOver && <GameOver />}
+			{showGameOver && (
+				<Suspense fallback={null}>
+					<GameOver />
+				</Suspense>
+			)}
 		</Physics>
 	)
 }
