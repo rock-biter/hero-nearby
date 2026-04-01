@@ -4,8 +4,8 @@ import {
 	RigidBody,
 	type RapierRigidBody,
 } from '@react-three/rapier'
-import { forwardRef, useImperativeHandle, useRef } from 'react'
-import type { Mesh } from 'three'
+import { type ReactNode, forwardRef, useImperativeHandle, useRef } from 'react'
+import type { Group } from 'three'
 import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X } from './constants'
 
 export interface ObstacleHandle {
@@ -20,7 +20,10 @@ interface ObstacleProps {
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
+	onActivate?: () => void
+	onHit?: () => void
 	renderOrder?: number
+	children?: ReactNode
 }
 
 export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
@@ -32,12 +35,15 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 			speedFactor = 1,
 			playing,
 			onFreeze,
+			onActivate,
+			onHit,
 			renderOrder = 0,
+			children,
 		},
 		ref,
 	) {
 		const rigidBodyRef = useRef<RapierRigidBody>(null)
-		const meshRef = useRef<Mesh>(null)
+		const groupRef = useRef<Group>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
 		const yPos = GROUND_Y + height / 2
@@ -46,13 +52,14 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
-				if (meshRef.current) meshRef.current.visible = true
+				if (groupRef.current) groupRef.current.visible = true
 				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
+				onActivate?.()
 			},
 			freeze() {
 				activeRef.current = false
 				posXRef.current = OBSTACLE_FREEZE_X
-				if (meshRef.current) meshRef.current.visible = false
+				if (groupRef.current) groupRef.current.visible = false
 				rigidBodyRef.current?.setTranslation(
 					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
 					true,
@@ -67,7 +74,7 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 
 			if (posXRef.current < OBSTACLE_FREEZE_X) {
 				activeRef.current = false
-				if (meshRef.current) meshRef.current.visible = false
+				if (groupRef.current) groupRef.current.visible = false
 				rigidBodyRef.current.setTranslation(
 					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
 					true,
@@ -88,13 +95,17 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				type='kinematicPosition'
 				position={[OBSTACLE_FREEZE_X, yPos, 0]}
 				colliders={false}
-				userData={{ type: 'deadly' }}
+				userData={{ type: 'deadly', onHit }}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<mesh ref={meshRef} visible={false} renderOrder={renderOrder}>
-					<boxGeometry args={[width, height, 0.5]} />
-					<meshBasicMaterial color='#666' depthTest={false} />
-				</mesh>
+				<group ref={groupRef} visible={false} renderOrder={renderOrder}>
+					{children ?? (
+						<mesh>
+							<boxGeometry args={[width, height, 0.5]} />
+							<meshBasicMaterial color='#666' depthTest={false} />
+						</mesh>
+					)}
+				</group>
 			</RigidBody>
 		)
 	},

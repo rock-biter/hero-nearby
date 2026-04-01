@@ -58,6 +58,7 @@ function PlayerSprite({
 	}
 
 	const texture = useSprite(PLAYER_SPRITE, animation, 16, manualFrame)
+	const ghostTexture = useSprite(PLAYER_SPRITE, 'death', 1, 2)
 
 	const yOffset = deathPhase === 'landed' ? -0.5 : 0
 
@@ -70,6 +71,17 @@ function PlayerSprite({
 				alphaTest={0.5}
 				depthTest={false}
 			/>
+			{deathPhase === 'landed' && (
+				<mesh position={[2, -0.5, 0]} renderOrder={renderOrder}>
+					<planeGeometry args={[PLAYER_SIZE, PLAYER_SIZE]} />
+					<meshBasicMaterial
+						map={ghostTexture}
+						transparent
+						alphaTest={0.5}
+						depthTest={false}
+					/>
+				</mesh>
+			)}
 		</mesh>
 	)
 }
@@ -80,11 +92,13 @@ export function Player({
 	gameState,
 	onHit,
 	onDeathComplete,
+	onLanded,
 	renderOrder = 0,
 }: {
 	gameState: GameState
 	onHit?: () => void
 	onDeathComplete?: () => void
+	onLanded?: () => void
 	renderOrder?: number
 }) {
 	const rigidBodyRef = useRef<RapierRigidBody>(null)
@@ -146,6 +160,7 @@ export function Player({
 					if (onGround) {
 						setDeathPhase('landed')
 						deathTimerRef.current = 0
+						onLanded?.()
 					}
 					break
 				case 'landed':
@@ -218,7 +233,7 @@ export function Player({
 			onIntersectionEnter={({ other }) => {
 				if (gameStateRef.current !== 'running' || !rigidBodyRef.current) return
 				const data = other.rigidBody?.userData as
-					| { type?: string; onStomp?: () => void }
+					| { type?: string; onStomp?: () => void; onHit?: () => void }
 					| undefined
 				if (data?.type === 'stomped') return
 				if (data?.type === 'bouncy') {
@@ -234,6 +249,7 @@ export function Player({
 						return
 					}
 				}
+				data?.onHit?.()
 				onHit?.()
 			}}
 		>
@@ -247,15 +263,6 @@ export function Player({
 				deathPhase={deathPhase}
 				renderOrder={renderOrder}
 			/>
-			{deathPhase === 'landed' && (
-				<mesh
-					position={[0, PLAYER_SIZE + 0.5, 1]}
-					renderOrder={renderOrder + 1}
-				>
-					<planeGeometry args={[5, 1.5]} />
-					<meshBasicMaterial color='#333' depthTest={false} />
-				</mesh>
-			)}
 		</RigidBody>
 	)
 }

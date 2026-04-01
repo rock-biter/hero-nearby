@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
+import { Cables } from './Cables'
 import type { GameState } from './DinoGame'
-import { Obstacle, type ObstacleHandle } from './Obstacle'
+import type { ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
 import {
 	GAME_SPEED,
@@ -16,7 +17,7 @@ interface EntityManagerProps {
 	addBonus: (points: number) => void
 }
 
-const PRINTER_POOL_SIZE = 3
+const PRINTER_POOL_SIZE = 2
 
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
@@ -75,7 +76,7 @@ export function EntityManager({
 	return (
 		<>
 			{Array.from({ length: OBSTACLE_POOL_SIZE }, (_, i) => (
-				<Obstacle
+				<Cables
 					key={i}
 					id={i}
 					ref={(el) => {
