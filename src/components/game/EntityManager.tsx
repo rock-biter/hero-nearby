@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
-import { BouncyObstacle } from './BouncyObstacle'
 import { Obstacle, type ObstacleHandle } from './Obstacle'
+import { Printer } from './Printer'
 import {
 	GAME_SPEED,
 	OBSTACLE_POOL_SIZE,
@@ -13,12 +13,20 @@ interface EntityManagerProps {
 	playing: boolean
 }
 
-const BOUNCY_POOL_SIZE = 3
+const PRINTER_POOL_SIZE = 3
+
+function shuffle(arr: number[]) {
+	for (let i = arr.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1))
+		;[arr[i], arr[j]] = [arr[j], arr[i]]
+	}
+	return arr
+}
 
 export function EntityManager({ playing }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
-	const totalPool = OBSTACLE_POOL_SIZE + BOUNCY_POOL_SIZE
-	const queueRef = useRef<number[]>([...Array(totalPool).keys()])
+	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
+	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 
@@ -30,7 +38,7 @@ export function EntityManager({ playing }: EntityManagerProps) {
 			for (const handle of obstacleRefs.current) {
 				handle?.freeze()
 			}
-			queueRef.current = [...Array(totalPool).keys()]
+			queueRef.current = shuffle([...Array(totalPool).keys()])
 		}
 	}, [playing, totalPool])
 
@@ -66,9 +74,9 @@ export function EntityManager({ playing }: EntityManagerProps) {
 					onFreeze={handleFreeze}
 				/>
 			))}
-			{Array.from({ length: BOUNCY_POOL_SIZE }, (_, i) => (
-				<BouncyObstacle
-					key={`bouncy-${i}`}
+			{Array.from({ length: PRINTER_POOL_SIZE }, (_, i) => (
+				<Printer
+					key={`printer-${i}`}
 					id={OBSTACLE_POOL_SIZE + i}
 					ref={(el) => {
 						obstacleRefs.current[OBSTACLE_POOL_SIZE + i] = el

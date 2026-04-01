@@ -5,13 +5,13 @@ import {
 	type RapierRigidBody,
 } from '@react-three/rapier'
 import {
+	type ReactNode,
 	forwardRef,
 	useCallback,
 	useImperativeHandle,
 	useRef,
 	useState,
 } from 'react'
-import type { Mesh } from 'three'
 import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 
@@ -22,30 +22,44 @@ interface BouncyObstacleProps {
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
+	onStomp?: () => void
+	onReset?: () => void
+	children: (stomped: boolean) => ReactNode
 }
 
 export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 	function BouncyObstacle(
-		{ id, width = 2, height = 1.5, speedFactor = 1, playing, onFreeze },
+		{
+			id,
+			width = 2,
+			height = 1.5,
+			speedFactor = 1,
+			playing,
+			onFreeze,
+			onStomp,
+			onReset,
+			children,
+		},
 		ref,
 	) {
 		const rigidBodyRef = useRef<RapierRigidBody>(null)
-		const meshRef = useRef<Mesh>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
 		const stompedRef = useRef(false)
 		const [stomped, setStomped] = useState(false)
 		const showDelayRef = useRef(-1)
+		const [visible, setVisible] = useState(false)
 		const yPos = GROUND_Y + height / 2
 
 		const handleStomp = useCallback(() => {
 			if (stompedRef.current) return
 			stompedRef.current = true
 			setStomped(true)
+			onStomp?.()
 			if (rigidBodyRef.current) {
 				rigidBodyRef.current.userData = { type: 'stomped' }
 			}
-		}, [])
+		}, [onStomp])
 
 		useImperativeHandle(ref, () => ({
 			activate(x: number) {
@@ -53,7 +67,9 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				activeRef.current = true
 				stompedRef.current = false
 				setStomped(false)
+				setVisible(false)
 				showDelayRef.current = 2
+				onReset?.()
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x,
 					y: yPos,
@@ -70,8 +86,9 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				activeRef.current = false
 				stompedRef.current = false
 				setStomped(false)
+				setVisible(false)
 				posXRef.current = OBSTACLE_FREEZE_X
-				if (meshRef.current) meshRef.current.visible = false
+				onReset?.()
 				rigidBodyRef.current?.setNextKinematicTranslation({
 					x: OBSTACLE_FREEZE_X,
 					y: yPos,
@@ -88,7 +105,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				return
 			}
 			if (showDelayRef.current === 0) {
-				if (meshRef.current) meshRef.current.visible = true
+				setVisible(true)
 				showDelayRef.current = -1
 			}
 
@@ -96,7 +113,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 
 			if (posXRef.current < OBSTACLE_FREEZE_X) {
 				activeRef.current = false
-				if (meshRef.current) meshRef.current.visible = false
+				setVisible(false)
 				rigidBodyRef.current.setNextKinematicTranslation({
 					x: OBSTACLE_FREEZE_X,
 					y: yPos,
@@ -119,13 +136,14 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				type='kinematicPosition'
 				position={[OBSTACLE_FREEZE_X, yPos, 0]}
 				colliders={false}
-				userData={{ type: 'bouncy', onStomp: handleStomp }}
+				userData={
+					stomped
+						? { type: 'stomped' }
+						: { type: 'bouncy', onStomp: handleStomp }
+				}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<mesh ref={meshRef} visible={false}>
-					<boxGeometry args={[width, height, 0.5]} />
-					<meshBasicMaterial color={stomped ? '#aaa' : '#4ade80'} />
-				</mesh>
+				<group visible={visible}>{children(stomped)}</group>
 			</RigidBody>
 		)
 	},

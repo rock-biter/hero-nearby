@@ -9,7 +9,16 @@ export function useSprite(
 	fps = 10,
 	manualFrame?: number,
 ) {
-	const texture = useLoader(TextureLoader, config.url)
+	const baseTexture = useLoader(TextureLoader, config.url)
+
+	const texture = useMemo(() => {
+		const clone = baseTexture.clone()
+		clone.magFilter = NearestFilter
+		clone.minFilter = NearestFilter
+		clone.repeat.set(1 / config.columns, 1 / config.rows)
+		return clone
+	}, [baseTexture, config])
+
 	const frameRef = useRef(0)
 	const elapsedRef = useRef(0)
 
@@ -20,13 +29,6 @@ export function useSprite(
 		frameRef.current = 0
 		elapsedRef.current = 0
 	}, [animation])
-
-	useMemo(() => {
-		if (!texture) return
-		texture.magFilter = NearestFilter
-		texture.minFilter = NearestFilter
-		texture.repeat.set(1 / config.columns, 1 / config.rows)
-	}, [texture, config])
 
 	useFrame((_, delta) => {
 		if (!texture || !anim) return

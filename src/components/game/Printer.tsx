@@ -1,0 +1,46 @@
+import { forwardRef } from 'react'
+import { PRINTER_SPRITE } from './constants'
+import type { ObstacleHandle } from './Obstacle'
+import { BouncyObstacle } from './BouncyObstacle'
+import { useSprite } from './useSprite'
+
+interface PrinterProps {
+	id: number
+	speedFactor?: number
+	playing: boolean
+	onFreeze: (id: number) => void
+}
+
+const SIZE = 2
+const MESH_SIZE = 2.5
+const MESH_OFFSET_Y = (MESH_SIZE - SIZE) / 2
+
+function PrinterSprite({ stomped }: { stomped: boolean }) {
+	const animation = stomped ? 'stomped' : 'idle'
+	const texture = useSprite(PRINTER_SPRITE, animation, 1, 0)
+
+	return (
+		<mesh position={[0, MESH_OFFSET_Y, 0]}>
+			<planeGeometry args={[MESH_SIZE, MESH_SIZE]} />
+			<meshBasicMaterial map={texture} transparent alphaTest={0.5} />
+		</mesh>
+	)
+}
+
+export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
+	function Printer({ id, speedFactor = 1, playing, onFreeze }, ref) {
+		return (
+			<BouncyObstacle
+				ref={ref}
+				id={id}
+				width={SIZE}
+				height={SIZE}
+				speedFactor={speedFactor}
+				playing={playing}
+				onFreeze={onFreeze}
+			>
+				{(stomped) => <PrinterSprite stomped={stomped} />}
+			</BouncyObstacle>
+		)
+	},
+)

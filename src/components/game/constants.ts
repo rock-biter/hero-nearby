@@ -32,3 +32,13 @@ export const PLAYER_SPRITE: SpritesheetConfig = {
 		idle: { row: 2, startCol: 1, frames: 1 },
 	},
 }
+
+export const PRINTER_SPRITE: SpritesheetConfig = {
+	url: '/game/sprite/print.png',
+	columns: 2,
+	rows: 1,
+	animations: {
+		idle: { row: 0, startCol: 0, frames: 1 },
+		stomped: { row: 0, startCol: 1, frames: 1 },
+	},
+}

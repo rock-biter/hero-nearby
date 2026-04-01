@@ -24,7 +24,7 @@ interface ObstacleProps {
 
 export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 	function Obstacle(
-		{ id, width = 2, height = 2, speedFactor = 1, playing, onFreeze },
+		{ id, width = 2, height = 1, speedFactor = 1, playing, onFreeze },
 		ref,
 	) {
 		const rigidBodyRef = useRef<RapierRigidBody>(null)
