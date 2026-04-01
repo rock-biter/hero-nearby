@@ -18,10 +18,20 @@ const JUMP_FRAME_MAP: Record<Exclude<JumpPhase, 'none'>, number> = {
 	landing: 3,
 }
 
-function PlayerSprite({ jumpPhase }: { jumpPhase: JumpPhase }) {
+function PlayerSprite({
+	jumpPhase,
+	playing,
+}: {
+	jumpPhase: JumpPhase
+	playing: boolean
+}) {
 	const isJumping = jumpPhase !== 'none'
-	const animation = isJumping ? 'jump' : 'run'
-	const manualFrame = isJumping ? JUMP_FRAME_MAP[jumpPhase] : undefined
+	const animation = !playing ? 'idle' : isJumping ? 'jump' : 'run'
+	const manualFrame = !playing
+		? 0
+		: isJumping
+			? JUMP_FRAME_MAP[jumpPhase]
+			: undefined
 	const texture = useSprite(PLAYER_SPRITE, animation, 16, manualFrame)
 
 	return (
@@ -32,14 +42,14 @@ function PlayerSprite({ jumpPhase }: { jumpPhase: JumpPhase }) {
 	)
 }
 
-export function Player() {
+export function Player({ playing }: { playing: boolean }) {
 	const rigidBodyRef = useRef<RapierRigidBody>(null)
 	const [canJump, setCanJump] = useState(true)
 	const [jumpPhase, setJumpPhase] = useState<JumpPhase>('none')
 	const launchTimerRef = useRef(0)
 
 	const jump = useCallback(() => {
-		if (!rigidBodyRef.current || !canJump) return
+		if (!rigidBodyRef.current || !canJump || !playing) return
 
 		const velocity = rigidBodyRef.current.linvel()
 		// Only jump if roughly on the ground
@@ -49,7 +59,7 @@ export function Player() {
 			setJumpPhase('launch')
 			launchTimerRef.current = 0
 		}
-	}, [canJump])
+	}, [canJump, playing])
 
 	useFrame((_, delta) => {
 		if (!rigidBodyRef.current) return
@@ -116,7 +126,7 @@ export function Player() {
 			colliders={false}
 		>
 			<CuboidCollider args={[PLAYER_SIZE / 2, PLAYER_SIZE / 2, 0.25]} />
-			<PlayerSprite jumpPhase={jumpPhase} />
+			<PlayerSprite jumpPhase={jumpPhase} playing={playing} />
 		</RigidBody>
 	)
 }

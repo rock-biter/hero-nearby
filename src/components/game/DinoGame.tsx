@@ -1,13 +1,19 @@
 import { Canvas } from '@react-three/fiber'
-import { Suspense, useCallback, useRef } from 'react'
+import { Suspense, useCallback, useRef, useState } from 'react'
 import { Scene } from './Scene'
 
 export function DinoGame() {
 	const containerRef = useRef<HTMLDivElement>(null)
+	const [playing, setPlaying] = useState(false)
 
 	const handleClick = useCallback(() => {
+		if (!playing) return
 		// Dispatch a spacebar event so the Player picks it up
 		window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }))
+	}, [playing])
+
+	const handlePlay = useCallback(() => {
+		setPlaying(true)
 	}, [])
 
 	return (
@@ -19,10 +25,14 @@ export function DinoGame() {
 			onKeyDown={(e) => {
 				if (e.code === 'Space') {
 					e.preventDefault()
-					handleClick()
+					if (!playing) {
+						handlePlay()
+					} else {
+						handleClick()
+					}
 				}
 			}}
-			className='w-full h-162.5 cursor-pointer select-none overflow-hidden outline-0'
+			className='relative w-full h-162.5 cursor-pointer select-none overflow-hidden outline-0'
 			style={{ background: '#A1DCFA' }}
 		>
 			<Canvas
@@ -48,9 +58,22 @@ export function DinoGame() {
 				}}
 			>
 				<Suspense fallback={null}>
-					<Scene />
+					<Scene playing={playing} />
 				</Suspense>
 			</Canvas>
+
+			{!playing && (
+				<button
+					type='button'
+					onClick={(e) => {
+						e.stopPropagation()
+						handlePlay()
+					}}
+					className='absolute z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-1/2 m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0'
+					style={{ backgroundImage: "url('/game/ui/play.png')" }}
+					aria-label='Avvia il gioco'
+				/>
+			)}
 		</div>
 	)
 }

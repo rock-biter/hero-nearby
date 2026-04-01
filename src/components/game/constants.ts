@@ -23,5 +23,6 @@ export const PLAYER_SPRITE: SpritesheetConfig = {
 	animations: {
 		run: { row: 0, startCol: 0, frames: 6 },
 		jump: { row: 1, startCol: 0, frames: 4 },
+		idle: { row: 2, startCol: 1, frames: 1 },
 	},
 }
