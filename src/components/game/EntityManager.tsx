@@ -1,5 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
+import type { GameState } from './DinoGame'
 import { Obstacle, type ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
 import {
@@ -10,7 +11,7 @@ import {
 } from './constants'
 
 interface EntityManagerProps {
-	playing: boolean
+	gameState: GameState
 	addDistance: (meters: number) => void
 	addBonus: (points: number) => void
 }
@@ -26,7 +27,7 @@ function shuffle(arr: number[]) {
 }
 
 export function EntityManager({
-	playing,
+	gameState,
 	addDistance,
 	addBonus,
 }: EntityManagerProps) {
@@ -36,9 +37,11 @@ export function EntityManager({
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 
-	// Reset when game stops
+	const running = gameState === 'running'
+
+	// Reset only when returning to idle (not during dying)
 	useEffect(() => {
-		if (!playing) {
+		if (gameState === 'idle') {
 			distanceRef.current = 0
 			nextSpawnDistanceRef.current = SPAWN_DISTANCE_INTERVAL
 			for (const handle of obstacleRefs.current) {
@@ -46,14 +49,14 @@ export function EntityManager({
 			}
 			queueRef.current = shuffle([...Array(totalPool).keys()])
 		}
-	}, [playing, totalPool])
+	}, [gameState, totalPool])
 
 	const handleFreeze = useCallback((id: number) => {
 		queueRef.current.push(id)
 	}, [])
 
 	useFrame((_, delta) => {
-		if (!playing) return
+		if (!running) return
 
 		const distance = GAME_SPEED * delta
 		distanceRef.current += distance
@@ -78,7 +81,7 @@ export function EntityManager({
 					ref={(el) => {
 						obstacleRefs.current[i] = el
 					}}
-					playing={playing}
+					playing={running}
 					onFreeze={handleFreeze}
 				/>
 			))}
@@ -89,7 +92,7 @@ export function EntityManager({
 					ref={(el) => {
 						obstacleRefs.current[OBSTACLE_POOL_SIZE + i] = el
 					}}
-					playing={playing}
+					playing={running}
 					onFreeze={handleFreeze}
 					addBonus={addBonus}
 				/>

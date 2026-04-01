@@ -11,6 +11,7 @@ interface PrinterProps {
 	onFreeze: (id: number) => void
 	bonusPoints?: number
 	addBonus?: (points: number) => void
+	renderOrder?: number
 }
 
 const SIZE = 2
@@ -31,7 +32,15 @@ function PrinterSprite({ stomped }: { stomped: boolean }) {
 
 export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 	function Printer(
-		{ id, speedFactor = 1, playing, onFreeze, bonusPoints = 50, addBonus },
+		{
+			id,
+			speedFactor = 1,
+			playing,
+			onFreeze,
+			bonusPoints = 50,
+			addBonus,
+			renderOrder = 0,
+		},
 		ref,
 	) {
 		return (
@@ -44,6 +53,7 @@ export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 				playing={playing}
 				onFreeze={onFreeze}
 				onStomp={() => addBonus?.(bonusPoints)}
+				renderOrder={renderOrder}
 			>
 				{(stomped) => <PrinterSprite stomped={stomped} />}
 			</BouncyObstacle>

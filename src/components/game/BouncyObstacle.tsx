@@ -25,6 +25,7 @@ interface BouncyObstacleProps {
 	onFreeze: (id: number) => void
 	onStomp?: () => void
 	onReset?: () => void
+	renderOrder?: number
 	children: (stomped: boolean) => ReactNode
 }
 
@@ -39,6 +40,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 			onFreeze,
 			onStomp,
 			onReset,
+			renderOrder = 0,
 			children,
 		},
 		ref,
@@ -126,7 +128,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<group ref={groupRef} visible={false}>
+				<group ref={groupRef} visible={false} renderOrder={renderOrder}>
 					{children(stomped)}
 				</group>
 			</RigidBody>

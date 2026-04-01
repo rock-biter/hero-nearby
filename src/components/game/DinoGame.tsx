@@ -3,23 +3,28 @@ import { Suspense, useCallback, useRef, useState } from 'react'
 import { Scene } from './Scene'
 import { useScore } from './useScore'
 
+export type GameState = 'idle' | 'running' | 'dying'
+
 export function DinoGame() {
 	const containerRef = useRef<HTMLDivElement>(null)
-	const [playing, setPlaying] = useState(false)
+	const [gameState, setGameState] = useState<GameState>('idle')
 	const { score, addDistance, addBonus, reset: resetScore } = useScore()
 
 	const handleClick = useCallback(() => {
-		if (!playing) return
-		// Dispatch a spacebar event so the Player picks it up
+		if (gameState !== 'running') return
 		window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }))
-	}, [playing])
+	}, [gameState])
 
 	const handlePlay = useCallback(() => {
-		setPlaying(true)
+		setGameState('running')
 	}, [])
 
 	const handleHit = useCallback(() => {
-		setPlaying(false)
+		setGameState('dying')
+	}, [])
+
+	const handleDeathComplete = useCallback(() => {
+		setGameState('idle')
 		resetScore()
 	}, [resetScore])
 
@@ -32,9 +37,9 @@ export function DinoGame() {
 			onKeyDown={(e) => {
 				if (e.code === 'Space') {
 					e.preventDefault()
-					if (!playing) {
+					if (gameState === 'idle') {
 						handlePlay()
-					} else {
+					} else if (gameState === 'running') {
 						handleClick()
 					}
 				}
@@ -66,8 +71,9 @@ export function DinoGame() {
 			>
 				<Suspense fallback={null}>
 					<Scene
-						playing={playing}
+						gameState={gameState}
 						onHit={handleHit}
+						onDeathComplete={handleDeathComplete}
 						addDistance={addDistance}
 						addBonus={addBonus}
 					/>
@@ -78,7 +84,7 @@ export function DinoGame() {
 				{score}
 			</div>
 
-			{!playing && (
+			{gameState === 'idle' && (
 				<button
 					type='button'
 					onClick={(e) => {

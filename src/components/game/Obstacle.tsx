@@ -20,11 +20,20 @@ interface ObstacleProps {
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
+	renderOrder?: number
 }
 
 export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 	function Obstacle(
-		{ id, width = 2, height = 1, speedFactor = 1, playing, onFreeze },
+		{
+			id,
+			width = 2,
+			height = 1,
+			speedFactor = 1,
+			playing,
+			onFreeze,
+			renderOrder = 0,
+		},
 		ref,
 	) {
 		const rigidBodyRef = useRef<RapierRigidBody>(null)
@@ -82,9 +91,9 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				userData={{ type: 'deadly' }}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<mesh ref={meshRef} visible={false}>
+				<mesh ref={meshRef} visible={false} renderOrder={renderOrder}>
 					<boxGeometry args={[width, height, 0.5]} />
-					<meshBasicMaterial color='#666' />
+					<meshBasicMaterial color='#666' depthTest={false} />
 				</mesh>
 			</RigidBody>
 		)

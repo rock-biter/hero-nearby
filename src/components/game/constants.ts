@@ -3,6 +3,7 @@ export const GROUND_HEIGHT = 8
 export const PLAYER_SIZE = 3.5
 export const JUMP_FORCE = 20
 export const BOUNCE_FORCE = 15
+export const DEATH_LAUNCH_FORCE = 15
 export const GAME_SPEED = 8
 export const OBSTACLE_FREEZE_X = -30
 export const OBSTACLE_SPAWN_X = 30
@@ -30,6 +31,7 @@ export const PLAYER_SPRITE: SpritesheetConfig = {
 		run: { row: 0, startCol: 0, frames: 6 },
 		jump: { row: 1, startCol: 0, frames: 4 },
 		idle: { row: 2, startCol: 1, frames: 1 },
+		death: { row: 3, startCol: 0, frames: 2 },
 	},
 }
 

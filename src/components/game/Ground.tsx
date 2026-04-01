@@ -17,7 +17,7 @@ export function Ground({ playing }: { playing: boolean }) {
 		texture.minFilter = NearestFilter
 		const aspect = texture.image.width / texture.image.height
 		texture.repeat.set(
-			GROUND_WIDTH / ((GROUND_HEIGHT + MESH_OVERFLOW) * aspect),
+			(2 * GROUND_WIDTH) / ((GROUND_HEIGHT + MESH_OVERFLOW) * aspect),
 			1,
 		)
 		initialized.current = true

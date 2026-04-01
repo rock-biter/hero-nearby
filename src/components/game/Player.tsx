@@ -5,8 +5,10 @@ import {
 	type RapierRigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { GameState } from './DinoGame'
 import {
 	BOUNCE_FORCE,
+	DEATH_LAUNCH_FORCE,
 	GROUND_Y,
 	JUMP_FORCE,
 	PLAYER_SIZE,
@@ -14,8 +16,8 @@ import {
 } from './constants'
 import { useSprite } from './useSprite'
 
-// Jump phases: 'none' | 'launch' | 'rising' | 'falling' | 'landing'
 type JumpPhase = 'none' | 'launch' | 'rising' | 'falling' | 'landing'
+type DeathPhase = 'none' | 'launching' | 'falling' | 'landed'
 
 const JUMP_FRAME_MAP: Record<Exclude<JumpPhase, 'none'>, number> = {
 	launch: 0,
@@ -26,65 +28,107 @@ const JUMP_FRAME_MAP: Record<Exclude<JumpPhase, 'none'>, number> = {
 
 function PlayerSprite({
 	jumpPhase,
-	playing,
+	gameState,
+	deathPhase,
+	renderOrder,
 }: {
 	jumpPhase: JumpPhase
-	playing: boolean
+	gameState: GameState
+	deathPhase: DeathPhase
+	renderOrder: number
 }) {
-	const isJumping = jumpPhase !== 'none'
-	const animation = !playing ? 'idle' : isJumping ? 'jump' : 'run'
-	const manualFrame = !playing
-		? 0
-		: isJumping
-			? JUMP_FRAME_MAP[jumpPhase]
-			: undefined
+	const dying = gameState === 'dying'
+	const running = gameState === 'running'
+
+	let animation: string
+	let manualFrame: number | undefined
+
+	if (dying) {
+		animation = 'death'
+		manualFrame = deathPhase === 'landed' ? 1 : 0
+	} else if (!running) {
+		animation = 'idle'
+		manualFrame = 0
+	} else if (jumpPhase !== 'none') {
+		animation = 'jump'
+		manualFrame = JUMP_FRAME_MAP[jumpPhase]
+	} else {
+		animation = 'run'
+		manualFrame = undefined
+	}
+
 	const texture = useSprite(PLAYER_SPRITE, animation, 16, manualFrame)
 
+	const yOffset = deathPhase === 'landed' ? -0.5 : 0
+
 	return (
-		<mesh>
+		<mesh renderOrder={renderOrder} position={[0, yOffset, 0]}>
 			<planeGeometry args={[PLAYER_SIZE, PLAYER_SIZE]} />
-			<meshBasicMaterial map={texture} transparent alphaTest={0.5} />
+			<meshBasicMaterial
+				map={texture}
+				transparent
+				alphaTest={0.5}
+				depthTest={false}
+			/>
 		</mesh>
 	)
 }
 
+const DEATH_COMPLETE_DELAY = 3
+
 export function Player({
-	playing,
+	gameState,
 	onHit,
+	onDeathComplete,
+	renderOrder = 0,
 }: {
-	playing: boolean
+	gameState: GameState
 	onHit?: () => void
+	onDeathComplete?: () => void
+	renderOrder?: number
 }) {
 	const rigidBodyRef = useRef<RapierRigidBody>(null)
+	const gameStateRef = useRef(gameState)
+	gameStateRef.current = gameState
 	const [canJump, setCanJump] = useState(true)
 	const [jumpPhase, setJumpPhase] = useState<JumpPhase>('none')
+	const [deathPhase, setDeathPhase] = useState<DeathPhase>('none')
 	const launchTimerRef = useRef(0)
+	const deathTimerRef = useRef(0)
 
-	// Reset player state when game stops
 	useEffect(() => {
-		if (!playing && rigidBodyRef.current) {
+		if (gameState === 'idle' && rigidBodyRef.current) {
 			rigidBodyRef.current.setTranslation(
 				{ x: -4, y: GROUND_Y + PLAYER_SIZE / 2 + 0.51, z: 0 },
 				true,
 			)
 			rigidBodyRef.current.setLinvel({ x: 0, y: 0, z: 0 }, true)
 			setJumpPhase('none')
+			setDeathPhase('none')
 			setCanJump(true)
 		}
-	}, [playing])
+		if (gameState === 'dying' && rigidBodyRef.current) {
+			rigidBodyRef.current.setLinvel(
+				{ x: 0, y: DEATH_LAUNCH_FORCE, z: 0 },
+				true,
+			)
+			setDeathPhase('launching')
+			setJumpPhase('none')
+			setCanJump(false)
+		}
+	}, [gameState])
 
 	const jump = useCallback(() => {
-		if (!rigidBodyRef.current || !canJump || !playing) return
+		if (!rigidBodyRef.current || !canJump || gameState !== 'running') return
 
 		const velocity = rigidBodyRef.current.linvel()
-		// Only jump if roughly on the ground
 		if (Math.abs(velocity.y) < 0.1) {
 			rigidBodyRef.current.setLinvel({ x: 0, y: JUMP_FORCE, z: 0 }, true)
 			setCanJump(false)
 			setJumpPhase('launch')
 			launchTimerRef.current = 0
 		}
-	}, [canJump, playing])
+	}, [canJump, gameState])
 
 	useFrame((_, delta) => {
 		if (!rigidBodyRef.current) return
@@ -93,9 +137,31 @@ export function Player({
 		const onGround =
 			Math.abs(velocity.y) < 0.1 && pos.y < GROUND_Y + PLAYER_SIZE / 2 + 0.5
 
+		if (gameStateRef.current === 'dying') {
+			switch (deathPhase) {
+				case 'launching':
+					if (velocity.y <= 0) setDeathPhase('falling')
+					break
+				case 'falling':
+					if (onGround) {
+						setDeathPhase('landed')
+						deathTimerRef.current = 0
+					}
+					break
+				case 'landed':
+					deathTimerRef.current += delta
+					if (deathTimerRef.current >= DEATH_COMPLETE_DELAY) {
+						onDeathComplete?.()
+					}
+					break
+			}
+			return
+		}
+
+		if (gameStateRef.current !== 'running') return
+
 		switch (jumpPhase) {
 			case 'launch':
-				// Show frames 0→1 quickly, then transition to rising
 				launchTimerRef.current += delta
 				if (launchTimerRef.current > 0.1) {
 					setJumpPhase('rising')
@@ -150,7 +216,7 @@ export function Player({
 			gravityScale={2.5}
 			colliders={false}
 			onIntersectionEnter={({ other }) => {
-				if (!playing || !rigidBodyRef.current) return
+				if (gameStateRef.current !== 'running' || !rigidBodyRef.current) return
 				const data = other.rigidBody?.userData as
 					| { type?: string; onStomp?: () => void }
 					| undefined
@@ -175,7 +241,21 @@ export function Player({
 				args={[PLAYER_SIZE / 8, (PLAYER_SIZE * 3) / 8, 0.25]}
 				position={[0, +(PLAYER_SIZE * 3) / 8 - PLAYER_SIZE / 2, 0]}
 			/>
-			<PlayerSprite jumpPhase={jumpPhase} playing={playing} />
+			<PlayerSprite
+				jumpPhase={jumpPhase}
+				gameState={gameState}
+				deathPhase={deathPhase}
+				renderOrder={renderOrder}
+			/>
+			{deathPhase === 'landed' && (
+				<mesh
+					position={[0, PLAYER_SIZE + 0.5, 1]}
+					renderOrder={renderOrder + 1}
+				>
+					<planeGeometry args={[5, 1.5]} />
+					<meshBasicMaterial color='#333' depthTest={false} />
+				</mesh>
+			)}
 		</RigidBody>
 	)
 }
