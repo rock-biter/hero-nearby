@@ -5,7 +5,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vite";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   server: {
     host: "::",
     port: 8080,
@@ -23,8 +23,8 @@ export default defineConfig({
         routes: ["/", "/manifesto"],
       },
     }),
-    netlify(),
+    ...(command === "build" ? [netlify()] : []),
     tailwindcss(),
     react(),
   ],
-});
+}));
