@@ -19,6 +19,9 @@ useLoader.preload(TextureLoader, CABLES_SPRITE.url)
 useLoader.preload(TextureLoader, PRINTER_SPRITE.url)
 useLoader.preload(TextureLoader, '/game/sprite/ground-03.png')
 useLoader.preload(TextureLoader, '/game/ui/game-over.png')
+useLoader.preload(TextureLoader, '/game/points/100pti.png')
+useLoader.preload(TextureLoader, '/game/points/200pti.png')
+useLoader.preload(TextureLoader, '/game/points/500pti.png')
 
 const debug =
 	new URLSearchParams(window.location.search).get('debug') === 'true'

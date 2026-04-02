@@ -1,8 +1,9 @@
-import { forwardRef } from 'react'
+import { forwardRef, useEffect, useRef } from 'react'
 import { Boss } from './Boss'
 import { PRINTER_SPRITE } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 import { BouncyObstacle } from './BouncyObstacle'
+import { Points, type PointsHandle } from './Points'
 import { useSprite } from './useSprite'
 
 interface PrinterProps {
@@ -22,12 +23,22 @@ const MESH_OFFSET_Y = (MESH_SIZE - SIZE) / 2
 function PrinterSprite({ stomped }: { stomped: boolean }) {
 	const animation = stomped ? 'stomped' : 'idle'
 	const texture = useSprite(PRINTER_SPRITE, animation, 1, 0)
+	const pointsRef = useRef<PointsHandle>(null)
+
+	useEffect(() => {
+		if (stomped) {
+			pointsRef.current?.trigger()
+		} else {
+			pointsRef.current?.reset()
+		}
+	}, [stomped])
 
 	return (
 		<mesh position={[0, MESH_OFFSET_Y, 0]}>
 			<planeGeometry args={[MESH_SIZE, MESH_SIZE]} />
 			<meshBasicMaterial map={texture} transparent alphaTest={0.5} />
 			<Boss stomped={stomped} position={[-1.8, 1, 0]} />
+			<Points ref={pointsRef} points={100} position={[0, MESH_SIZE / 2, 0]} />
 		</mesh>
 	)
 }
@@ -39,7 +50,7 @@ export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 			speedFactor = 1,
 			playing,
 			onFreeze,
-			bonusPoints = 50,
+			bonusPoints = 100,
 			addBonus,
 			renderOrder = 0,
 		},
