@@ -87,7 +87,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 				</Suspense>
 			</Canvas>
 
-			<div className='absolute top-4 right-4 z-10 font-mono text-4xl font-bold text-white drop-shadow-md'>
+			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-5xl font-bold text-white drop-shadow-md">
 				{score}
 			</div>
 
@@ -98,7 +98,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 						e.stopPropagation()
 						handlePlay()
 					}}
-					className='absolute z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0'
+					className="absolute font-['Press_Start_2P'] z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0"
 					style={{ backgroundImage: "url('/game/ui/play.png')" }}
 					aria-label='Avvia il gioco'
 				/>
