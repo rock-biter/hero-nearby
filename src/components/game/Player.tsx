@@ -13,6 +13,7 @@ import {
 	JUMP_FORCE,
 	PLAYER_SIZE,
 	PLAYER_SPRITE,
+	Z_PLAYER,
 } from './constants'
 import { useSprite } from './useSprite'
 
@@ -63,7 +64,7 @@ function PlayerSprite({
 	const yOffset = deathPhase === 'landed' ? -0.5 : 0
 
 	return (
-		<mesh renderOrder={renderOrder} position={[0, yOffset, 0]}>
+		<mesh renderOrder={renderOrder} position={[0, yOffset, Z_PLAYER]}>
 			<planeGeometry args={[PLAYER_SIZE, PLAYER_SIZE]} />
 			<meshBasicMaterial
 				map={texture}

@@ -2,10 +2,10 @@ import { useFrame, useLoader } from '@react-three/fiber'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { useRef } from 'react'
 import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
-import { GAME_SPEED, GROUND_HEIGHT, GROUND_Y } from './constants'
+import { GAME_SPEED, GROUND_HEIGHT, GROUND_Y, Z_GROUND } from './constants'
 
 const GROUND_WIDTH = 80
-const MESH_OVERFLOW = 2.1
+const MESH_OVERFLOW = 1.6
 const MESH_HEIGHT = GROUND_HEIGHT
 
 export function Ground({ playing }: { playing: boolean }) {
@@ -35,7 +35,12 @@ export function Ground({ playing }: { playing: boolean }) {
 		>
 			<CuboidCollider args={[GROUND_WIDTH / 2, GROUND_HEIGHT / 2, 0.5]} />
 			<mesh
-				position={[0, MESH_OVERFLOW + GROUND_HEIGHT / 2 - MESH_HEIGHT / 2, 0]}
+				position={[
+					0,
+					MESH_OVERFLOW + GROUND_HEIGHT / 2 - MESH_HEIGHT / 2,
+					Z_GROUND,
+				]}
+				renderOrder={-2}
 			>
 				<planeGeometry args={[GROUND_WIDTH, MESH_HEIGHT]} />
 				<meshBasicMaterial map={texture} transparent alphaTest={0.5} />

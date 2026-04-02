@@ -6,7 +6,12 @@ import type { GameState } from './DinoGame'
 import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
-import { CABLES_SPRITE, PLAYER_SPRITE, PRINTER_SPRITE } from './constants'
+import {
+	CABLES_SPRITE,
+	PLAYER_SPRITE,
+	PRINTER_SPRITE,
+	Z_FOREGROUND,
+} from './constants'
 
 // Preload ALL textures at module level so useLoader never suspends
 useLoader.preload(TextureLoader, PLAYER_SPRITE.url)
@@ -27,7 +32,7 @@ function GameOver() {
 	const width = height * aspect
 
 	return (
-		<mesh position={[0, 2, 5]} renderOrder={20}>
+		<mesh position={[0, 2, Z_FOREGROUND]} renderOrder={20}>
 			<planeGeometry args={[width, height]} />
 			<meshBasicMaterial
 				map={texture}

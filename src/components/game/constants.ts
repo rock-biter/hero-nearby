@@ -1,15 +1,20 @@
 export const GROUND_Y = -2
-export const GROUND_HEIGHT = 10
+export const GROUND_HEIGHT = 7
 export const PLAYER_SIZE = 3.5
 export const JUMP_FORCE = 20
 export const BOUNCE_FORCE = 15
 export const DEATH_LAUNCH_FORCE = 15
-export const GAME_SPEED = 14
+export const GAME_SPEED = 10
 export const OBSTACLE_FREEZE_X = -25
 export const OBSTACLE_SPAWN_X = 25
 export const OBSTACLE_POOL_SIZE = 3
 export const SPAWN_DISTANCE_INTERVAL = 30
-
+// Z-depth layers (each plane is separated by 5)
+export const Z_BACKGROUND = -5
+export const Z_GROUND = 0
+export const Z_OBSTACLE = 5
+export const Z_PLAYER = 10
+export const Z_FOREGROUND = 15
 export interface SpriteAnimation {
 	row: number
 	startCol: number
@@ -52,5 +57,15 @@ export const CABLES_SPRITE: SpritesheetConfig = {
 	animations: {
 		idle: { row: 0, startCol: 0, frames: 3 },
 		frozen: { row: 0, startCol: 0, frames: 1 },
+	},
+}
+
+export const BOSS_SPRITE: SpritesheetConfig = {
+	url: '/game/sprite/boss.png',
+	columns: 2,
+	rows: 1,
+	animations: {
+		idle: { row: 0, startCol: 0, frames: 1 },
+		stomped: { row: 0, startCol: 1, frames: 1 },
 	},
 }

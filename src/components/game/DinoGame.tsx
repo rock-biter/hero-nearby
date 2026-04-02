@@ -57,8 +57,8 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 			<Canvas
 				orthographic
 				camera={{
-					zoom: 40,
-					position: [0, 0, 10],
+					zoom: 50,
+					position: [0, 0, 50],
 					near: 0.1,
 					far: 100,
 				}}

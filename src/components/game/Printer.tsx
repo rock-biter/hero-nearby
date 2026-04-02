@@ -1,4 +1,5 @@
 import { forwardRef } from 'react'
+import { Boss } from './Boss'
 import { PRINTER_SPRITE } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 import { BouncyObstacle } from './BouncyObstacle'
@@ -26,6 +27,7 @@ function PrinterSprite({ stomped }: { stomped: boolean }) {
 		<mesh position={[0, MESH_OFFSET_Y, 0]}>
 			<planeGeometry args={[MESH_SIZE, MESH_SIZE]} />
 			<meshBasicMaterial map={texture} transparent alphaTest={0.5} />
+			<Boss stomped={stomped} position={[-1.8, 1, 0]} />
 		</mesh>
 	)
 }

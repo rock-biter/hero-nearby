@@ -6,7 +6,7 @@ import {
 } from '@react-three/rapier'
 import { type ReactNode, forwardRef, useImperativeHandle, useRef } from 'react'
 import type { Group } from 'three'
-import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X } from './constants'
+import { GAME_SPEED, GROUND_Y, OBSTACLE_FREEZE_X, Z_OBSTACLE } from './constants'
 
 export interface ObstacleHandle {
 	activate(x: number): void
@@ -98,7 +98,7 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				userData={{ type: 'deadly', onHit }}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<group ref={groupRef} visible={false} renderOrder={renderOrder}>
+				<group ref={groupRef} visible={false} renderOrder={renderOrder} position={[0, 0, Z_OBSTACLE]}>
 					{children ?? (
 						<mesh>
 							<boxGeometry args={[width, height, 0.5]} />
