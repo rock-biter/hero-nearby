@@ -3,6 +3,7 @@ import { Physics } from '@react-three/rapier'
 import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import type { GameState } from './DinoGame'
+import { Buildings } from './Buildings'
 import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
@@ -22,6 +23,7 @@ useLoader.preload(TextureLoader, '/game/ui/game-over.png')
 useLoader.preload(TextureLoader, '/game/points/100pti.png')
 useLoader.preload(TextureLoader, '/game/points/200pti.png')
 useLoader.preload(TextureLoader, '/game/points/500pti.png')
+useLoader.preload(TextureLoader, '/game/sprite/buildings.png')
 
 const debug =
 	new URLSearchParams(window.location.search).get('debug') === 'true'
@@ -80,6 +82,7 @@ export function Scene({
 				renderOrder={10}
 			/>
 			<Ground playing={running} />
+			<Buildings playing={running} />
 			<EntityManager
 				gameState={gameState}
 				addDistance={addDistance}

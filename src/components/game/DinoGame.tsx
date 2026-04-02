@@ -51,7 +51,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 					}
 				}
 			}}
-			className={`relative w-full cursor-pointer select-none overflow-hidden outline-0 ${fullscreen ? 'h-full' : 'h-180'}`}
+			className={`relative w-full cursor-pointer select-none overflow-hidden outline-0 ${fullscreen ? 'h-full' : 'h-screen'}`}
 			style={{ background: '#A1DCFA' }}
 		>
 			<Canvas
