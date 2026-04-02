@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber'
-import { Suspense, useCallback, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { audioManager } from './AudioManager'
 import { Scene } from './Scene'
 import { useScore } from './useScore'
 
@@ -10,6 +11,10 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 	const [gameState, setGameState] = useState<GameState>('idle')
 	const { score, addDistance, addBonus, reset: resetScore } = useScore()
 
+	useEffect(() => {
+		audioManager.preload()
+	}, [])
+
 	const handleClick = useCallback(() => {
 		if (gameState !== 'running') return
 		window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }))
@@ -17,10 +22,12 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 
 	const handlePlay = useCallback(() => {
 		setGameState('running')
+		audioManager.playMusic()
 	}, [])
 
 	const handleHit = useCallback(() => {
 		setGameState('dying')
+		audioManager.stopMusic()
 	}, [])
 
 	const handleDeathComplete = useCallback(() => {
