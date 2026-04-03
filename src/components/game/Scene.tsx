@@ -80,7 +80,7 @@ export function Scene({
 	}
 
 	return (
-		<Physics gravity={[0, -20, 0]} debug={debug}>
+		<Physics gravity={[0, -30, 0]} debug={debug}>
 			<Player
 				gameState={gameState}
 				onHit={onHit}

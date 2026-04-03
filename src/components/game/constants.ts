@@ -1,8 +1,8 @@
 export const GROUND_Y = -6.5
 export const GROUND_HEIGHT = 7
 export const PLAYER_SIZE = 3.5
-export const JUMP_FORCE = 20
-export const BOUNCE_FORCE = 15
+export const JUMP_FORCE = 30
+export const BOUNCE_FORCE = 20
 export const DEATH_LAUNCH_FORCE = 15
 export const GAME_SPEED = 10
 export const OBSTACLE_FREEZE_X = -25
