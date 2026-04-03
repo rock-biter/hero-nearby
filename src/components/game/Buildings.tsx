@@ -4,7 +4,7 @@ import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
 import { GAME_SPEED, GROUND_Y, Z_BACKGROUND } from './constants'
 
 const MESH_WIDTH = 80
-const MESH_HEIGHT = 12
+const MESH_HEIGHT = 10
 const PARALLAX_FACTOR = 0.7
 
 export function Buildings({ playing }: { playing: boolean }) {
@@ -28,7 +28,7 @@ export function Buildings({ playing }: { playing: boolean }) {
 
 	return (
 		<mesh
-			position={[0, GROUND_Y + MESH_HEIGHT / 2 + 0.5, Z_BACKGROUND]}
+			position={[0, GROUND_Y + MESH_HEIGHT / 2 + 2.5, Z_BACKGROUND]}
 			renderOrder={-3}
 		>
 			<planeGeometry args={[MESH_WIDTH, MESH_HEIGHT]} />

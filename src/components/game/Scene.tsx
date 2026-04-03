@@ -3,6 +3,7 @@ import { Physics } from '@react-three/rapier'
 import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import type { GameState } from './DinoGame'
+import { Avenue } from './Avenue'
 import { Buildings } from './Buildings'
 import { Clouds } from './Clouds'
 import { EntityManager } from './EntityManager'
@@ -25,6 +26,7 @@ useLoader.preload(TextureLoader, '/game/points/100pti.png')
 useLoader.preload(TextureLoader, '/game/points/200pti.png')
 useLoader.preload(TextureLoader, '/game/points/500pti.png')
 useLoader.preload(TextureLoader, '/game/sprite/buildings.png')
+useLoader.preload(TextureLoader, '/game/sprite/avenue.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-01.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-02.png')
 
@@ -85,6 +87,7 @@ export function Scene({
 				renderOrder={10}
 			/>
 			<Ground playing={running} />
+			<Avenue playing={running} />
 			<Buildings playing={running} />
 			<Clouds playing={running} />
 			<EntityManager
