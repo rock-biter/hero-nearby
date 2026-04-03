@@ -9,6 +9,7 @@ import { Clouds } from './Clouds'
 import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
+import { Signal } from './Signal'
 import {
 	CABLES_SPRITE,
 	PLAYER_SPRITE,
@@ -27,6 +28,7 @@ useLoader.preload(TextureLoader, '/game/points/200pti.png')
 useLoader.preload(TextureLoader, '/game/points/500pti.png')
 useLoader.preload(TextureLoader, '/game/sprite/buildings.png')
 useLoader.preload(TextureLoader, '/game/sprite/avenue.png')
+useLoader.preload(TextureLoader, '/game/sprite/signal.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-01.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-02.png')
 
@@ -87,6 +89,7 @@ export function Scene({
 				renderOrder={10}
 			/>
 			<Ground playing={running} />
+			<Signal playing={running} />
 			<Avenue playing={running} />
 			<Buildings playing={running} />
 			<Clouds playing={running} />
