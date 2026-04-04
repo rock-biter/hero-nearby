@@ -1,55 +1,16 @@
 import { Calendar, Clock, Sparkles } from "lucide-react";
 
 import ai from "@/assets/ai.webp";
+import { useTranslation } from "@/i18n/context";
+import { SECTION_IDS } from "@/lib/sections";
 import { SectionHeader } from "./SectionHeader";
 
 export const Workshops = () => {
-  const oneDayWorkshops = [
-    {
-      title: "L'AI spiegata semplice",
-      description:
-        "Cos'è davvero l'intelligenza artificiale, come funziona e dove la incontriamo ogni giorno. Un workshop pratico per capire senza bisogno di sapere programmare.",
-    },
-    {
-      title: "Studiare e lavorare con l'AI",
-      description:
-        "Strumenti e tecniche per usare l'AI come supporto nello studio e nel lavoro. Come sfruttarla senza perdere la capacità di pensare con la propria testa.",
-    },
-    {
-      title: "Come sta cambiando il mondo",
-      description:
-        "Deepfake, automazione, notizie false, nuovi lavori. Un'ora per capire cosa sta succedendo davvero e come orientarsi.",
-    },
-  ];
-
-  const threeDayWorkshop = {
-    title: "Intelligenza Artificiale da Zero",
-    logo: ai,
-    icon: Sparkles,
-    subtitle:
-      "Un percorso formativo intensivo per chi vuole capire l'AI dall'interno, non solo usarla. Nessun prerequisito richiesto.",
-    days: [
-      {
-        label: "Capire",
-        description:
-          "Cos'è davvero l'intelligenza artificiale, cosa può e cosa non può fare. Sfatiamo i miti, esploriamo i casi reali.",
-      },
-      {
-        label: "Sperimentare",
-        description:
-          "Mani sulla tastiera. Prompt engineering, tools AI applicati allo studio e al lavoro, esempi pratici su casi concreti.",
-      },
-      {
-        label: "Costruire",
-        description:
-          "Un piccolo progetto reale con il supporto dell'AI. Come un developer usa l'AI oggi per lavorare meglio e più velocemente.",
-      },
-    ],
-  };
+  const { t } = useTranslation();
 
   return (
     <section
-      id="workshop"
+      id={SECTION_IDS.workshop}
       className="py-24 px-4 relative overflow-hidden bg-muted"
     >
       {/* City grid pattern */}
@@ -60,17 +21,17 @@ export const Workshops = () => {
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-20">
-          <SectionHeader title="I WORKSHOP" color="bg-yellow-500" />
+          <SectionHeader title={t.workshops.sectionTitle} colorClass="bg-yellow-500" />
           <p className="text-foreground text-xl md:text-2xl max-w-5xl leading-relaxed font-bold">
-            Proponiamo{" "}
+            {t.workshops.introPrefix}{" "}
             <span className="font-display text-green-500 text-3xl bg-green-500/10 px-2 py-1">
-              SINGOLE GIORNATE
+              {t.workshops.introHighlight}
             </span>{" "}
-            su AI e tecnologia per scuole, comuni e associazioni.
+            {t.workshops.introSuffix}
             <br />
-            Per chi vuole andare più a fondo, un percorso strutturato di{" "}
+            {t.workshops.depthPrefix}{" "}
             <span className="font-display text-3xl text-primary bg-primary/10 px-2 py-1 ">
-              3 GIORNI
+              {t.workshops.depthHighlight}
             </span>
             .
           </p>
@@ -83,12 +44,12 @@ export const Workshops = () => {
             <div className="inline-flex items-center gap-3 bg-accent text-foreground px-6 py-4 border-4 border-black mb-8">
               <Clock className="w-8 h-8" strokeWidth={3} />
               <h3 className="font-display text-3xl md:text-4xl uppercase tracking-tight font-black">
-                1 GIORNO
+                {t.workshops.oneDayLabel}
               </h3>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
-              {oneDayWorkshops.map((workshop, index) => (
+              {t.workshops.oneDayWorkshops.map((workshop, index) => (
                 <div
                   key={index}
                   className="bg-background border-4 border-black p-6"
@@ -109,7 +70,7 @@ export const Workshops = () => {
             <div className="inline-flex items-center gap-3 bg-accent text-foreground px-6 py-4 border-4 border-black mb-8">
               <Calendar className="w-8 h-8" strokeWidth={3} />
               <h3 className="font-display text-3xl md:text-4xl uppercase font-black">
-                PERCORSO 3 GIORNI
+                {t.workshops.threeDayLabel}
               </h3>
             </div>
 
@@ -117,8 +78,8 @@ export const Workshops = () => {
               <div className="bg-background border-4 border-black p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <img
-                    src={threeDayWorkshop.logo}
-                    alt={`${threeDayWorkshop.title} logo`}
+                    src={ai}
+                    alt={`${t.workshops.threeDayTitle} logo`}
                     width={32}
                     height={32}
                     loading="lazy"
@@ -127,22 +88,22 @@ export const Workshops = () => {
                     style={{ imageRendering: "pixelated" }}
                   />
                   <h4 className="font-display text-2xl md:text-4xl uppercase text-foreground font-black">
-                    {threeDayWorkshop.title}
+                    {t.workshops.threeDayTitle}
                   </h4>
                 </div>
 
                 <p className="text-foreground/90 leading-relaxed font-semibold mb-6">
-                  {threeDayWorkshop.subtitle}
+                  {t.workshops.threeDaySubtitle}
                 </p>
 
                 <div className="space-y-4">
-                  {threeDayWorkshop.days.map((day, dayIndex) => (
+                  {t.workshops.days.map((day, dayIndex) => (
                     <div
                       key={dayIndex}
                       className="border-l-4 border-black pl-4 py-2"
                     >
                       <div className="font-black text-foreground mb-1 uppercase">
-                        Giorno {dayIndex + 1} — {day.label}
+                        {t.workshops.dayPrefix} {dayIndex + 1} — {day.label}
                       </div>
                       <p className="text-sm text-foreground/90 leading-relaxed font-semibold">
                         {day.description}

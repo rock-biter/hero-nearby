@@ -1,5 +1,7 @@
 import { Check, Code2, GraduationCap, Mail } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "@/i18n/context";
+import { SECTION_IDS } from "@/lib/sections";
 import { PixelCharacter } from "./characters/PixelCharacter";
 import { characters } from "./characters/spriteData";
 import { SectionHeader } from "./SectionHeader";
@@ -18,15 +20,15 @@ function useCopyEmail() {
   }, []);
 
   const copy = useCallback(async () => {
-    window.location.href = `mailto:${EMAIL}`;
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* clipboard may fail, mailto still fired */
+      /* clipboard may fail on some browsers */
     }
+    window.location.href = `mailto:${EMAIL}`;
   }, []);
 
   return { copied, copy };
@@ -35,13 +37,14 @@ function useCopyEmail() {
 export const CTASection = () => {
   const { copied: copiedSchools, copy: copySchools } = useCopyEmail();
   const { copied: copiedDevs, copy: copyDevs } = useCopyEmail();
+  const { t } = useTranslation();
 
   return (
-    <section id="contatti" className="py-24 px-4 relative overflow-hidden ">
+    <section id={SECTION_IDS.contatti} className="py-24 px-4 relative overflow-hidden ">
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-16">
-          <SectionHeader title="CONTATTACI" color="bg-blue-500" />
+          <SectionHeader title={t.contact.sectionTitle} colorClass="bg-blue-500" />
         </div>
 
         {/* Contact cards */}
@@ -54,16 +57,15 @@ export const CTASection = () => {
                 strokeWidth={3}
               />
               <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
-                PER SCUOLE, COMUNI E ASSOCIAZIONI
+                {t.contact.schoolsTitle}
               </h3>
             </div>
 
             <p className="text-lg font-bold text-foreground">
-              Professori, presidi, amministratori, referenti di associazioni:
-              contattateci per portare i workshop nel vostro contesto.
+              {t.contact.schoolsDescription}
               <br />
               <br />
-              Sei uno studente? Scrivici per portarci nella tua scuola.
+              {t.contact.schoolsDescription2}
             </p>
 
             <Button
@@ -77,7 +79,7 @@ export const CTASection = () => {
               ) : (
                 <Mail className="w-5 h-5" strokeWidth={3} />
               )}
-              {copiedSchools ? "Email copiata!" : "Contattaci"}
+              {copiedSchools ? t.contact.schoolsButtonCopied : t.contact.schoolsButton}
             </Button>
           </div>
 
@@ -87,15 +89,15 @@ export const CTASection = () => {
               <Code2 className="w-7 h-7 md:w-10 md:h-10" strokeWidth={3} />
               <div>
                 <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
-                  UNISCITI A NOI
+                  {t.contact.devsTitle}
                 </h3>
                 <p className="text-sm md:text-base font-semibold text-foreground/80 mt-1">
-                  Developer, sistemisti e professionisti tech
+                  {t.contact.devsSubtitle}
                 </p>
               </div>
             </div>
             <p className="text-lg font-bold text-foreground">
-              Vuoi avere un impatto reale con le tue competenze? Unisciti a noi.
+              {t.contact.devsDescription}
             </p>
             <Button
               variant="comicBlue"
@@ -108,7 +110,7 @@ export const CTASection = () => {
               ) : (
                 <Mail className="w-5 h-5" strokeWidth={3} />
               )}
-              {copiedDevs ? "Email copiata!" : "Unisciti a noi"}
+              {copiedDevs ? t.contact.devsButtonCopied : t.contact.devsButton}
             </Button>
             <div
               className="absolute z-10 hidden md:block"
@@ -135,7 +137,7 @@ export const CTASection = () => {
               style={{
                 right: `0`,
                 bottom: "0",
-                transform: `translate(20%, calc(-${characters.standingB.seatLine}% + ${10}px))`,
+                transform: `translate(20%, calc(-${characters.standingA.seatLine}% + ${10}px))`,
               }}
             >
               <PixelCharacter characterId="standingB" flipped={false} />

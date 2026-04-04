@@ -1,71 +1,51 @@
 import divulgazioneImg from "@/assets/divulgazione.webp";
 import impattoImg from "@/assets/impatto.webp";
 import noprofitImg from "@/assets/noprofit.webp";
+import { useTranslation } from "@/i18n/context";
+import { localePath } from "@/i18n/utils";
+import { SECTION_IDS } from "@/lib/sections";
 import { SectionHeader } from "./SectionHeader";
 import { Button } from "./ui/button";
 
-interface Station {
-  image: string;
-  title: string;
-  description: string;
-}
+const pillarImages = [impattoImg, divulgazioneImg, noprofitImg];
 
-const stations: Station[] = [
-  {
-    image: impattoImg,
-    title: "IMPATTO REALE",
-    description:
-      "Competenze tecnologiche concrete portate nel territorio e nelle comunità locali.",
-  },
-  {
-    image: divulgazioneImg,
-    title: "DIVULGAZIONE",
-    description:
-      "Spieghiamo la tecnologia in modo accessibile a tutti, senza paroloni tecnici.",
-  },
-  {
-    image: noprofitImg,
-    title: "NO PROFIT",
-    description:
-      "Tutto quello che entra finanzia le attività e la crescita del progetto.",
-  },
-];
+export const AboutUs = () => {
+  const { locale, t } = useTranslation();
 
-export const ChiSiamo = () => {
   return (
     <section
-      id="chi-siamo"
+      id={SECTION_IDS.aboutUs}
       className="relative overflow-hidden py-24 px-4 bg-background"
     >
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="mb-16">
-          <SectionHeader title="CHI SIAMO" color="bg-primary" />
+          <SectionHeader title={t.aboutUs.sectionTitle} colorClass="bg-primary" />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
-          Siamo un'associazione no-profit di{" "}
+          {t.aboutUs.introPrefix}{" "}
           <span className="font-display text-secondary text-3xl bg-secondary/10 px-2 py-1 ">
-            DEVELOPERS
+            {t.aboutUs.introHighlight}
           </span>
-          , sistemisti e professionisti tech.
-          <br /> Portiamo le competenze digitali dove servono, per un{" "}
+          {t.aboutUs.introSuffix}
+          <br /> {t.aboutUs.impactPrefix}{" "}
           <span className="font-display text-3xl text-primary bg-primary/10 px-2 py-1 ">
-            IMPATTO
+            {t.aboutUs.impactHighlight}
           </span>{" "}
-          concreto sul territorio.
+          {t.aboutUs.impactSuffix}
         </p>
 
         {/* Main content - brutal pixel style */}
         <div className="grid md:grid-cols-3 gap-8">
-          {stations.map((station, index) => (
+          {t.aboutUs.pillars.map((pillar, index) => (
             <div
               key={index}
               className="border-4 border-black bg-white  transition-transform"
             >
               <div className="overflow-hidden">
                 <img
-                  src={station.image}
-                  alt={station.title}
+                  src={pillarImages[index]}
+                  alt={pillar.title}
                   width={700}
                   height={700}
                   loading="lazy"
@@ -75,10 +55,10 @@ export const ChiSiamo = () => {
               </div>
               <div className="p-6 bg-white">
                 <h3 className="font-display text-2xl md:text-3xl uppercase font-black text-foreground">
-                  {station.title}
+                  {pillar.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                  {station.description}
+                  {pillar.description}
                 </p>
               </div>
             </div>
@@ -88,7 +68,9 @@ export const ChiSiamo = () => {
         {/* CTA Button */}
         <div className="mt-16 flex justify-center">
           <Button variant="comic" size="comic" asChild>
-            <a href="/manifesto">Leggi il nostro manifesto</a>
+            <a href={localePath("/manifesto", locale)}>
+              {t.aboutUs.ctaButton}
+            </a>
           </Button>
         </div>
       </div>

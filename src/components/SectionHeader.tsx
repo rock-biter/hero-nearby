@@ -1,14 +1,14 @@
 interface SectionHeaderProps {
   title: string;
-  color: string;
+  colorClass: string;
 }
 
-export const SectionHeader = ({ title, color }: SectionHeaderProps) => {
+export const SectionHeader = ({ title, colorClass }: SectionHeaderProps) => {
   return (
     <div>
       <div className="inline-flex items-center gap-4 mb-6">
         <div
-          className={`w-6 h-6 ${color} border-4 border-black`}
+          className={`w-6 h-6 ${colorClass} border-4 border-black`}
           style={{ imageRendering: "pixelated" }}
         />
         <h2
@@ -18,7 +18,7 @@ export const SectionHeader = ({ title, color }: SectionHeaderProps) => {
           {title}
         </h2>
       </div>
-      <div className={`h-2 ${color} w-32 border-2 border-black`} />
+      <div className={`h-2 ${colorClass} w-32 border-2 border-black`} />
     </div>
   );
 };

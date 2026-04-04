@@ -1,14 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { ChiSiamo } from "@/components/ChiSiamo";
+import { AboutUs } from "@/components/AboutUs";
 import { CTASection } from "@/components/CTASection";
+import { FollowUs } from "@/components/FollowUs";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { SectionDivider } from "@/components/SectionDivider";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Seguici } from "@/components/Seguici";
 import { VideoCard } from "@/components/VideoCard";
 import { Workshops } from "@/components/Workshops";
+import { useTranslation } from "@/i18n/context";
+import { translations } from "@/i18n/translations";
+import { localePath, resolveLocale } from "@/i18n/utils";
+import { SECTION_IDS } from "@/lib/sections";
 import { seo } from "@/lib/seo";
 import { fetchYouTubeVideos } from "@/lib/youtube";
 
@@ -16,7 +20,7 @@ const getVideos = createServerFn({ method: "GET" }).handler(async () => {
   return fetchYouTubeVideos();
 });
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/{-$locale}/")({
   loader: async () => {
     try {
       const videos = await getVideos();
@@ -25,24 +29,29 @@ export const Route = createFileRoute("/")({
       return { videos: [] };
     }
   },
-  head: () => ({
-    ...seo({
-      title: "Informatici di Quartiere | Coding e AI sul territorio",
-      description:
-        "Developers che portano coding e AI nelle scuole e nel territorio, gratuitamente. Workshop di 1 e 3 giorni per studenti.",
-      canonical: "/",
-    }),
-  }),
+  head: ({ params }) => {
+    const locale = resolveLocale(params.locale);
+    const t = translations[locale];
+    return {
+      ...seo({
+        title: t.seo.homeTitle,
+        description: t.seo.homeDescription,
+        canonical: localePath("/", locale),
+        locale,
+      }),
+    };
+  },
   component: IndexPage,
 });
 
 function IndexPage() {
   const { videos } = Route.useLoaderData();
+  const { t } = useTranslation();
 
   return (
     <main id="main-content" className="min-h-screen relative">
       <Hero />
-      <ChiSiamo />
+      <AboutUs />
       <SectionDivider
         bgTop="bg-background"
         bgBottom="bg-muted"
@@ -68,7 +77,7 @@ function IndexPage() {
           characterOffsetY={-14}
         />
       </div>
-      <Seguici />
+      <FollowUs />
       <SectionDivider
         bgTop="bg-background"
         bgBottom="bg-background"
@@ -78,7 +87,7 @@ function IndexPage() {
 
       {videos.length > 0 && (
         <section
-          id="video"
+          id={SECTION_IDS.videos}
           className="py-24 px-4 relative overflow-hidden bg-muted"
         >
           <div className="absolute inset-0 opacity-60 pointer-events-none">
@@ -86,7 +95,7 @@ function IndexPage() {
           </div>
           <div className="container mx-auto max-w-7xl relative z-10">
             <div className="mb-12">
-              <SectionHeader title="I NOSTRI VIDEO" color="bg-violet-500" />
+              <SectionHeader title={t.videos.sectionTitle} colorClass="bg-violet-500" />
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -102,7 +111,7 @@ function IndexPage() {
                 rel="noopener noreferrer"
                 className="font-display text-xl uppercase bg-primary text-white px-8 py-4 border-4 border-black shadow-[4px_4px_0px_black] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all font-black inline-block"
               >
-                Vedi tutti
+                {t.videos.viewAll}
               </a>
             </div>
           </div>

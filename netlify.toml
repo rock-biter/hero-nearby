@@ -20,6 +20,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[redirects]]
+  from = "/it/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
   from = "https://quartiere.dev/*"
   to = "https://informaticidiquartiere.org/:splat"
   status = 301
