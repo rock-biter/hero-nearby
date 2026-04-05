@@ -35,6 +35,7 @@ export const Hero = () => {
         src="/poster.webp"
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none hidden motion-reduce:block"
       />
 

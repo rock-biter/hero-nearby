@@ -1,6 +1,32 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Metric-matched fallback fonts — prevents CLS during font swap */
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial");
+  size-adjust: 94.5%;
+  ascent-override: 100%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bebas Neue Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 118%;
+  ascent-override: 88%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Press Start 2P Fallback";
+  src: local("Courier New"), local("monospace");
+  size-adjust: 130%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 /* Self-hosted fonts — eliminates Google Fonts render-blocking chain */
 @font-face {
   font-family: "Bebas Neue";
@@ -115,9 +141,9 @@
 @theme {
   --radius: 0.5rem;
 
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-display: "Bebas Neue", sans-serif;
-  --font-pixel: "Press Start 2P", cursive;
+  --font-sans: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
+  --font-display: "Bebas Neue", "Bebas Neue Fallback", sans-serif;
+  --font-pixel: "Press Start 2P", "Press Start 2P Fallback", cursive;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);

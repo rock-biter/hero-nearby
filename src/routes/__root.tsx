@@ -22,10 +22,16 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       {
         rel: "preload",
-        href: "/logo.webp",
+        href: "/poster.webp",
         as: "image",
         type: "image/webp",
         fetchPriority: "high",
+      } as any,
+      {
+        rel: "preload",
+        href: "/logo.webp",
+        as: "image",
+        type: "image/webp",
       } as any,
       {
         rel: "apple-touch-icon",

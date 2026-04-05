@@ -30,7 +30,7 @@ export function seo({
   const basePath = stripLocalePrefix(canonical);
   const hreflangLinks = SUPPORTED_LOCALES.map((l) => ({
     rel: "alternate" as const,
-    hreflang: l,
+    hrefLang: l,
     href: `${BASE_URL}${localePath(basePath, l)}`,
   }));
 
@@ -54,7 +54,7 @@ export function seo({
       ...hreflangLinks,
       {
         rel: "alternate" as const,
-        hreflang: "x-default",
+        hrefLang: "x-default",
         href: `${BASE_URL}${localePath(basePath, DEFAULT_LOCALE)}`,
       },
     ],

@@ -50,7 +50,7 @@ export const AboutUs = () => {
                   src={pillarImages[index]}
                   alt={pillar.title}
                   width={700}
-                  height={700}
+                  height={361}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-48 md:h-56 object-cover"
