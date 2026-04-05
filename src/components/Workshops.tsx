@@ -1,4 +1,4 @@
-import { Calendar, Clock, Sparkles } from "lucide-react";
+import { Calendar, Clock } from "lucide-react";
 
 import ai from "@/assets/ai.webp";
 import { useTranslation } from "@/i18n/context";
@@ -10,7 +10,7 @@ export const Workshops = () => {
 
   return (
     <section
-      id={SECTION_IDS.workshop}
+      id={SECTION_IDS.workshops}
       className="py-24 px-4 relative overflow-hidden bg-muted"
     >
       {/* City grid pattern */}
@@ -21,7 +21,10 @@ export const Workshops = () => {
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-20">
-          <SectionHeader title={t.workshops.sectionTitle} colorClass="bg-yellow-500" />
+          <SectionHeader
+            title={t.workshops.sectionTitle}
+            colorClass="bg-yellow-500"
+          />
           <p className="text-foreground text-xl md:text-2xl max-w-5xl leading-relaxed font-bold">
             {t.workshops.introPrefix}{" "}
             <span className="font-display text-green-500 text-3xl bg-green-500/10 px-2 py-1">

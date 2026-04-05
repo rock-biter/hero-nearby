@@ -25,10 +25,8 @@ export const PixelCharacter = ({
   const bgSizeX = (SPRITE_WIDTH / width) * 100;
   const bgSizeY = (SPRITE_HEIGHT / height) * 100;
 
-  const bgPosX =
-    width === SPRITE_WIDTH ? 0 : (x / (SPRITE_WIDTH - width)) * 100;
-  const bgPosY =
-    height === SPRITE_HEIGHT ? 0 : (y / (SPRITE_HEIGHT - height)) * 100;
+  const bgPosX = (x / (SPRITE_WIDTH - width)) * 100;
+  const bgPosY = (y / (SPRITE_HEIGHT - height)) * 100;
 
   return (
     <div

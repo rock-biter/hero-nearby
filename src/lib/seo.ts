@@ -1,8 +1,12 @@
-import { DEFAULT_LOCALE, LOCALE_CONFIG, SUPPORTED_LOCALES } from "@/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_CONFIG,
+  SUPPORTED_LOCALES,
+} from "@/i18n/config";
 import type { Locale } from "@/i18n/translations";
 import { localePath, stripLocalePrefix } from "@/i18n/utils";
 
-const BASE_URL = "https://informaticidiquartiere.it";
+const BASE_URL = "https://informaticidiquartiere.org";
 
 interface SeoParams {
   title: string;

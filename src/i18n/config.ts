@@ -1,5 +1,5 @@
-import { enUS, it } from "date-fns/locale";
 import type { Locale as DateFnsLocale } from "date-fns";
+import { enUS, it } from "date-fns/locale";
 import type { Locale } from "./translations";
 
 interface LocaleConfig {

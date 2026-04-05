@@ -95,7 +95,10 @@ function IndexPage() {
           </div>
           <div className="container mx-auto max-w-7xl relative z-10">
             <div className="mb-12">
-              <SectionHeader title={t.videos.sectionTitle} colorClass="bg-violet-500" />
+              <SectionHeader
+                title={t.videos.sectionTitle}
+                colorClass="bg-violet-500"
+              />
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

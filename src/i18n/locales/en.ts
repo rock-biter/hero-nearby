@@ -41,8 +41,7 @@ export const en: Translations = {
     introPrefix: "We are a non-profit association of",
     introHighlight: "DEVELOPERS",
     introSuffix: ", system engineers and tech professionals.",
-    impactPrefix:
-      "We bring digital skills where they matter, for a real",
+    impactPrefix: "We bring digital skills where they matter, for a real",
     impactHighlight: "IMPACT",
     impactSuffix: "on the community.",
     ctaButton: "Read our manifesto",
@@ -120,8 +119,7 @@ export const en: Translations = {
     schoolsButtonCopied: "Email copied!",
     devsTitle: "JOIN US",
     devsSubtitle: "Developers, system engineers and tech professionals",
-    devsDescription:
-      "Want to make a real impact with your skills? Join us.",
+    devsDescription: "Want to make a real impact with your skills? Join us.",
     devsButton: "Join us",
     devsButtonCopied: "Email copied!",
   },
@@ -133,8 +131,7 @@ export const en: Translations = {
     workshops: "Workshops",
     videos: "Videos",
     contact: "Contact",
-    copyright:
-      "Informatici di Quartiere. With passion for tech education.",
+    copyright: "Informatici di Quartiere. With passion for tech education.",
   },
   videos: {
     sectionTitle: "OUR VIDEOS",
@@ -142,8 +139,7 @@ export const en: Translations = {
   },
   manifesto: {
     heroTitle: "MANIFESTO",
-    intro1:
-      "We are developers, system engineers, nerds and tech enthusiasts.",
+    intro1: "We are developers, system engineers, nerds and tech enthusiasts.",
     intro2:
       "We live immersed in digital every day, but we believe its true value is born when it touches people's real lives. Skills should not stay locked in our bubble: they must serve something concrete.",
     problemTitle: "The problem",

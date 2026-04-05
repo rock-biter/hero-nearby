@@ -39,8 +39,7 @@ export const it = {
     introPrefix: "Siamo un'associazione no-profit di",
     introHighlight: "DEVELOPERS",
     introSuffix: ", sistemisti e professionisti tech.",
-    impactPrefix:
-      "Portiamo le competenze digitali dove servono, per un",
+    impactPrefix: "Portiamo le competenze digitali dove servono, per un",
     impactHighlight: "IMPATTO",
     impactSuffix: "concreto sul territorio.",
     ctaButton: "Leggi il nostro manifesto",
@@ -49,10 +48,8 @@ export const it = {
     sectionTitle: "I WORKSHOP",
     introPrefix: "Proponiamo",
     introHighlight: "SINGOLE GIORNATE",
-    introSuffix:
-      "su AI e tecnologia per scuole, comuni e associazioni.",
-    depthPrefix:
-      "Per chi vuole andare più a fondo, un percorso strutturato di",
+    introSuffix: "su AI e tecnologia per scuole, comuni e associazioni.",
+    depthPrefix: "Per chi vuole andare più a fondo, un percorso strutturato di",
     depthHighlight: "3 GIORNI",
     oneDayLabel: "1 GIORNO",
     oneDayWorkshops: [
@@ -132,8 +129,7 @@ export const it = {
     workshops: "Workshop",
     videos: "Video",
     contact: "Contatti",
-    copyright:
-      "Informatici di Quartiere. Con passione per l'educazione tech.",
+    copyright: "Informatici di Quartiere. Con passione per l'educazione tech.",
   },
   videos: {
     sectionTitle: "I NOSTRI VIDEO",

@@ -13,7 +13,10 @@ export const FollowUs = () => {
     <section className="py-24 px-4 bg-background relative overflow-hidden">
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="mb-16">
-          <SectionHeader title={t.followUs.sectionTitle} colorClass="bg-green-700" />
+          <SectionHeader
+            title={t.followUs.sectionTitle}
+            colorClass="bg-green-700"
+          />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">

@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "@/i18n/context";
 import { localePath } from "@/i18n/utils";
+import { colors } from "@/lib/colors";
 import { SECTION_IDS } from "@/lib/sections";
 import { socialLinks } from "@/lib/social";
 import logoImage from "/logo.webp";
@@ -22,17 +23,34 @@ export const Navigation = () => {
   const { locale, t } = useTranslation();
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const opacity = Math.min(scrollPosition / 100, 1);
-      setScrollOpacity(opacity);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const opacity = Math.min(window.scrollY / 100, 1);
+        setScrollOpacity(opacity);
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, []);
+
+  const closeMenu = useCallback(() => setIsOpen(false), []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, closeMenu]);
 
   const handleSectionClick = (item: MenuItem) => {
     setIsOpen(false);
@@ -47,10 +65,26 @@ export const Navigation = () => {
   };
 
   const menuItems: MenuItem[] = [
-    { label: t.nav.aboutUs, id: SECTION_IDS.aboutUs, color: "rgb(239, 68, 68)" },
-    { label: t.nav.workshops, id: SECTION_IDS.workshops, color: "rgb(234, 179, 8)" },
-    { label: t.nav.videos, id: SECTION_IDS.videos, color: "rgb(139, 92, 246)" },
-    { label: t.nav.contact, id: SECTION_IDS.contact, color: "rgb(59, 130, 246)" },
+    {
+      label: t.nav.aboutUs,
+      id: SECTION_IDS.aboutUs,
+      color: colors.primary,
+    },
+    {
+      label: t.nav.workshops,
+      id: SECTION_IDS.workshops,
+      color: colors.accent,
+    },
+    {
+      label: t.nav.videos,
+      id: SECTION_IDS.videos,
+      color: colors.purple,
+    },
+    {
+      label: t.nav.contact,
+      id: SECTION_IDS.contact,
+      color: colors.secondary,
+    },
   ];
 
   return (
@@ -125,6 +159,7 @@ export const Navigation = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
           </Button>
@@ -132,7 +167,10 @@ export const Navigation = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4 animate-in slide-in-from-top border-t-2 border-border mt-2 bg-white">
+          <div
+            id="mobile-menu"
+            className="md:hidden pb-4 animate-in slide-in-from-top border-t-2 border-border mt-2 bg-white"
+          >
             <div className="flex flex-col gap-2 pt-4">
               {menuItems.map((item) => (
                 <button

@@ -18,6 +18,7 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 
 [[redirects]]
   from = "/it/*"
@@ -31,6 +32,16 @@
   force = true
 [[redirects]]
   from = "https://www.quartiere.dev/*"
+  to = "https://informaticidiquartiere.org/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://informaticidiquartiere.it/*"
+  to = "https://informaticidiquartiere.org/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.informaticidiquartiere.it/*"
   to = "https://informaticidiquartiere.org/:splat"
   status = 301
   force = true

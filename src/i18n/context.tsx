@@ -1,10 +1,6 @@
 import { createContext, useContext } from "react";
 import { DEFAULT_LOCALE } from "./config";
-import {
-  translations,
-  type Locale,
-  type Translations,
-} from "./translations";
+import { type Locale, type Translations, translations } from "./translations";
 
 interface I18nContextValue {
   locale: Locale;
@@ -13,7 +9,9 @@ interface I18nContextValue {
 
 const NO_PROVIDER = Symbol("NO_PROVIDER");
 
-const I18nContext = createContext<I18nContextValue & { _brand?: typeof NO_PROVIDER }>({
+const I18nContext = createContext<
+  I18nContextValue & { _brand?: typeof NO_PROVIDER }
+>({
   locale: DEFAULT_LOCALE,
   t: translations[DEFAULT_LOCALE],
   _brand: NO_PROVIDER,
@@ -28,7 +26,9 @@ export function I18nProvider({
 }) {
   const t = translations[locale];
   return (
-    <I18nContext.Provider value={{ locale, t }}>{children}</I18nContext.Provider>
+    <I18nContext.Provider value={{ locale, t }}>
+      {children}
+    </I18nContext.Provider>
   );
 }
 

@@ -19,7 +19,10 @@ export const AboutUs = () => {
     >
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="mb-16">
-          <SectionHeader title={t.aboutUs.sectionTitle} colorClass="bg-primary" />
+          <SectionHeader
+            title={t.aboutUs.sectionTitle}
+            colorClass="bg-primary"
+          />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
@@ -68,9 +71,7 @@ export const AboutUs = () => {
         {/* CTA Button */}
         <div className="mt-16 flex justify-center">
           <Button variant="comic" size="comic" asChild>
-            <a href={localePath("/manifesto", locale)}>
-              {t.aboutUs.ctaButton}
-            </a>
+            <a href={localePath("/manifesto", locale)}>{t.aboutUs.ctaButton}</a>
           </Button>
         </div>
       </div>

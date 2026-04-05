@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "@/i18n/context";
 import { localePath } from "@/i18n/utils";
+import { colors } from "@/lib/colors";
 import { SECTION_IDS } from "@/lib/sections";
 import { socialLinks } from "@/lib/social";
 import logoImage from "/logo.webp";
@@ -32,7 +33,7 @@ export const Footer = () => {
             <div className="w-3 h-3 rounded-full bg-accent" />
             <div
               className="w-3 h-3 rounded-full"
-              style={{ background: "hsl(var(--green))" }}
+              style={{ background: colors.green }}
             />
           </div>
 
@@ -45,9 +46,7 @@ export const Footer = () => {
             decoding="async"
             className="h-16 md:h-20 mx-auto mb-2 object-contain"
           />
-          <p className="text-white/80 mb-8 text-lg">
-            {t.footer.description}
-          </p>
+          <p className="text-white/80 mb-8 text-lg">{t.footer.description}</p>
 
           {/* Navigation links - metro stops style */}
           <div className="flex justify-center gap-4 md:gap-8 flex-wrap mb-8">

@@ -40,11 +40,17 @@ export const CTASection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id={SECTION_IDS.contatti} className="py-24 px-4 relative overflow-hidden ">
+    <section
+      id={SECTION_IDS.contact}
+      className="py-24 px-4 relative overflow-hidden "
+    >
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="mb-16">
-          <SectionHeader title={t.contact.sectionTitle} colorClass="bg-blue-500" />
+          <SectionHeader
+            title={t.contact.sectionTitle}
+            colorClass="bg-blue-500"
+          />
         </div>
 
         {/* Contact cards */}
@@ -79,7 +85,9 @@ export const CTASection = () => {
               ) : (
                 <Mail className="w-5 h-5" strokeWidth={3} />
               )}
-              {copiedSchools ? t.contact.schoolsButtonCopied : t.contact.schoolsButton}
+              {copiedSchools
+                ? t.contact.schoolsButtonCopied
+                : t.contact.schoolsButton}
             </Button>
           </div>
 

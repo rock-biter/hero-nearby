@@ -4,7 +4,9 @@ import type { Locale } from "./translations";
 /** Build a locale-prefixed path. `path` must start with `/`. */
 export function localePath(path: string, locale: Locale): string {
   if (import.meta.env.DEV && !path.startsWith("/")) {
-    console.warn(`[i18n] localePath() expects path starting with "/", got "${path}"`);
+    console.warn(
+      `[i18n] localePath() expects path starting with "/", got "${path}"`,
+    );
   }
   if (locale === DEFAULT_LOCALE) return path;
   return `/${locale}${path === "/" ? "" : path}`;

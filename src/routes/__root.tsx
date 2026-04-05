@@ -7,9 +7,9 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { translations } from "@/i18n/translations";
 import type { Locale } from "@/i18n/translations";
-import { localeFromPathname } from "@/i18n/utils";
+import { translations } from "@/i18n/translations";
+import { localeFromPathname, localePath } from "@/i18n/utils";
 import appCss from "@/index.css?url";
 export const Route = createRootRoute({
   head: () => ({
@@ -97,8 +97,13 @@ function NotFound() {
     <div className="flex min-h-screen items-center justify-center bg-background">
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">{t.common.notFound}</p>
-        <a href="/" className="text-primary underline hover:text-primary/80">
+        <p className="mb-4 text-xl text-muted-foreground">
+          {t.common.notFound}
+        </p>
+        <a
+          href={localePath("/", locale)}
+          className="text-primary underline hover:text-primary/80"
+        >
           {t.common.backToHome}
         </a>
       </div>

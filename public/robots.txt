@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://informaticidiquartiere.it/sitemap.xml
+Sitemap: https://informaticidiquartiere.org/sitemap.xml

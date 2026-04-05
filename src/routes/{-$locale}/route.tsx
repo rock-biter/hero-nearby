@@ -1,4 +1,4 @@
-import { Outlet, createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { I18nProvider } from "@/i18n/context";
 import { translations } from "@/i18n/translations";
 import { isValidLocale, resolveLocale } from "@/i18n/utils";

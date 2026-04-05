@@ -1,4 +1,5 @@
 import { useTranslation } from "@/i18n/context";
+import { HERO_BG } from "@/lib/colors";
 import { SECTION_IDS } from "@/lib/sections";
 import heroVideo from "../assets/hero9.mp4";
 import { Navigation } from "./Navigation";
@@ -13,7 +14,7 @@ export const Hero = () => {
     >
       <Navigation />
 
-      {/* Video background */}
+      {/* Video background — hidden when user prefers reduced motion */}
       <video
         autoPlay
         loop
@@ -22,13 +23,20 @@ export const Hero = () => {
         poster="/poster.webp"
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        style={{ backgroundColor: "#cfebfb" }}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none motion-reduce:hidden"
+        style={{ backgroundColor: HERO_BG }}
         // @ts-expect-error - fetchPriority for LCP element
         fetchPriority="high"
       >
         <source src={heroVideo} type="video/mp4" />
       </video>
+      {/* Static poster fallback for reduced motion */}
+      <img
+        src="/poster.webp"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none hidden motion-reduce:block"
+      />
 
       {/* badges */}
       <div className="">
@@ -41,7 +49,7 @@ export const Hero = () => {
         </p>
         {/* Animated Pixel Arrow */}
         <a
-          href={`#${SECTION_IDS.chiSiamo}`}
+          href={`#${SECTION_IDS.aboutUs}`}
           aria-label={t.hero.scrollAriaLabel}
           className="flex justify-center mt-8 md:mt-8 animate-bounce "
         >
