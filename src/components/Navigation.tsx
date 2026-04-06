@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/i18n/context";
 import { localePath } from "@/i18n/utils";
 import { colors } from "@/lib/colors";
@@ -16,19 +16,24 @@ interface MenuItem {
   id: string;
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [scrollOpacity, setScrollOpacity] = useState<number>(0);
   const navigate = useNavigate();
   const { locale, t } = useTranslation();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let rafId = 0;
     const handleScroll = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const opacity = Math.min(window.scrollY / 100, 1);
-        setScrollOpacity(opacity);
+        const next = Math.min(window.scrollY / 100, 1);
+        setScrollOpacity((prev) => (next === prev ? prev : next));
       });
     };
 
@@ -46,7 +51,26 @@ export const Navigation = () => {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape") {
+        closeMenu();
+        toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const focusable = [
+        toggleRef.current,
+        ...menuRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+      ].filter(Boolean) as HTMLElement[];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -155,6 +179,7 @@ export const Navigation = () => {
 
           {/* Mobile Menu Button */}
           <Button
+            ref={toggleRef}
             variant="ghost"
             size="icon"
             className="md:hidden hover:bg-muted"
@@ -170,7 +195,11 @@ export const Navigation = () => {
         {/* Mobile Menu */}
         {isOpen && (
           <div
+            ref={menuRef}
             id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.nav.openMenu}
             className="md:hidden pb-4 animate-in slide-in-from-top border-t-2 border-border mt-2 bg-white"
           >
             <div className="flex flex-col gap-2 pt-4">

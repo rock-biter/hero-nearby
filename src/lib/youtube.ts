@@ -30,14 +30,18 @@ export async function fetchYouTubeVideos(): Promise<YouTubeVideo[]> {
   const entries = result.feed?.entry ?? [];
   const items = Array.isArray(entries) ? entries : [entries];
 
-  return items.map((entry: Record<string, unknown>) => {
-    const videoId = (entry["yt:videoId"] as string) ?? "";
+  return items.flatMap((entry: Record<string, unknown>) => {
+    const videoId = entry["yt:videoId"];
+    const title = entry.title;
+    if (typeof videoId !== "string" || !videoId || typeof title !== "string") {
+      return [];
+    }
     return {
       id: videoId,
-      title: (entry.title as string) ?? "",
+      title,
       link: `https://www.youtube.com/watch?v=${videoId}`,
       thumbnail: `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
-      published: (entry.published as string) ?? "",
+      published: typeof entry.published === "string" ? entry.published : "",
       description:
         ((entry["media:group"] as Record<string, unknown>)?.[
           "media:description"
