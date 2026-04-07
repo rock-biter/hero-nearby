@@ -1,15 +1,20 @@
+import { useTranslation } from "@/i18n/context";
+import { HERO_BG } from "@/lib/colors";
+import { SECTION_IDS } from "@/lib/sections";
 import heroVideo from "../assets/hero9.mp4";
 import { Navigation } from "./Navigation";
 
 export const Hero = () => {
+  const { t } = useTranslation();
+
   return (
     <section
-      id="home"
+      id={SECTION_IDS.home}
       className="relative min-h-[100vh] flex items-center justify-center overflow-hidden to-muted bg-[#cfebfb] border-b-4 border-black"
     >
       <Navigation />
 
-      {/* Video background */}
+      {/* Video background — hidden when user prefers reduced motion */}
       <video
         autoPlay
         loop
@@ -18,27 +23,35 @@ export const Hero = () => {
         poster="/poster.webp"
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        style={{ backgroundColor: "#cfebfb" }}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none motion-reduce:hidden"
+        style={{ backgroundColor: HERO_BG }}
         // @ts-expect-error - fetchPriority for LCP element
         fetchPriority="high"
       >
         <source src={heroVideo} type="video/mp4" />
       </video>
+      {/* Static poster fallback for reduced motion */}
+      <img
+        src="/poster.webp"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none hidden motion-reduce:block"
+      />
 
       {/* badges */}
       <div className="">
         <h1 className="font-pixel text-balance text-2xl md:text-3xl lg:text-4xl text-black leading-none relative z-10 px-4 text-center tracking-tight">
           {" "}
-          INFORMATICI DI QUARTIERE
+          {t.hero.title}
         </h1>
         <p className="mt-2 text-balance md:mt-4 text-lg md:text-3xl  text-black  leading-none relative z-10 px-4 text-center pb-8 uppercase">
-          Divulgazione tech sul territorio
+          {t.hero.tagline}
         </p>
         {/* Animated Pixel Arrow */}
         <a
-          href="#chi-siamo"
-          aria-label="Scorri verso Chi Siamo"
+          href={`#${SECTION_IDS.aboutUs}`}
+          aria-label={t.hero.scrollAriaLabel}
           className="flex justify-center mt-8 md:mt-8 animate-bounce "
         >
           <div className="relative w-16 h-16 md:w-24 md:h-24 p-8">

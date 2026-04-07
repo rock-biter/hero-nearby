@@ -1,21 +1,26 @@
 import { Mail } from "lucide-react";
+import { useTranslation } from "@/i18n/context";
 import { socialLinks } from "@/lib/social";
 import { PixelCharacter } from "./characters/PixelCharacter";
 import { characters } from "./characters/spriteData";
 import { SectionHeader } from "./SectionHeader";
 import { Button } from "./ui/button";
 
-export const Seguici = () => {
+export const FollowUs = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="py-24 px-4 bg-background relative overflow-hidden">
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="mb-16">
-          <SectionHeader title="SEGUICI" color="bg-green-700" />
+          <SectionHeader
+            title={t.followUs.sectionTitle}
+            colorClass="bg-green-700"
+          />
         </div>
 
         <p className="text-foreground text-xl md:text-2xl mb-16 max-w-5xl leading-relaxed font-bold">
-          Qua é dove ci puoi seguire per tutti gli aggiornamenti sul progetto e
-          le varie attivitá che facciamo
+          {t.followUs.description}
         </p>
 
         {/* Cards grid */}
@@ -25,12 +30,11 @@ export const Seguici = () => {
             <div className="inline-flex items-center gap-3 text-black">
               <Mail className="w-7 h-7 md:w-10 md:h-10" strokeWidth={3} />
               <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
-                Newsletter
+                {t.followUs.newsletterTitle}
               </h3>
             </div>
             <p className="text-lg font-bold text-foreground">
-              Aggiornamenti sul progetto, riflessioni sul digitale. Iscriviti
-              per riceverli via email o leggili direttamente online.
+              {t.followUs.newsletterDescription}
             </p>
             <Button
               variant="comicGreen"
@@ -44,7 +48,7 @@ export const Seguici = () => {
                 rel="noopener noreferrer"
               >
                 <Mail className="w-5 h-5" strokeWidth={3} />
-                Iscriviti
+                {t.followUs.newsletterButton}
               </a>
             </Button>
           </div>
@@ -56,11 +60,11 @@ export const Seguici = () => {
                 {socialLinks.find((s) => s.label === "YouTube")?.icon}
               </span>
               <h3 className="font-display text-2xl md:text-4xl uppercase tracking-tight font-black">
-                YouTube
+                {t.followUs.youtubeTitle}
               </h3>
             </div>
             <p className="text-lg font-bold text-foreground">
-              Video dal territorio, workshop, riflessioni sul digitale.
+              {t.followUs.youtubeDescription}
             </p>
             <Button
               variant="comicGreen"
@@ -73,7 +77,7 @@ export const Seguici = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Vai al canale
+                {t.followUs.youtubeButton}
               </a>
             </Button>
             <div

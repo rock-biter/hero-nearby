@@ -23,5 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# Lock files — npm only (package-lock.json)
+pnpm-lock.yaml
+bun.lockb
+yarn.lock
+
 # Local Netlify folder
 .netlify

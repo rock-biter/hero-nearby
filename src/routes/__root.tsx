@@ -3,12 +3,14 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouter,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import type { Locale } from "@/i18n/translations";
+import { translations } from "@/i18n/translations";
+import { localeFromPathname, localePath } from "@/i18n/utils";
 import appCss from "@/index.css?url";
-import { organizationJsonLd } from "@/lib/seo";
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -20,11 +22,17 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       {
         rel: "preload",
-        href: "/logo.webp",
+        href: "/poster.webp",
         as: "image",
         type: "image/webp",
         fetchPriority: "high",
-      } as any,
+      },
+      {
+        rel: "preload",
+        href: "/logo.webp",
+        as: "image",
+        type: "image/webp",
+      },
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
@@ -46,12 +54,6 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://i.ytimg.com" },
       { rel: "dns-prefetch", href: "https://i.ytimg.com" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-      },
-    ],
   }),
   notFoundComponent: NotFound,
   component: RootComponent,
@@ -65,9 +67,17 @@ function RootComponent() {
   );
 }
 
+function useLocaleFromPath(): Locale {
+  const pathname = useRouter().state.location.pathname;
+  return localeFromPathname(pathname);
+}
+
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = useLocaleFromPath();
+  const t = translations[locale];
+
   return (
-    <html lang="it">
+    <html lang={locale}>
       <head>
         <HeadContent />
       </head>
@@ -76,7 +86,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           href="#main-content"
           className="sr-only border-0 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:border-2 focus:border-black focus:font-bold"
         >
-          Salta al contenuto principale
+          {t.common.skipToContent}
         </a>
         <TooltipProvider>{children}</TooltipProvider>
         <Scripts />
@@ -86,13 +96,21 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 }
 
 function NotFound() {
+  const locale = useLocaleFromPath();
+  const t = translations[locale];
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Pagina non trovata</p>
-        <a href="/" className="text-primary underline hover:text-primary/80">
-          Torna alla Home
+        <p className="mb-4 text-xl text-muted-foreground">
+          {t.common.notFound}
+        </p>
+        <a
+          href={localePath("/", locale)}
+          className="text-primary underline hover:text-primary/80"
+        >
+          {t.common.backToHome}
         </a>
       </div>
     </div>

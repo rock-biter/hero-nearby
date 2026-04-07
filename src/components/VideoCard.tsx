@@ -1,11 +1,15 @@
 import { format } from "date-fns";
-import { it } from "date-fns/locale";
 import { ExternalLink } from "lucide-react";
+import { LOCALE_CONFIG } from "@/i18n/config";
+import { useTranslation } from "@/i18n/context";
 import type { YouTubeVideo } from "@/lib/youtube";
 
 export function VideoCard({ video }: { video: YouTubeVideo }) {
+  const { locale } = useTranslation();
+  const dateLocale = LOCALE_CONFIG[locale].dateFnsLocale;
+
   const publishedDate = video.published
-    ? format(new Date(video.published), "d MMMM yyyy", { locale: it })
+    ? format(new Date(video.published), "d MMMM yyyy", { locale: dateLocale })
     : "";
 
   return (

@@ -1,8 +1,23 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "@/i18n/context";
+import { localePath } from "@/i18n/utils";
+import { colors } from "@/lib/colors";
+import { SECTION_IDS } from "@/lib/sections";
 import { socialLinks } from "@/lib/social";
 import logoImage from "/logo.webp";
 
 export const Footer = () => {
+  const { locale, t } = useTranslation();
+  const homePath = localePath("/", locale);
+
+  const footerLinks = [
+    { label: t.footer.home, hash: SECTION_IDS.home },
+    { label: t.footer.aboutUs, hash: SECTION_IDS.aboutUs },
+    { label: t.footer.workshops, hash: SECTION_IDS.workshops },
+    { label: t.footer.videos, hash: SECTION_IDS.videos },
+    { label: t.footer.contact, hash: SECTION_IDS.contact },
+  ];
+
   return (
     <footer className="py-16 px-4 bg-foreground text-white relative overflow-hidden">
       {/* City grid pattern */}
@@ -18,7 +33,7 @@ export const Footer = () => {
             <div className="w-3 h-3 rounded-full bg-accent" />
             <div
               className="w-3 h-3 rounded-full"
-              style={{ background: "hsl(var(--green))" }}
+              style={{ background: colors.green }}
             />
           </div>
 
@@ -31,53 +46,21 @@ export const Footer = () => {
             decoding="async"
             className="h-16 md:h-20 mx-auto mb-2 object-contain"
           />
-          <p className="text-white/80 mb-8 text-lg">
-            Portiamo le competenze digitali dove servono, per un impatto
-            concreto sul territorio.
-          </p>
+          <p className="text-white/80 mb-8 text-lg">{t.footer.description}</p>
 
           {/* Navigation links - metro stops style */}
           <div className="flex justify-center gap-4 md:gap-8 flex-wrap mb-8">
-            <Link
-              to="/"
-              hash="home"
-              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-            >
-              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-              Home
-            </Link>
-            <Link
-              to="/"
-              hash="chi-siamo"
-              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-            >
-              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-              Chi Siamo
-            </Link>
-            <Link
-              to="/"
-              hash="workshop"
-              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-            >
-              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-              Workshop
-            </Link>
-            <Link
-              to="/"
-              hash="video"
-              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-            >
-              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-              Video
-            </Link>
-            <Link
-              to="/"
-              hash="contatti"
-              className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-            >
-              <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-              Contatti
-            </Link>
+            {footerLinks.map((link) => (
+              <Link
+                key={link.hash}
+                to={homePath}
+                hash={link.hash}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
+              >
+                <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {/* Social links */}
@@ -99,8 +82,7 @@ export const Footer = () => {
           {/* Bottom copyright */}
           <div className="pt-8 border-t border-white/20">
             <p className="text-sm text-white/80">
-              © {new Date().getFullYear()} Informatici di Quartiere. Con
-              passione per l'educazione tech.
+              © {new Date().getFullYear()} {t.footer.copyright}
             </p>
           </div>
         </div>
