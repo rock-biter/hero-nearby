@@ -46,3 +46,9 @@
   to = "https://informaticidiquartiere.org/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/meet"
+  to = "https://meet.jit.si/moderated/fe7b090bb8a15b50db2d25171a2d0c1da73530279bc190bc7608aa87b6a77803"
+  status = 302
+  force = true
