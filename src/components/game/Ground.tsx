@@ -2,7 +2,7 @@ import { useFrame, useLoader } from '@react-three/fiber'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { useRef } from 'react'
 import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
-import { GAME_SPEED, GROUND_HEIGHT, GROUND_Y, Z_GROUND } from './constants'
+import { GROUND_HEIGHT, GROUND_Y, Z_GROUND, gameSpeed } from './constants'
 
 const GROUND_WIDTH = 80
 const MESH_OVERFLOW = 1.6
@@ -24,7 +24,7 @@ export function Ground({ playing }: { playing: boolean }) {
 
 	useFrame((_, delta) => {
 		if (!playing) return
-		texture.offset.x += (GAME_SPEED * delta * texture.repeat.x) / GROUND_WIDTH
+		texture.offset.x += (gameSpeed.current * delta * texture.repeat.x) / GROUND_WIDTH
 	}, -1)
 
 	return (

@@ -8,9 +8,10 @@ import { Printer } from './Printer'
 import { WalkingElder } from './WalkingElder'
 import type { GameStats } from './useGameStats'
 import {
-	GAME_SPEED,
+	BASE_GAME_SPEED,
 	OBSTACLE_SPAWN_X,
 	SPAWN_DISTANCE_INTERVAL,
+	gameSpeed,
 } from './constants'
 
 interface EntityManagerProps {
@@ -99,6 +100,7 @@ export function EntityManager({
 			elderRef.current?.freeze()
 			elderFemaleRef.current?.freeze()
 			queueRef.current = shuffle([...Array(totalPool).keys()])
+			gameSpeed.current = BASE_GAME_SPEED
 		}
 	}, [gameState, totalPool])
 
@@ -109,7 +111,10 @@ export function EntityManager({
 	useFrame((_, delta) => {
 		if (!running) return
 
-		const distance = GAME_SPEED * delta
+		// Logarithmic speed increase: starts flat, grows gently
+		gameSpeed.current = BASE_GAME_SPEED * (1 + 0.25 * Math.log(1 + distanceRef.current / 400))
+
+		const distance = gameSpeed.current * delta
 		distanceRef.current += distance
 		addDistance(distance)
 

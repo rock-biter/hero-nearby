@@ -4,7 +4,10 @@ export const PLAYER_SIZE = 3.5
 export const JUMP_FORCE = 30
 export const BOUNCE_FORCE = 20
 export const DEATH_LAUNCH_FORCE = 15
+export const BASE_GAME_SPEED = 10
 export const GAME_SPEED = 10
+/** Mutable game speed — updated each frame by EntityManager */
+export const gameSpeed = { current: BASE_GAME_SPEED }
 export const OBSTACLE_FREEZE_X = -25
 export const OBSTACLE_SPAWN_X = 25
 export const OBSTACLE_POOL_SIZE = 3

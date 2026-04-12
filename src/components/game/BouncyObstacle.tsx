@@ -14,10 +14,10 @@ import {
 } from 'react'
 import type { Group } from 'three'
 import {
-	GAME_SPEED,
 	GROUND_Y,
 	OBSTACLE_FREEZE_X,
 	Z_OBSTACLE,
+	gameSpeed,
 } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 
@@ -104,7 +104,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 		useFrame((_, delta) => {
 			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
-			posXRef.current -= GAME_SPEED * speedFactor * delta
+			posXRef.current -= gameSpeed.current * speedFactor * delta
 
 			if (posXRef.current < OBSTACLE_FREEZE_X) {
 				activeRef.current = false

@@ -2,7 +2,7 @@ import { useFrame, useLoader } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { Mesh } from 'three'
 import { NearestFilter, TextureLoader } from 'three'
-import { GAME_SPEED, GROUND_Y, Z_OBSTACLE } from './constants'
+import { GROUND_Y, Z_OBSTACLE, gameSpeed } from './constants'
 
 const SIGNAL_HEIGHT = 4
 const SCREEN_LEFT = -25
@@ -23,7 +23,7 @@ export function Signal({ playing }: { playing: boolean }) {
 	useFrame((_, delta) => {
 		if (!playing || !visibleRef.current) return
 
-		posRef.current -= GAME_SPEED * delta
+		posRef.current -= gameSpeed.current * delta
 
 		if (posRef.current < SCREEN_LEFT - width / 2) {
 			visibleRef.current = false

@@ -2,7 +2,7 @@ import { useFrame, useLoader } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import type { Mesh } from 'three'
 import { NearestFilter, TextureLoader } from 'three'
-import { GAME_SPEED, Z_BACKGROUND } from './constants'
+import { Z_BACKGROUND, gameSpeed } from './constants'
 
 const CLOUD_TEXTURES = [
 	'/game/sprite/cloud-01.png',
@@ -97,7 +97,7 @@ function CloudMesh({
 	useFrame((_, delta) => {
 		const speed =
 			BASE_SPEED * cfg.speedFactor +
-			(playing ? GAME_SPEED * cfg.speedFactor * 0.4 : 0)
+			(playing ? gameSpeed.current * cfg.speedFactor * 0.4 : 0)
 		posRef.current -= speed * delta
 
 		// Recycle: when fully off-screen left, respawn to the right

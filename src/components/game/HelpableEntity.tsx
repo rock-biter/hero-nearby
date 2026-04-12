@@ -10,10 +10,10 @@ import {
 } from 'react'
 import type { Group } from 'three'
 import {
-	GAME_SPEED,
 	GROUND_Y,
 	OBSTACLE_FREEZE_X,
 	Z_OBSTACLE,
+	gameSpeed,
 } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 
@@ -158,7 +158,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 
 			if (!playing || !activeRef.current) return
 
-			posXRef.current -= GAME_SPEED * speedFactor * delta
+			posXRef.current -= gameSpeed.current * speedFactor * delta
 			if (stateRef.current === 'walking') {
 				posXRef.current += walkSpeed * delta
 			}

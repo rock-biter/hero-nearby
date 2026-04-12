@@ -1,7 +1,7 @@
 import { useFrame, useLoader } from '@react-three/fiber'
 import { useRef } from 'react'
 import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
-import { GAME_SPEED, GROUND_Y, Z_BACKGROUND } from './constants'
+import { GROUND_Y, Z_BACKGROUND, gameSpeed } from './constants'
 
 const MESH_WIDTH = 80
 const MESH_HEIGHT = 12
@@ -23,7 +23,7 @@ export function Avenue({ playing }: { playing: boolean }) {
 	useFrame((_, delta) => {
 		if (!playing) return
 		texture.offset.x +=
-			(GAME_SPEED * PARALLAX_FACTOR * delta * texture.repeat.x) / MESH_WIDTH
+			(gameSpeed.current * PARALLAX_FACTOR * delta * texture.repeat.x) / MESH_WIDTH
 	}, -1)
 
 	return (
