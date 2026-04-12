@@ -29,6 +29,9 @@ const ELDER_MILESTONES = [80, 200, 400, 800, 1500]
 const ELDER_RECURRING_INTERVAL = 1500
 const ELDER_SAFE_GAP = 15
 
+const ELDER_FEMALE_MILESTONES = [140, 300, 600, 1100, 2000]
+const ELDER_FEMALE_RECURRING_INTERVAL = 1500
+
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
 		const j = Math.floor(Math.random() * (i + 1))
@@ -58,12 +61,14 @@ export function EntityManager({
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
 	const camperRef = useRef<CamperHandle | null>(null)
 	const elderRef = useRef<ObstacleHandle | null>(null)
+	const elderFemaleRef = useRef<ObstacleHandle | null>(null)
 	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 	const nextCamperDistanceRef = useRef(CAMPER_MILESTONES[0])
 	const nextElderDistanceRef = useRef(ELDER_MILESTONES[0])
+	const nextElderFemaleDistanceRef = useRef(ELDER_FEMALE_MILESTONES[0])
 	const hitCamperMilestonesRef = useRef(new Map<number, number>())
 	const currentCamperMilestoneRef = useRef(0)
 
@@ -76,11 +81,13 @@ export function EntityManager({
 			nextSpawnDistanceRef.current = SPAWN_DISTANCE_INTERVAL
 			nextCamperDistanceRef.current = CAMPER_MILESTONES[0]
 			nextElderDistanceRef.current = ELDER_MILESTONES[0]
+			nextElderFemaleDistanceRef.current = ELDER_FEMALE_MILESTONES[0]
 			for (const handle of obstacleRefs.current) {
 				handle?.freeze()
 			}
 			camperRef.current?.freeze()
 			elderRef.current?.freeze()
+			elderFemaleRef.current?.freeze()
 			queueRef.current = shuffle([...Array(totalPool).keys()])
 		}
 	}, [gameState, totalPool])
@@ -144,6 +151,20 @@ export function EntityManager({
 				nextSpawnDistanceRef.current = minNext
 			}
 		}
+
+		// Spawn female elder at milestones
+		if (distanceRef.current >= nextElderFemaleDistanceRef.current) {
+			elderFemaleRef.current?.activate(OBSTACLE_SPAWN_X)
+			nextElderFemaleDistanceRef.current = getNextMilestone(
+				distanceRef.current,
+				ELDER_FEMALE_MILESTONES,
+				ELDER_FEMALE_RECURRING_INTERVAL,
+			)
+			const minNext = distanceRef.current + ELDER_SAFE_GAP
+			if (nextSpawnDistanceRef.current < minNext) {
+				nextSpawnDistanceRef.current = minNext
+			}
+		}
 	}, -1)
 
 	return (
@@ -190,6 +211,16 @@ export function EntityManager({
 					elderRef.current = el
 				}}
 				id={totalPool + 1}
+				playing={running}
+				onFreeze={() => {}}
+				addBonus={addBonus}
+			/>
+			<WalkingElder
+				ref={(el) => {
+					elderFemaleRef.current = el
+				}}
+				id={totalPool + 2}
+				gender='female'
 				playing={running}
 				onFreeze={() => {}}
 				addBonus={addBonus}

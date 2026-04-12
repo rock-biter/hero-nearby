@@ -98,6 +98,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 			if (deathRigidBodyRef.current) {
 				deathRigidBodyRef.current.userData = { type: 'stomped' }
 			}
+			pendingFreezeDeathRef.current = true
 			onDeath?.()
 		}, [onDeath])
 
@@ -129,24 +130,33 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 				activeRef.current = false
 				stateRef.current = 'walking'
 				setState('walking')
+				pendingFreezeDeathRef.current = false
 				if (groupRef.current) groupRef.current.visible = false
 				posXRef.current = OBSTACLE_FREEZE_X
 				onReset?.()
-				rigidBodyRef.current?.setTranslation(
-					{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
-					true,
-				)
+				if (rigidBodyRef.current) {
+					rigidBodyRef.current.userData = { type: 'stomped' }
+					rigidBodyRef.current.setTranslation(
+						{ x: OBSTACLE_FREEZE_X, y: yPos, z: 0 },
+						true,
+					)
+				}
+				if (deathRigidBodyRef.current) {
+					deathRigidBodyRef.current.userData = { type: 'stomped' }
+				}
 				freezeDeathBody()
 			},
 		}))
 
 		useFrame((_, delta) => {
-			if (!rigidBodyRef.current || !playing || !activeRef.current) return
+			if (!rigidBodyRef.current) return
 
 			if (pendingFreezeDeathRef.current) {
 				pendingFreezeDeathRef.current = false
 				freezeDeathBody()
 			}
+
+			if (!playing || !activeRef.current) return
 
 			posXRef.current -= GAME_SPEED * speedFactor * delta
 			if (stateRef.current === 'walking') {

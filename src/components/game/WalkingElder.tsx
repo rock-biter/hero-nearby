@@ -3,14 +3,17 @@ import { CuboidCollider } from '@react-three/rapier'
 import { forwardRef, useCallback, useRef } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import { audioManager } from './AudioManager'
-import { ELDER_SPRITE } from './constants'
+import { ELDER_FEMALE_SPRITE, ELDER_SPRITE } from './constants'
 import { HelpableEntity, type HelpableState } from './HelpableEntity'
 import type { ObstacleHandle } from './Obstacle'
 import { Points, type PointsHandle } from './Points'
 import { useSprite } from './useSprite'
 
+export type ElderGender = 'male' | 'female'
+
 interface WalkingElderProps {
 	id: number
+	gender?: ElderGender
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
@@ -25,14 +28,26 @@ const WALK_SPEED = 1
 const DEATH_SENSOR_WIDTH = WIDTH * 0.4
 const DEATH_SENSOR_HEIGHT = 1.2
 
-function ElderSprite({ state }: { state: HelpableState }) {
-	const elderAnim = state === 'dead' ? 'death' : 'walk'
-	const elderTexture = useSprite(ELDER_SPRITE, elderAnim, 4)
-	const boyTexture = useLoader(TextureLoader, '/game/sprite/boy.png')
-	boyTexture.magFilter = NearestFilter
-	boyTexture.minFilter = NearestFilter
+const HELPED_TEXTURES: Record<ElderGender, string> = {
+	male: '/game/sprite/boy.png',
+	female: '/game/sprite/girl.png',
+}
 
-	const texture = state === 'helped' ? boyTexture : elderTexture
+function ElderSprite({
+	state,
+	gender,
+}: {
+	state: HelpableState
+	gender: ElderGender
+}) {
+	const spriteConfig = gender === 'female' ? ELDER_FEMALE_SPRITE : ELDER_SPRITE
+	const elderAnim = state === 'dead' ? 'death' : 'walk'
+	const elderTexture = useSprite(spriteConfig, elderAnim, 4)
+	const helpedTexture = useLoader(TextureLoader, HELPED_TEXTURES[gender])
+	helpedTexture.magFilter = NearestFilter
+	helpedTexture.minFilter = NearestFilter
+
+	const texture = state === 'helped' ? helpedTexture : elderTexture
 
 	return (
 		<mesh position={[0, state === 'dead' ? -1 : 0, 0]}>
@@ -51,6 +66,7 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 	function WalkingElder(
 		{
 			id,
+			gender = 'male',
 			speedFactor = 1,
 			playing,
 			onFreeze,
@@ -108,7 +124,7 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 			>
 				{(state) => (
 					<>
-						<ElderSprite state={state} />
+						<ElderSprite state={state} gender={gender} />
 						<Points
 							ref={pointsRef}
 							points={200}

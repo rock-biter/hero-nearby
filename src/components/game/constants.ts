@@ -79,3 +79,13 @@ export const ELDER_SPRITE: SpritesheetConfig = {
 		death: { row: 1, startCol: 0, frames: 1 },
 	},
 }
+
+export const ELDER_FEMALE_SPRITE: SpritesheetConfig = {
+	url: '/game/sprite/elder-female.png',
+	columns: 2,
+	rows: 2,
+	animations: {
+		walk: { row: 0, startCol: 0, frames: 2 },
+		death: { row: 1, startCol: 0, frames: 1 },
+	},
+}

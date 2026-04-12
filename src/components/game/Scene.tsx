@@ -13,6 +13,7 @@ import { Player } from './Player'
 import { Signal } from './Signal'
 import {
 	CABLES_SPRITE,
+	ELDER_FEMALE_SPRITE,
 	ELDER_SPRITE,
 	PLAYER_SPRITE,
 	PRINTER_SPRITE,
@@ -24,7 +25,9 @@ useLoader.preload(TextureLoader, PLAYER_SPRITE.url)
 useLoader.preload(TextureLoader, CABLES_SPRITE.url)
 useLoader.preload(TextureLoader, PRINTER_SPRITE.url)
 useLoader.preload(TextureLoader, ELDER_SPRITE.url)
+useLoader.preload(TextureLoader, ELDER_FEMALE_SPRITE.url)
 useLoader.preload(TextureLoader, '/game/sprite/boy.png')
+useLoader.preload(TextureLoader, '/game/sprite/girl.png')
 useLoader.preload(TextureLoader, '/game/sprite/ground-03.png')
 useLoader.preload(TextureLoader, '/game/ui/game-over.png')
 useLoader.preload(TextureLoader, '/game/points/100pti.png')
