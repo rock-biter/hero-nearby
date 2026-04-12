@@ -3,7 +3,7 @@ import { CuboidCollider } from '@react-three/rapier'
 import { forwardRef, useCallback, useRef } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import { ELDER_SPRITE } from './constants'
-import { HelpableEntity } from './HelpableEntity'
+import { HelpableEntity, type HelpableState } from './HelpableEntity'
 import type { ObstacleHandle } from './Obstacle'
 import { Points, type PointsHandle } from './Points'
 import { useSprite } from './useSprite'
@@ -21,17 +21,20 @@ interface WalkingElderProps {
 const WIDTH = 3
 const HEIGHT = 3.5
 const WALK_SPEED = 1
+const DEATH_SENSOR_WIDTH = WIDTH * 0.2
+const DEATH_SENSOR_HEIGHT = 0.3
 
-function ElderSprite({ helped }: { helped: boolean }) {
-	const elderTexture = useSprite(ELDER_SPRITE, 'walk', 4)
+function ElderSprite({ state }: { state: HelpableState }) {
+	const elderAnim = state === 'dead' ? 'death' : 'walk'
+	const elderTexture = useSprite(ELDER_SPRITE, elderAnim, 4)
 	const boyTexture = useLoader(TextureLoader, '/game/sprite/boy.png')
 	boyTexture.magFilter = NearestFilter
 	boyTexture.minFilter = NearestFilter
 
-	const texture = helped ? boyTexture : elderTexture
+	const texture = state === 'helped' ? boyTexture : elderTexture
 
 	return (
-		<mesh>
+		<mesh position={[0, state === 'dead' ? -1 : 0, 0]}>
 			<planeGeometry args={[WIDTH, HEIGHT]} />
 			<meshBasicMaterial
 				map={texture}
@@ -85,10 +88,17 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 				collider={
 					<CuboidCollider args={[WIDTH / 4, HEIGHT / 2 - 1, 0.25]} sensor />
 				}
+				deathCollider={
+					<CuboidCollider
+						args={[DEATH_SENSOR_WIDTH / 2, DEATH_SENSOR_HEIGHT / 2, 0.25]}
+						position={[0, HEIGHT / 2 - 1 + DEATH_SENSOR_HEIGHT / 2, 0]}
+						sensor
+					/>
+				}
 			>
-				{(helped) => (
+				{(state) => (
 					<>
-						<ElderSprite helped={helped} />
+						<ElderSprite state={state} />
 						<Points
 							ref={pointsRef}
 							points={200}

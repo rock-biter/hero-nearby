@@ -19,7 +19,7 @@ interface GiuppiCamperProps {
 const WIDTH = 8
 const HEIGHT = 4.5
 const FRONT_SENSOR_HEIGHT = HEIGHT - 0.9
-const FRONT_SENSOR_THICKNESS = 0.8
+const FRONT_SENSOR_THICKNESS = 0.4
 const CABIN_WIDTH = WIDTH * 0.55
 const BODY_WIDTH = WIDTH - CABIN_WIDTH
 const CABIN_DROP = 0.25
