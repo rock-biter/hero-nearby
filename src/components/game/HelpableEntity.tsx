@@ -29,6 +29,7 @@ interface HelpableEntityProps {
 	playing: boolean
 	onFreeze: (id: number) => void
 	onHelp?: () => void
+	onDeath?: () => void
 	onReset?: () => void
 	renderOrder?: number
 	collider: ReactNode
@@ -47,6 +48,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 			playing,
 			onFreeze,
 			onHelp,
+			onDeath,
 			onReset,
 			renderOrder = 0,
 			collider,
@@ -87,10 +89,17 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 		}, [onHelp])
 
 		const handleDeath = useCallback(() => {
-			if (stateRef.current !== 'walking') return
+			if (stateRef.current === 'dead') return
 			stateRef.current = 'dead'
 			setState('dead')
-		}, [])
+			if (rigidBodyRef.current) {
+				rigidBodyRef.current.userData = { type: 'stomped' }
+			}
+			if (deathRigidBodyRef.current) {
+				deathRigidBodyRef.current.userData = { type: 'stomped' }
+			}
+			onDeath?.()
+		}, [onDeath])
 
 		useImperativeHandle(ref, () => ({
 			activate(x: number) {
@@ -111,7 +120,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 				}
 				if (deathRigidBodyRef.current) {
 					deathRigidBodyRef.current.userData = {
-						type: 'deadly',
+						type: 'crushable',
 						onHit: handleDeath,
 					}
 				}

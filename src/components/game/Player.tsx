@@ -258,6 +258,14 @@ export function Player({
 					data.onHelp?.()
 					return
 				}
+				if (data?.type === 'crushable') {
+					const vel = rigidBodyRef.current.linvel()
+					if (vel.y < 0) {
+						data.onHit?.()
+						onHit?.()
+					}
+					return
+				}
 				if (data?.type === 'bouncy') {
 					const vel = rigidBodyRef.current.linvel()
 					if (vel.y < 0) {

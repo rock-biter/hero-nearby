@@ -2,6 +2,7 @@ import { useLoader } from '@react-three/fiber'
 import { CuboidCollider } from '@react-three/rapier'
 import { forwardRef, useCallback, useRef } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
+import { audioManager } from './AudioManager'
 import { ELDER_SPRITE } from './constants'
 import { HelpableEntity, type HelpableState } from './HelpableEntity'
 import type { ObstacleHandle } from './Obstacle'
@@ -66,6 +67,10 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 			pointsRef.current?.trigger()
 		}, [addBonus, bonusPoints])
 
+		const handleDeath = useCallback(() => {
+			audioManager.playSfx('elderDie')
+		}, [])
+
 		const handleFreeze = useCallback(
 			(fid: number) => {
 				pointsRef.current?.reset()
@@ -84,6 +89,7 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 				playing={playing}
 				onFreeze={handleFreeze}
 				onHelp={handleHelp}
+				onDeath={handleDeath}
 				renderOrder={renderOrder}
 				collider={
 					<CuboidCollider args={[WIDTH / 4, HEIGHT / 2 - 1, 0.25]} sensor />
