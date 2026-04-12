@@ -1,4 +1,5 @@
 import { forwardRef, useCallback, useState } from 'react'
+import { audioManager } from './AudioManager'
 import { CABLES_SPRITE } from './constants'
 import { Obstacle, type ObstacleHandle } from './Obstacle'
 import { useSprite } from './useSprite'
@@ -40,6 +41,7 @@ export const Cables = forwardRef<ObstacleHandle, CablesProps>(function Cables(
 
 	const handleHit = useCallback(() => {
 		setFrozen(true)
+		audioManager.playSfx('slideUp')
 	}, [])
 
 	return (

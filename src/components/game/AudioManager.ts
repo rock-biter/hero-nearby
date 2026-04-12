@@ -1,5 +1,5 @@
 type TrackName = 'music'
-type SfxName = 'jump' | 'ding' | 'elderDie' | 'playerDie' | 'punch' | 'crash'
+type SfxName = 'jump' | 'ding' | 'elderDie' | 'playerDie' | 'punch' | 'crash' | 'slideUp'
 
 interface TrackConfig {
 	src: string
@@ -43,6 +43,10 @@ const SFX: Record<SfxName, SfxConfig> = {
 	},
 	crash: {
 		src: '/game/sounds/crash.mp3',
+		volume: 0.8,
+	},
+	slideUp: {
+		src: '/game/sounds/slide-up.mp3',
 		volume: 0.8,
 	},
 }
