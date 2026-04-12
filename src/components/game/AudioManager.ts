@@ -39,6 +39,7 @@ class AudioManager {
 	private tracks = new Map<TrackName, HTMLAudioElement>()
 	private sfx = new Map<SfxName, HTMLAudioElement>()
 	private preloaded = false
+	private fadeInterval: ReturnType<typeof setInterval> | null = null
 
 	private constructor() {}
 
@@ -72,6 +73,10 @@ class AudioManager {
 	playMusic(): void {
 		const audio = this.tracks.get('music')
 		if (!audio) return
+		if (this.fadeInterval) {
+			clearInterval(this.fadeInterval)
+			this.fadeInterval = null
+		}
 		audio.currentTime = 0
 		audio.volume = TRACKS.music.volume
 		audio.play().catch(() => {})
@@ -91,16 +96,20 @@ class AudioManager {
 	}
 
 	private fadeOut(audio: HTMLAudioElement): void {
+		if (this.fadeInterval) {
+			clearInterval(this.fadeInterval)
+		}
 		const steps = FADE_DURATION_MS / FADE_STEP_MS
 		const volumeStep = audio.volume / steps
 		let currentStep = 0
 
-		const interval = setInterval(() => {
+		this.fadeInterval = setInterval(() => {
 			currentStep++
 			audio.volume = Math.max(0, audio.volume - volumeStep)
 
 			if (currentStep >= steps) {
-				clearInterval(interval)
+				clearInterval(this.fadeInterval!)
+				this.fadeInterval = null
 				audio.pause()
 				audio.volume = TRACKS.music.volume
 			}

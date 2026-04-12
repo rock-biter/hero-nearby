@@ -21,7 +21,7 @@ interface WalkingElderProps {
 const WIDTH = 3
 const HEIGHT = 3.5
 const WALK_SPEED = 1
-const DEATH_SENSOR_WIDTH = WIDTH * 0.2
+const DEATH_SENSOR_WIDTH = WIDTH * 0.3
 const DEATH_SENSOR_HEIGHT = 0.3
 
 function ElderSprite({ state }: { state: HelpableState }) {
