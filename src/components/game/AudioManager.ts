@@ -8,7 +8,7 @@ interface TrackConfig {
 
 const TRACKS: Record<TrackName, TrackConfig> = {
 	music: {
-		src: '/game/music/morse-bit-00.mp3',
+		src: '/game/music/morse-bit-loop.mp3',
 		loop: true,
 		volume: 0.5,
 	},
