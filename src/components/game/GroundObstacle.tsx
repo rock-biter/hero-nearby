@@ -2,12 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { RigidBody, type RapierRigidBody } from '@react-three/rapier'
 import { type ReactNode, forwardRef, useImperativeHandle, useRef } from 'react'
 import type { Group } from 'three'
-import {
-	GROUND_Y,
-	OBSTACLE_FREEZE_X,
-	Z_OBSTACLE,
-	gameSpeed,
-} from './constants'
+import { GROUND_Y, OBSTACLE_FREEZE_X, Z_OBSTACLE, gameSpeed } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 
 interface GroundObstacleProps {

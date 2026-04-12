@@ -112,7 +112,8 @@ export function EntityManager({
 		if (!running) return
 
 		// Logarithmic speed increase: starts flat, grows gently
-		gameSpeed.current = BASE_GAME_SPEED * (1 + 0.25 * Math.log(1 + distanceRef.current / 400))
+		gameSpeed.current =
+			BASE_GAME_SPEED * (1 + 0.25 * Math.log(1 + distanceRef.current / 400))
 
 		const distance = gameSpeed.current * delta
 		distanceRef.current += distance

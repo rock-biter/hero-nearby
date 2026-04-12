@@ -24,7 +24,8 @@ export function Ground({ playing }: { playing: boolean }) {
 
 	useFrame((_, delta) => {
 		if (!playing) return
-		texture.offset.x += (gameSpeed.current * delta * texture.repeat.x) / GROUND_WIDTH
+		texture.offset.x +=
+			(gameSpeed.current * delta * texture.repeat.x) / GROUND_WIDTH
 	}, -1)
 
 	return (

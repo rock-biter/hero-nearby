@@ -98,7 +98,12 @@ export const Obstacle = forwardRef<ObstacleHandle, ObstacleProps>(
 				userData={{ type: 'deadly', onHit }}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />
-				<group ref={groupRef} visible={false} renderOrder={renderOrder} position={[0, 0, Z_OBSTACLE]}>
+				<group
+					ref={groupRef}
+					visible={false}
+					renderOrder={renderOrder}
+					position={[0, 0, Z_OBSTACLE]}
+				>
 					{children ?? (
 						<mesh>
 							<boxGeometry args={[width, height, 0.5]} />

@@ -9,12 +9,7 @@ import {
 	useState,
 } from 'react'
 import type { Group } from 'three'
-import {
-	GROUND_Y,
-	OBSTACLE_FREEZE_X,
-	Z_OBSTACLE,
-	gameSpeed,
-} from './constants'
+import { GROUND_Y, OBSTACLE_FREEZE_X, Z_OBSTACLE, gameSpeed } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 
 export type HelpableState = 'walking' | 'helped' | 'dead'

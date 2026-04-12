@@ -23,7 +23,8 @@ export function Avenue({ playing }: { playing: boolean }) {
 	useFrame((_, delta) => {
 		if (!playing) return
 		texture.offset.x +=
-			(gameSpeed.current * PARALLAX_FACTOR * delta * texture.repeat.x) / MESH_WIDTH
+			(gameSpeed.current * PARALLAX_FACTOR * delta * texture.repeat.x) /
+			MESH_WIDTH
 	}, -1)
 
 	return (
