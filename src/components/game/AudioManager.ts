@@ -1,4 +1,5 @@
 type TrackName = 'music'
+type SfxName = 'jump' | 'ding'
 
 interface TrackConfig {
 	src: string
@@ -6,11 +7,27 @@ interface TrackConfig {
 	volume: number
 }
 
+interface SfxConfig {
+	src: string
+	volume: number
+}
+
 const TRACKS: Record<TrackName, TrackConfig> = {
 	music: {
 		src: '/game/music/morse-bit-loop.mp3',
 		loop: true,
+		volume: 0.3,
+	},
+}
+
+const SFX: Record<SfxName, SfxConfig> = {
+	jump: {
+		src: '/game/sounds/jump.mp3',
 		volume: 0.5,
+	},
+	ding: {
+		src: '/game/sounds/ding.mp3',
+		volume: 1,
 	},
 }
 
@@ -20,6 +37,7 @@ const FADE_STEP_MS = 20
 class AudioManager {
 	private static instance: AudioManager | null = null
 	private tracks = new Map<TrackName, HTMLAudioElement>()
+	private sfx = new Map<SfxName, HTMLAudioElement>()
 	private preloaded = false
 
 	private constructor() {}
@@ -42,6 +60,13 @@ class AudioManager {
 			audio.preload = 'auto'
 			this.tracks.set(name, audio)
 		}
+
+		for (const [name, config] of Object.entries(SFX) as [SfxName, SfxConfig][]) {
+			const audio = new Audio(config.src)
+			audio.volume = config.volume
+			audio.preload = 'auto'
+			this.sfx.set(name, audio)
+		}
 	}
 
 	playMusic(): void {
@@ -56,6 +81,13 @@ class AudioManager {
 		const audio = this.tracks.get('music')
 		if (!audio || audio.paused) return
 		this.fadeOut(audio)
+	}
+
+	playSfx(name: SfxName): void {
+		const audio = this.sfx.get(name)
+		if (!audio) return
+		audio.currentTime = 0
+		audio.play().catch(() => {})
 	}
 
 	private fadeOut(audio: HTMLAudioElement): void {

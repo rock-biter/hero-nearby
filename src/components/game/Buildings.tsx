@@ -37,7 +37,6 @@ export function Buildings({ playing }: { playing: boolean }) {
 				transparent
 				alphaTest={0.5}
 				depthTest={false}
-				opacity={0}
 			/>
 		</mesh>
 	)

@@ -5,6 +5,7 @@ import {
 	type RapierRigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { audioManager } from './AudioManager'
 import type { GameState } from './DinoGame'
 import {
 	BOUNCE_FORCE,
@@ -146,6 +147,7 @@ export function Player({
 			setCanJump(false)
 			setJumpPhase('launch')
 			launchTimerRef.current = 0
+			audioManager.playSfx('jump')
 		}
 	}, [canJump, gameState])
 

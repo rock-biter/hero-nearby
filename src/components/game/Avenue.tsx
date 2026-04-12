@@ -37,7 +37,6 @@ export function Avenue({ playing }: { playing: boolean }) {
 				transparent
 				alphaTest={0.5}
 				depthTest={false}
-				opacity={0}
 			/>
 		</mesh>
 	)

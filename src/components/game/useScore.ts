@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
+import { audioManager } from './AudioManager'
 
 export interface ScoreManager {
 	score: number
@@ -33,6 +34,7 @@ export function useScore(): ScoreManager {
 		(points: number) => {
 			scoreRef.current += points
 			flush()
+			audioManager.playSfx('ding')
 		},
 		[flush],
 	)
