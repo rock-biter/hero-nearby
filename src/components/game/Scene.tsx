@@ -2,6 +2,7 @@ import { useLoader } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
+import { audioManager } from './AudioManager'
 import type { GameState } from './DinoGame'
 import { Avenue } from './Avenue'
 import { Buildings } from './Buildings'
@@ -76,7 +77,10 @@ export function Scene({
 	const running = gameState === 'running'
 	const [showGameOver, setShowGameOver] = useState(false)
 
-	const handleLanded = () => setShowGameOver(true)
+	const handleLanded = () => {
+		setShowGameOver(true)
+		audioManager.playSfx('punch')
+	}
 
 	// Reset when going back to idle
 	if (gameState === 'idle' && showGameOver) {

@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useRef } from 'react'
+import { audioManager } from './AudioManager'
 import { Boss } from './Boss'
 import { PRINTER_SPRITE } from './constants'
 import type { ObstacleHandle } from './Obstacle'
@@ -66,6 +67,7 @@ export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 				playing={playing}
 				onFreeze={onFreeze}
 				onStomp={() => addBonus?.(bonusPoints)}
+				onHit={() => audioManager.playSfx('punch')}
 				renderOrder={renderOrder}
 			>
 				{(stomped) => <PrinterSprite stomped={stomped} />}

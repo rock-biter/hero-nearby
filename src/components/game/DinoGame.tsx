@@ -34,7 +34,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 	const handleHit = useCallback(() => {
 		setGameState('dying')
 		audioManager.stopMusic()
-		setTimeout(() => audioManager.playSfx('playerDie'), 200)
+		audioManager.playSfx('playerDie')
 	}, [])
 
 	const handleDeathComplete = useCallback(() => {
@@ -97,15 +97,24 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 
 			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-right drop-shadow-md">
 				<div
-					className='text-6xl font-bold text-yellow-300'
-					style={{ WebkitTextStroke: '2px black' }}
+					className='text-5xl font-bold text-yellow-300'
+					style={{
+						textShadow:
+							'5px 0px 0 black, -5px 0px 0 black, 0px -5px 0 black, 0px 5px 0 black',
+					}}
 				>
 					{score}
-					<span className='text-3xl' style={{ WebkitTextStroke: '2px black' }}>
-						pti
-					</span>
+					<span className='text-3xl'>pti</span>
 				</div>
-				<div className='text-2xl mt-1 text-white'>{distance}m</div>
+				<div
+					className='text-3xl mt-3 text-white'
+					style={{
+						textShadow:
+							'4px 0px 0 black, -4px 0px 0 black, 0px -4px 0 black, 0px 4px 0 black',
+					}}
+				>
+					{distance}m
+				</div>
 			</div>
 
 			{gameState === 'idle' && (

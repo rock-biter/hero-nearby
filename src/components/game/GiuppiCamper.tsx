@@ -1,16 +1,30 @@
 import { useLoader } from '@react-three/fiber'
 import { CuboidCollider } from '@react-three/rapier'
-import { forwardRef, useCallback, useRef } from 'react'
+import {
+	forwardRef,
+	useCallback,
+	useImperativeHandle,
+	useMemo,
+	useRef,
+	useState,
+} from 'react'
 import { NearestFilter, TextureLoader } from 'three'
+import { audioManager } from './AudioManager'
 import { GroundObstacle } from './GroundObstacle'
 import type { ObstacleHandle } from './Obstacle'
 import { Points, type PointsHandle } from './Points'
+
+export interface CamperHandle {
+	activate(x: number, hitCount?: number): void
+	freeze(): void
+}
 
 interface GiuppiCamperProps {
 	id: number
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
+	onCamperHit?: () => void
 	addBonus?: (points: number) => void
 	bonusPoints?: number
 	renderOrder?: number
@@ -24,10 +38,20 @@ const CABIN_WIDTH = WIDTH * 0.55
 const BODY_WIDTH = WIDTH - CABIN_WIDTH
 const CABIN_DROP = 0.25
 
-function GiuppiCamperSprite() {
-	const texture = useLoader(TextureLoader, '/game/sprite/giuppi-camper.png')
-	texture.magFilter = NearestFilter
-	texture.minFilter = NearestFilter
+const FRAMES = 3
+
+function GiuppiCamperSprite({ frame }: { frame: number }) {
+	const baseTexture = useLoader(TextureLoader, '/game/sprite/giuppi-camper.png')
+
+	const texture = useMemo(() => {
+		const clone = baseTexture.clone()
+		clone.magFilter = NearestFilter
+		clone.minFilter = NearestFilter
+		clone.repeat.set(1 / FRAMES, 1)
+		return clone
+	}, [baseTexture])
+
+	texture.offset.set(frame / FRAMES, 0)
 
 	return (
 		<mesh>
@@ -42,23 +66,45 @@ function GiuppiCamperSprite() {
 	)
 }
 
-export const GiuppiCamper = forwardRef<ObstacleHandle, GiuppiCamperProps>(
+export const GiuppiCamper = forwardRef<CamperHandle, GiuppiCamperProps>(
 	function GiuppiCamper(
 		{
 			id,
 			speedFactor = 1,
 			playing,
 			onFreeze,
+			onCamperHit,
 			addBonus,
 			bonusPoints = 500,
 			renderOrder = 0,
 		},
 		ref,
 	) {
+		const groundRef = useRef<ObstacleHandle>(null)
 		const pointsRef = useRef<PointsHandle>(null)
 		const walkedRef = useRef(false)
+		const [hitCount, setHitCount] = useState(0)
+
+		useImperativeHandle(ref, () => ({
+			activate(x: number, hits = 0) {
+				setHitCount(hits)
+				walkedRef.current = false
+				pointsRef.current?.reset()
+				groundRef.current?.activate(x)
+			},
+			freeze() {
+				groundRef.current?.freeze()
+			},
+		}))
+
+		const handleHit = useCallback(() => {
+			setHitCount((c) => Math.min(c + 1, FRAMES - 1))
+			audioManager.playSfx('crash')
+			onCamperHit?.()
+		}, [onCamperHit])
 
 		const handleWalkOn = useCallback(() => {
+			audioManager.playSfx('punch')
 			if (walkedRef.current) return
 			walkedRef.current = true
 			addBonus?.(bonusPoints)
@@ -76,12 +122,13 @@ export const GiuppiCamper = forwardRef<ObstacleHandle, GiuppiCamperProps>(
 
 		return (
 			<GroundObstacle
-				ref={ref}
+				ref={groundRef}
 				id={id}
 				height={HEIGHT}
 				speedFactor={speedFactor}
 				playing={playing}
 				onFreeze={handleFreeze}
+				onHit={handleHit}
 				onWalkOn={handleWalkOn}
 				renderOrder={renderOrder}
 				colliders={
@@ -117,7 +164,7 @@ export const GiuppiCamper = forwardRef<ObstacleHandle, GiuppiCamperProps>(
 					</>
 				}
 			>
-				<GiuppiCamperSprite />
+				<GiuppiCamperSprite frame={hitCount} />
 				<Points ref={pointsRef} points={500} position={[0, HEIGHT / 2, 0]} />
 			</GroundObstacle>
 		)

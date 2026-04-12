@@ -24,6 +24,7 @@ interface BouncyObstacleProps {
 	playing: boolean
 	onFreeze: (id: number) => void
 	onStomp?: () => void
+	onHit?: () => void
 	onReset?: () => void
 	renderOrder?: number
 	children: (stomped: boolean) => ReactNode
@@ -39,6 +40,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 			playing,
 			onFreeze,
 			onStomp,
+			onHit,
 			onReset,
 			renderOrder = 0,
 			children,
@@ -76,6 +78,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 					rigidBodyRef.current.userData = {
 						type: 'bouncy',
 						onStomp: handleStomp,
+						onHit,
 					}
 				}
 			},
@@ -124,7 +127,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 				userData={
 					stomped
 						? { type: 'stomped' }
-						: { type: 'bouncy', onStomp: handleStomp }
+						: { type: 'bouncy', onStomp: handleStomp, onHit }
 				}
 			>
 				<CuboidCollider args={[width / 2, height / 2, 0.25]} sensor />

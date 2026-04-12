@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
 import { Cables } from './Cables'
 import type { GameState } from './DinoGame'
-import { GiuppiCamper } from './GiuppiCamper'
+import { GiuppiCamper, type CamperHandle } from './GiuppiCamper'
 import type { ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
 import { WalkingElder } from './WalkingElder'
@@ -56,7 +56,7 @@ export function EntityManager({
 	addBonus,
 }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
-	const camperRef = useRef<ObstacleHandle | null>(null)
+	const camperRef = useRef<CamperHandle | null>(null)
 	const elderRef = useRef<ObstacleHandle | null>(null)
 	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
@@ -64,6 +64,8 @@ export function EntityManager({
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 	const nextCamperDistanceRef = useRef(CAMPER_MILESTONES[0])
 	const nextElderDistanceRef = useRef(ELDER_MILESTONES[0])
+	const hitCamperMilestonesRef = useRef(new Map<number, number>())
+	const currentCamperMilestoneRef = useRef(0)
 
 	const running = gameState === 'running'
 
@@ -113,7 +115,10 @@ export function EntityManager({
 
 		// Spawn camper at milestones
 		if (distanceRef.current >= nextCamperDistanceRef.current) {
-			camperRef.current?.activate(OBSTACLE_SPAWN_X)
+			const milestone = nextCamperDistanceRef.current
+			currentCamperMilestoneRef.current = milestone
+			const hits = hitCamperMilestonesRef.current.get(milestone) ?? 0
+			camperRef.current?.activate(OBSTACLE_SPAWN_X, hits)
 			nextCamperDistanceRef.current = getNextMilestone(
 				distanceRef.current,
 				CAMPER_MILESTONES,
@@ -173,6 +178,11 @@ export function EntityManager({
 				id={totalPool}
 				playing={running}
 				onFreeze={() => {}}
+				onCamperHit={() => {
+					const m = currentCamperMilestoneRef.current
+					const prev = hitCamperMilestonesRef.current.get(m) ?? 0
+					hitCamperMilestonesRef.current.set(m, prev + 1)
+				}}
 				addBonus={addBonus}
 			/>
 			<WalkingElder
