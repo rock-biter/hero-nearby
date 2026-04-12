@@ -26,7 +26,7 @@ interface WalkingElderProps {
 
 const WIDTH = 3
 const HEIGHT = 3.5
-const WALK_SPEED = 1
+const WALK_SPEED = 0.6
 const DEATH_SENSOR_WIDTH = WIDTH * 0.4
 const DEATH_SENSOR_HEIGHT = 1.2
 
