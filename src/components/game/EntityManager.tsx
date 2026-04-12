@@ -27,12 +27,14 @@ const CAMPER_MILESTONES = [150, 250, 500, 1000, 2500]
 const CAMPER_RECURRING_INTERVAL = 2500
 const CAMPER_SAFE_GAP = 20
 
-const ELDER_MILESTONES = [80, 200, 400, 800, 1500]
-const ELDER_RECURRING_INTERVAL = 1500
+const ELDER_MILESTONES = [80, 205, 432]
+const ELDER_RECURRING_INTERVAL = 217
 const ELDER_SAFE_GAP = 15
+const ELDER_SPAWN_JITTER = 40
 
-const ELDER_FEMALE_MILESTONES = [140, 300, 600, 1100, 2000]
-const ELDER_FEMALE_RECURRING_INTERVAL = 1500
+const ELDER_FEMALE_MILESTONES = [132, 284, 523]
+const ELDER_FEMALE_RECURRING_INTERVAL = 195
+const ELDER_FEMALE_SPAWN_JITTER = 40
 
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
@@ -46,13 +48,18 @@ function getNextMilestone(
 	distance: number,
 	milestones: number[],
 	recurringInterval: number,
+	jitter = 0,
 ): number {
 	for (const m of milestones) {
 		if (distance < m) return m
 	}
 	const last = milestones[milestones.length - 1]
 	const past = distance - last
-	return last + (Math.floor(past / recurringInterval) + 1) * recurringInterval
+	const base =
+		last + (Math.floor(past / recurringInterval) + 1) * recurringInterval
+	const offset =
+		jitter > 0 ? Math.floor(Math.random() * jitter * 2) - jitter : 0
+	return base + offset
 }
 
 export function EntityManager({
@@ -148,6 +155,7 @@ export function EntityManager({
 				distanceRef.current,
 				ELDER_MILESTONES,
 				ELDER_RECURRING_INTERVAL,
+				ELDER_SPAWN_JITTER,
 			)
 			const minNext = distanceRef.current + ELDER_SAFE_GAP
 			if (nextSpawnDistanceRef.current < minNext) {
@@ -162,6 +170,7 @@ export function EntityManager({
 				distanceRef.current,
 				ELDER_FEMALE_MILESTONES,
 				ELDER_FEMALE_RECURRING_INTERVAL,
+				ELDER_FEMALE_SPAWN_JITTER,
 			)
 			const minNext = distanceRef.current + ELDER_SAFE_GAP
 			if (nextSpawnDistanceRef.current < minNext) {
