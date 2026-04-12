@@ -38,13 +38,14 @@ export const GroundObstacle = forwardRef<ObstacleHandle, GroundObstacleProps>(
 		const groupRef = useRef<Group>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
+		const showCountdownRef = useRef(0)
 		const yPos = GROUND_Y + height / 2
 
 		useImperativeHandle(ref, () => ({
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
-				if (groupRef.current) groupRef.current.visible = true
+				showCountdownRef.current = 2
 				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
 				if (rigidBodyRef.current) {
 					rigidBodyRef.current.userData = {
@@ -56,6 +57,7 @@ export const GroundObstacle = forwardRef<ObstacleHandle, GroundObstacleProps>(
 			},
 			freeze() {
 				activeRef.current = false
+				showCountdownRef.current = 0
 				posXRef.current = OBSTACLE_FREEZE_X
 				if (groupRef.current) groupRef.current.visible = false
 				rigidBodyRef.current?.setTranslation(
@@ -66,6 +68,12 @@ export const GroundObstacle = forwardRef<ObstacleHandle, GroundObstacleProps>(
 		}))
 
 		useFrame((_, delta) => {
+			if (showCountdownRef.current > 0) {
+				showCountdownRef.current--
+				if (showCountdownRef.current === 0 && groupRef.current) {
+					groupRef.current.visible = true
+				}
+			}
 			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
 			posXRef.current -= gameSpeed.current * speedFactor * delta

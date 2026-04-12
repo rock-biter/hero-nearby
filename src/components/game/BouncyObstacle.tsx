@@ -51,6 +51,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 		const groupRef = useRef<Group>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
+		const showCountdownRef = useRef(0)
 		const stompedRef = useRef(false)
 		const [stomped, setStomped] = useState(false)
 		const yPos = GROUND_Y + height / 2
@@ -69,9 +70,9 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
+				showCountdownRef.current = 2
 				stompedRef.current = false
 				setStomped(false)
-				if (groupRef.current) groupRef.current.visible = true
 				onReset?.()
 				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
 				if (rigidBodyRef.current) {
@@ -84,6 +85,7 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 			},
 			freeze() {
 				activeRef.current = false
+				showCountdownRef.current = 0
 				stompedRef.current = false
 				setStomped(false)
 				if (groupRef.current) groupRef.current.visible = false
@@ -97,6 +99,12 @@ export const BouncyObstacle = forwardRef<ObstacleHandle, BouncyObstacleProps>(
 		}))
 
 		useFrame((_, delta) => {
+			if (showCountdownRef.current > 0) {
+				showCountdownRef.current--
+				if (showCountdownRef.current === 0 && groupRef.current) {
+					groupRef.current.visible = true
+				}
+			}
 			if (!rigidBodyRef.current || !playing || !activeRef.current) return
 
 			posXRef.current -= gameSpeed.current * speedFactor * delta

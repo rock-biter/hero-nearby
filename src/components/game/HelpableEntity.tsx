@@ -57,6 +57,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 		const groupRef = useRef<Group>(null)
 		const activeRef = useRef(false)
 		const posXRef = useRef(OBSTACLE_FREEZE_X)
+		const showCountdownRef = useRef(0)
 		const stateRef = useRef<HelpableState>('walking')
 		const [state, setState] = useState<HelpableState>('walking')
 		const pendingFreezeDeathRef = useRef(false)
@@ -101,10 +102,10 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 			activate(x: number) {
 				posXRef.current = x
 				activeRef.current = true
+				showCountdownRef.current = 2
 				stateRef.current = 'walking'
 				setState('walking')
 				pendingFreezeDeathRef.current = false
-				if (groupRef.current) groupRef.current.visible = true
 				onReset?.()
 				rigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
 				deathRigidBodyRef.current?.setTranslation({ x, y: yPos, z: 0 }, true)
@@ -123,6 +124,7 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 			},
 			freeze() {
 				activeRef.current = false
+				showCountdownRef.current = 0
 				stateRef.current = 'walking'
 				setState('walking')
 				pendingFreezeDeathRef.current = false
@@ -144,6 +146,12 @@ export const HelpableEntity = forwardRef<ObstacleHandle, HelpableEntityProps>(
 		}))
 
 		useFrame((_, delta) => {
+			if (showCountdownRef.current > 0) {
+				showCountdownRef.current--
+				if (showCountdownRef.current === 0 && groupRef.current) {
+					groupRef.current.visible = true
+				}
+			}
 			if (!rigidBodyRef.current) return
 
 			if (pendingFreezeDeathRef.current) {
