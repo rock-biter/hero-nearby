@@ -2,11 +2,11 @@ import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
 import { Cables } from './Cables'
 import type { GameState } from './DinoGame'
+import { GiuppiCamper } from './GiuppiCamper'
 import type { ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
 import {
 	GAME_SPEED,
-	OBSTACLE_POOL_SIZE,
 	OBSTACLE_SPAWN_X,
 	SPAWN_DISTANCE_INTERVAL,
 } from './constants'
@@ -17,7 +17,9 @@ interface EntityManagerProps {
 	addBonus: (points: number) => void
 }
 
+const OBSTACLE_POOL_SIZE = 2
 const PRINTER_POOL_SIZE = 2
+const GIUPPI_CAMPER_POOL_SIZE = 1
 
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
@@ -33,7 +35,8 @@ export function EntityManager({
 	addBonus,
 }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
-	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
+	const totalPool =
+		OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + GIUPPI_CAMPER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
@@ -98,6 +101,25 @@ export function EntityManager({
 					addBonus={addBonus}
 				/>
 			))}
+			{Array.from({ length: GIUPPI_CAMPER_POOL_SIZE }, (_, i) => (
+				<GiuppiCamper
+					key={`giuppi-camper-${i}`}
+					id={OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + i}
+					ref={(el) => {
+						obstacleRefs.current[OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + i] =
+							el
+					}}
+					playing={running}
+					onFreeze={handleFreeze}
+				/>
+			))}
+
+			<GiuppiCamper
+				id={100}
+				key={`giuppi-camper-100`}
+				playing={true}
+				onFreeze={() => {}}
+			/>
 		</>
 	)
 }

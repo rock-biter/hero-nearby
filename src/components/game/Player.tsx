@@ -110,6 +110,7 @@ export function Player({
 	const [deathPhase, setDeathPhase] = useState<DeathPhase>('none')
 	const launchTimerRef = useRef(0)
 	const deathTimerRef = useRef(0)
+	const solidContactsRef = useRef(0)
 
 	useEffect(() => {
 		if (gameState === 'idle' && rigidBodyRef.current) {
@@ -121,6 +122,7 @@ export function Player({
 			setJumpPhase('none')
 			setDeathPhase('none')
 			setCanJump(true)
+			solidContactsRef.current = 0
 		}
 		if (gameState === 'dying' && rigidBodyRef.current) {
 			rigidBodyRef.current.setLinvel(
@@ -148,9 +150,7 @@ export function Player({
 	useFrame((_, delta) => {
 		if (!rigidBodyRef.current) return
 		const velocity = rigidBodyRef.current.linvel()
-		const pos = rigidBodyRef.current.translation()
-		const onGround =
-			Math.abs(velocity.y) < 0.1 && pos.y < GROUND_Y + PLAYER_SIZE / 2 + 0.5
+		const onGround = Math.abs(velocity.y) < 0.1 && solidContactsRef.current > 0
 
 		if (gameStateRef.current === 'dying') {
 			switch (deathPhase) {
@@ -205,6 +205,10 @@ export function Player({
 				if (!canJump && onGround) {
 					setCanJump(true)
 				}
+				if (canJump && solidContactsRef.current === 0 && velocity.y < -1) {
+					setJumpPhase('falling')
+					setCanJump(false)
+				}
 				break
 		}
 	})
@@ -252,6 +256,17 @@ export function Player({
 				}
 				data?.onHit?.()
 				onHit?.()
+			}}
+			onCollisionEnter={({ other }) => {
+				solidContactsRef.current++
+				if (gameStateRef.current !== 'running') return
+				const data = other.rigidBody?.userData as
+					| { onWalkOn?: () => void }
+					| undefined
+				data?.onWalkOn?.()
+			}}
+			onCollisionExit={() => {
+				solidContactsRef.current = Math.max(0, solidContactsRef.current - 1)
 			}}
 		>
 			<CuboidCollider

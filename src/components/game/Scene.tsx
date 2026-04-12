@@ -31,6 +31,7 @@ useLoader.preload(TextureLoader, '/game/sprite/avenue.png')
 useLoader.preload(TextureLoader, '/game/sprite/signal.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-01.png')
 useLoader.preload(TextureLoader, '/game/sprite/cloud-02.png')
+useLoader.preload(TextureLoader, '/game/sprite/giuppi-camper.png')
 
 const debug =
 	new URLSearchParams(window.location.search).get('debug') === 'true'
