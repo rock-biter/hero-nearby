@@ -108,6 +108,8 @@ export function Player({
 	const [canJump, setCanJump] = useState(true)
 	const [jumpPhase, setJumpPhase] = useState<JumpPhase>('none')
 	const [deathPhase, setDeathPhase] = useState<DeathPhase>('none')
+	const jumpPhaseRef = useRef<JumpPhase>('none')
+	jumpPhaseRef.current = jumpPhase
 	const launchTimerRef = useRef(0)
 	const deathTimerRef = useRef(0)
 	const solidContactsRef = useRef(0)
@@ -157,13 +159,17 @@ export function Player({
 				case 'launching':
 					if (velocity.y <= 0) setDeathPhase('falling')
 					break
-				case 'falling':
-					if (onGround) {
+				case 'falling': {
+					const pos = rigidBodyRef.current.translation()
+					const deathOnGround =
+						Math.abs(velocity.y) < 0.1 && pos.y < GROUND_Y + PLAYER_SIZE / 2 + 1
+					if (deathOnGround) {
 						setDeathPhase('landed')
 						deathTimerRef.current = 0
 						onLanded?.()
 					}
 					break
+				}
 				case 'landed':
 					deathTimerRef.current += delta
 					if (deathTimerRef.current >= DEATH_COMPLETE_DELAY) {
@@ -264,6 +270,10 @@ export function Player({
 					| { onWalkOn?: () => void }
 					| undefined
 				data?.onWalkOn?.()
+				if (jumpPhaseRef.current !== 'none') {
+					setCanJump(true)
+					setJumpPhase('none')
+				}
 			}}
 			onCollisionExit={() => {
 				solidContactsRef.current = Math.max(0, solidContactsRef.current - 1)

@@ -19,7 +19,10 @@ interface EntityManagerProps {
 
 const OBSTACLE_POOL_SIZE = 2
 const PRINTER_POOL_SIZE = 2
-const GIUPPI_CAMPER_POOL_SIZE = 1
+
+const CAMPER_MILESTONES = [150, 250, 500, 1000, 2500]
+const CAMPER_RECURRING_INTERVAL = 2500
+const CAMPER_SAFE_GAP = 20
 
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
@@ -29,17 +32,31 @@ function shuffle(arr: number[]) {
 	return arr
 }
 
+function getNextCamperMilestone(distance: number): number {
+	for (const m of CAMPER_MILESTONES) {
+		if (distance < m) return m
+	}
+	const last = CAMPER_MILESTONES[CAMPER_MILESTONES.length - 1]
+	const past = distance - last
+	return (
+		last +
+		(Math.floor(past / CAMPER_RECURRING_INTERVAL) + 1) *
+			CAMPER_RECURRING_INTERVAL
+	)
+}
+
 export function EntityManager({
 	gameState,
 	addDistance,
 	addBonus,
 }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
-	const totalPool =
-		OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + GIUPPI_CAMPER_POOL_SIZE
+	const camperRef = useRef<ObstacleHandle | null>(null)
+	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
+	const nextCamperDistanceRef = useRef(CAMPER_MILESTONES[0])
 
 	const running = gameState === 'running'
 
@@ -48,9 +65,11 @@ export function EntityManager({
 		if (gameState === 'idle') {
 			distanceRef.current = 0
 			nextSpawnDistanceRef.current = SPAWN_DISTANCE_INTERVAL
+			nextCamperDistanceRef.current = CAMPER_MILESTONES[0]
 			for (const handle of obstacleRefs.current) {
 				handle?.freeze()
 			}
+			camperRef.current?.freeze()
 			queueRef.current = shuffle([...Array(totalPool).keys()])
 		}
 	}, [gameState, totalPool])
@@ -66,13 +85,34 @@ export function EntityManager({
 		distanceRef.current += distance
 		addDistance(distance)
 
+		// Spawn regular obstacles (skip if too close to camper milestone)
 		if (
 			distanceRef.current >= nextSpawnDistanceRef.current &&
 			queueRef.current.length > 0
 		) {
-			const id = queueRef.current.shift()!
-			obstacleRefs.current[id]?.activate(OBSTACLE_SPAWN_X)
-			nextSpawnDistanceRef.current += SPAWN_DISTANCE_INTERVAL
+			const distToCamper = nextCamperDistanceRef.current - distanceRef.current
+			if (distToCamper >= 0 && distToCamper < CAMPER_SAFE_GAP) {
+				// Too close to an upcoming camper, delay this obstacle
+				nextSpawnDistanceRef.current =
+					nextCamperDistanceRef.current + CAMPER_SAFE_GAP
+			} else {
+				const id = queueRef.current.shift()!
+				obstacleRefs.current[id]?.activate(OBSTACLE_SPAWN_X)
+				nextSpawnDistanceRef.current += SPAWN_DISTANCE_INTERVAL
+			}
+		}
+
+		// Spawn camper at milestones
+		if (distanceRef.current >= nextCamperDistanceRef.current) {
+			camperRef.current?.activate(OBSTACLE_SPAWN_X)
+			nextCamperDistanceRef.current = getNextCamperMilestone(
+				distanceRef.current,
+			)
+			// Push next obstacle spawn after the camper
+			const minNext = distanceRef.current + CAMPER_SAFE_GAP
+			if (nextSpawnDistanceRef.current < minNext) {
+				nextSpawnDistanceRef.current = minNext
+			}
 		}
 	}, -1)
 
@@ -101,24 +141,14 @@ export function EntityManager({
 					addBonus={addBonus}
 				/>
 			))}
-			{Array.from({ length: GIUPPI_CAMPER_POOL_SIZE }, (_, i) => (
-				<GiuppiCamper
-					key={`giuppi-camper-${i}`}
-					id={OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + i}
-					ref={(el) => {
-						obstacleRefs.current[OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE + i] =
-							el
-					}}
-					playing={running}
-					onFreeze={handleFreeze}
-				/>
-			))}
-
 			<GiuppiCamper
-				id={100}
-				key={`giuppi-camper-100`}
-				playing={true}
+				ref={(el) => {
+					camperRef.current = el
+				}}
+				id={totalPool}
+				playing={running}
 				onFreeze={() => {}}
+				addBonus={addBonus}
 			/>
 		</>
 	)
