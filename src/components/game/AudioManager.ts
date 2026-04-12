@@ -1,5 +1,5 @@
 type TrackName = 'music'
-type SfxName = 'jump' | 'ding' | 'elderDie'
+type SfxName = 'jump' | 'ding' | 'elderDie' | 'playerDie'
 
 interface TrackConfig {
 	src: string
@@ -23,7 +23,7 @@ const TRACKS: Record<TrackName, TrackConfig> = {
 const SFX: Record<SfxName, SfxConfig> = {
 	jump: {
 		src: '/game/sounds/jump.mp3',
-		volume: 0.5,
+		volume: 0.2,
 	},
 	ding: {
 		src: '/game/sounds/ding.mp3',
@@ -32,6 +32,10 @@ const SFX: Record<SfxName, SfxConfig> = {
 	elderDie: {
 		src: '/game/sounds/elder-death.mp3',
 		volume: 0.7,
+	},
+	playerDie: {
+		src: '/game/sounds/player-die.mp3',
+		volume: 1,
 	},
 }
 
@@ -97,6 +101,13 @@ class AudioManager {
 		if (!audio) return
 		audio.currentTime = 0
 		audio.play().catch(() => {})
+	}
+
+	stopSfx(name: SfxName): void {
+		const audio = this.sfx.get(name)
+		if (!audio || audio.paused) return
+		audio.pause()
+		audio.currentTime = 0
 	}
 
 	private fadeOut(audio: HTMLAudioElement): void {

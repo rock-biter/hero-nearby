@@ -34,11 +34,13 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 	const handleHit = useCallback(() => {
 		setGameState('dying')
 		audioManager.stopMusic()
+		setTimeout(() => audioManager.playSfx('playerDie'), 200)
 	}, [])
 
 	const handleDeathComplete = useCallback(() => {
 		setGameState('idle')
 		resetScore()
+		audioManager.stopSfx('playerDie')
 	}, [resetScore])
 
 	return (
