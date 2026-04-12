@@ -9,7 +9,13 @@ export type GameState = 'idle' | 'running' | 'dying'
 export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [gameState, setGameState] = useState<GameState>('idle')
-	const { score, addDistance, addBonus, reset: resetScore } = useScore()
+	const {
+		score,
+		distance,
+		addDistance,
+		addBonus,
+		reset: resetScore,
+	} = useScore()
 
 	useEffect(() => {
 		audioManager.preload()
@@ -87,8 +93,17 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 				</Suspense>
 			</Canvas>
 
-			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-5xl font-bold text-white drop-shadow-md">
-				{score}
+			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-right drop-shadow-md">
+				<div
+					className='text-6xl font-bold text-yellow-300'
+					style={{ WebkitTextStroke: '2px black' }}
+				>
+					{score}
+					<span className='text-3xl' style={{ WebkitTextStroke: '2px black' }}>
+						pti
+					</span>
+				</div>
+				<div className='text-2xl mt-1 text-white'>{distance}m</div>
 			</div>
 
 			{gameState === 'idle' && (

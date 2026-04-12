@@ -1,7 +1,7 @@
 export const it = {
   common: {
     skipToContent: "Salta al contenuto principale",
-    notFound: "Pagina non trovata",
+    notFound: "404",
     backToHome: "Torna alla Home",
   },
   nav: {
