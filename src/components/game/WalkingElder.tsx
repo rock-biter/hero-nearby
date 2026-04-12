@@ -23,7 +23,7 @@ const WIDTH = 3
 const HEIGHT = 3.5
 const WALK_SPEED = 1
 const DEATH_SENSOR_WIDTH = WIDTH * 0.4
-const DEATH_SENSOR_HEIGHT = 0.6
+const DEATH_SENSOR_HEIGHT = 1.2
 
 function ElderSprite({ state }: { state: HelpableState }) {
 	const elderAnim = state === 'dead' ? 'death' : 'walk'
@@ -92,12 +92,16 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 				onDeath={handleDeath}
 				renderOrder={renderOrder}
 				collider={
-					<CuboidCollider args={[WIDTH / 4, HEIGHT / 2 - 1, 0.25]} sensor />
+					<CuboidCollider
+						args={[WIDTH / 4, HEIGHT / 4 - 1, 0.25]}
+						sensor
+						position={[0, -HEIGHT / 4, 0]}
+					/>
 				}
 				deathCollider={
 					<CuboidCollider
 						args={[DEATH_SENSOR_WIDTH / 2, DEATH_SENSOR_HEIGHT / 2, 0.25]}
-						position={[0.2, HEIGHT / 2 - 1 + DEATH_SENSOR_HEIGHT / 2, 0]}
+						position={[0.2, HEIGHT / 2 - 2 + DEATH_SENSOR_HEIGHT / 2, 0]}
 						sensor
 					/>
 				}
