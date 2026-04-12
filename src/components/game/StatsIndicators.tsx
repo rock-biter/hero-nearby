@@ -39,7 +39,11 @@ function ImageIcon({
 	src,
 	width,
 	height,
-}: { src: string; width: number; height: number }) {
+}: {
+	src: string
+	width: number
+	height: number
+}) {
 	return (
 		<div
 			className='shrink-0'
