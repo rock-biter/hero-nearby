@@ -46,8 +46,8 @@ const SFX: Record<SfxName, SfxConfig> = {
 		volume: 0.8,
 	},
 	slideUp: {
-		src: '/game/sounds/slide-up.mp3',
-		volume: 0.8,
+		src: '/game/sounds/laser.mp3',
+		volume: 0.9,
 	},
 }
 

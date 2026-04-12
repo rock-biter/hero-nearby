@@ -58,9 +58,11 @@ export function DinoGame({
 	}, [gameState])
 
 	const handlePlay = useCallback(() => {
+		resetScore()
+		resetStats()
 		setGameState('running')
 		audioManager.playMusic()
-	}, [])
+	}, [resetScore, resetStats])
 
 	const handleHit = useCallback(() => {
 		setGameState('dying')
@@ -71,10 +73,8 @@ export function DinoGame({
 
 	const handleDeathComplete = useCallback(() => {
 		setGameState('idle')
-		resetScore()
-		resetStats()
 		audioManager.stopSfx('playerDie')
-	}, [resetScore, resetStats])
+	}, [])
 
 	return (
 		<div
