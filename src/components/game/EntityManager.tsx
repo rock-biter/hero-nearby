@@ -5,6 +5,7 @@ import type { GameState } from './DinoGame'
 import { GiuppiCamper } from './GiuppiCamper'
 import type { ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
+import { WalkingElder } from './WalkingElder'
 import {
 	GAME_SPEED,
 	OBSTACLE_SPAWN_X,
@@ -24,6 +25,10 @@ const CAMPER_MILESTONES = [150, 250, 500, 1000, 2500]
 const CAMPER_RECURRING_INTERVAL = 2500
 const CAMPER_SAFE_GAP = 20
 
+const ELDER_MILESTONES = [80, 200, 400, 800, 1500]
+const ELDER_RECURRING_INTERVAL = 1500
+const ELDER_SAFE_GAP = 15
+
 function shuffle(arr: number[]) {
 	for (let i = arr.length - 1; i > 0; i--) {
 		const j = Math.floor(Math.random() * (i + 1))
@@ -32,17 +37,17 @@ function shuffle(arr: number[]) {
 	return arr
 }
 
-function getNextCamperMilestone(distance: number): number {
-	for (const m of CAMPER_MILESTONES) {
+function getNextMilestone(
+	distance: number,
+	milestones: number[],
+	recurringInterval: number,
+): number {
+	for (const m of milestones) {
 		if (distance < m) return m
 	}
-	const last = CAMPER_MILESTONES[CAMPER_MILESTONES.length - 1]
+	const last = milestones[milestones.length - 1]
 	const past = distance - last
-	return (
-		last +
-		(Math.floor(past / CAMPER_RECURRING_INTERVAL) + 1) *
-			CAMPER_RECURRING_INTERVAL
-	)
+	return last + (Math.floor(past / recurringInterval) + 1) * recurringInterval
 }
 
 export function EntityManager({
@@ -52,11 +57,13 @@ export function EntityManager({
 }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
 	const camperRef = useRef<ObstacleHandle | null>(null)
+	const elderRef = useRef<ObstacleHandle | null>(null)
 	const totalPool = OBSTACLE_POOL_SIZE + PRINTER_POOL_SIZE
 	const queueRef = useRef<number[]>(shuffle([...Array(totalPool).keys()]))
 	const distanceRef = useRef(0)
 	const nextSpawnDistanceRef = useRef(SPAWN_DISTANCE_INTERVAL)
 	const nextCamperDistanceRef = useRef(CAMPER_MILESTONES[0])
+	const nextElderDistanceRef = useRef(ELDER_MILESTONES[0])
 
 	const running = gameState === 'running'
 
@@ -66,10 +73,12 @@ export function EntityManager({
 			distanceRef.current = 0
 			nextSpawnDistanceRef.current = SPAWN_DISTANCE_INTERVAL
 			nextCamperDistanceRef.current = CAMPER_MILESTONES[0]
+			nextElderDistanceRef.current = ELDER_MILESTONES[0]
 			for (const handle of obstacleRefs.current) {
 				handle?.freeze()
 			}
 			camperRef.current?.freeze()
+			elderRef.current?.freeze()
 			queueRef.current = shuffle([...Array(totalPool).keys()])
 		}
 	}, [gameState, totalPool])
@@ -105,11 +114,27 @@ export function EntityManager({
 		// Spawn camper at milestones
 		if (distanceRef.current >= nextCamperDistanceRef.current) {
 			camperRef.current?.activate(OBSTACLE_SPAWN_X)
-			nextCamperDistanceRef.current = getNextCamperMilestone(
+			nextCamperDistanceRef.current = getNextMilestone(
 				distanceRef.current,
+				CAMPER_MILESTONES,
+				CAMPER_RECURRING_INTERVAL,
 			)
 			// Push next obstacle spawn after the camper
 			const minNext = distanceRef.current + CAMPER_SAFE_GAP
+			if (nextSpawnDistanceRef.current < minNext) {
+				nextSpawnDistanceRef.current = minNext
+			}
+		}
+
+		// Spawn elder at milestones
+		if (distanceRef.current >= nextElderDistanceRef.current) {
+			elderRef.current?.activate(OBSTACLE_SPAWN_X)
+			nextElderDistanceRef.current = getNextMilestone(
+				distanceRef.current,
+				ELDER_MILESTONES,
+				ELDER_RECURRING_INTERVAL,
+			)
+			const minNext = distanceRef.current + ELDER_SAFE_GAP
 			if (nextSpawnDistanceRef.current < minNext) {
 				nextSpawnDistanceRef.current = minNext
 			}
@@ -146,6 +171,15 @@ export function EntityManager({
 					camperRef.current = el
 				}}
 				id={totalPool}
+				playing={running}
+				onFreeze={() => {}}
+				addBonus={addBonus}
+			/>
+			<WalkingElder
+				ref={(el) => {
+					elderRef.current = el
+				}}
+				id={totalPool + 1}
 				playing={running}
 				onFreeze={() => {}}
 				addBonus={addBonus}

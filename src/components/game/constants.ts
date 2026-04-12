@@ -69,3 +69,13 @@ export const BOSS_SPRITE: SpritesheetConfig = {
 		stomped: { row: 0, startCol: 1, frames: 1 },
 	},
 }
+
+export const ELDER_SPRITE: SpritesheetConfig = {
+	url: '/game/sprite/elder.png',
+	columns: 2,
+	rows: 2,
+	animations: {
+		walk: { row: 0, startCol: 0, frames: 2 },
+		death: { row: 1, startCol: 0, frames: 1 },
+	},
+}

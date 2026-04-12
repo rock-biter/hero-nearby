@@ -244,9 +244,18 @@ export function Player({
 			onIntersectionEnter={({ other }) => {
 				if (gameStateRef.current !== 'running' || !rigidBodyRef.current) return
 				const data = other.rigidBody?.userData as
-					| { type?: string; onStomp?: () => void; onHit?: () => void }
+					| {
+							type?: string
+							onStomp?: () => void
+							onHit?: () => void
+							onHelp?: () => void
+					  }
 					| undefined
 				if (data?.type === 'stomped') return
+				if (data?.type === 'helpable') {
+					data.onHelp?.()
+					return
+				}
 				if (data?.type === 'bouncy') {
 					const vel = rigidBodyRef.current.linvel()
 					if (vel.y < 0) {
