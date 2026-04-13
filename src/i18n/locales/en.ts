@@ -131,6 +131,7 @@ export const en: Translations = {
     workshops: "Workshops",
     videos: "Videos",
     contact: "Contact",
+    playGame: "Play",
     copyright: "Informatici di Quartiere. With passion for tech education.",
   },
   videos: {
@@ -203,8 +204,7 @@ export const en: Translations = {
     manifestoDescription:
       "The principles and values that guide our digital education mission in the community.",
     gameTitle: "Game | Informatici di Quartiere",
-    gameDescription:
-      "Play the Informatici di Quartiere pixel minigame.",
+    gameDescription: "Play the Informatici di Quartiere pixel minigame.",
     organizationDescription:
       "We bring digital skills where they matter, for a real impact on the community.",
   },

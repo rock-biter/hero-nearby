@@ -129,6 +129,7 @@ export const it = {
     workshops: "Workshop",
     videos: "Video",
     contact: "Contatti",
+    playGame: "Gioca",
     copyright: "Informatici di Quartiere. Con passione per l'educazione tech.",
   },
   videos: {

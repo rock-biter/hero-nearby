@@ -9,6 +9,7 @@ import logoImage from "/logo.webp";
 export const Footer = () => {
   const { locale, t } = useTranslation();
   const homePath = localePath("/", locale);
+  const gamePath = localePath("/game", locale);
 
   const footerLinks = [
     { label: t.footer.home, hash: SECTION_IDS.home },
@@ -27,16 +28,6 @@ export const Footer = () => {
 
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center">
-          {/* Metro line indicator */}
-          <div className="flex justify-center gap-2 mb-6">
-            <div className="w-3 h-3 rounded-full bg-primary" />
-            <div className="w-3 h-3 rounded-full bg-accent" />
-            <div
-              className="w-3 h-3 rounded-full"
-              style={{ background: colors.green }}
-            />
-          </div>
-
           <img
             src={logoImage}
             alt="Informatici di Quartiere"
@@ -78,7 +69,15 @@ export const Footer = () => {
               </a>
             ))}
           </div>
-
+          <Link
+            to={gamePath}
+            aria-label={t.footer.playGame}
+            className="mx-auto mb-8 block w-32 md:w-32 aspect-769/324 bg-contain bg-center bg-no-repeat transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-foreground"
+            style={{
+              backgroundImage: "url('/game/ui/play.png')",
+              imageRendering: "pixelated",
+            }}
+          />
           {/* Bottom copyright */}
           <div className="pt-8 border-t border-white/20">
             <p className="text-sm text-white/80">
