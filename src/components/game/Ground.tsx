@@ -5,21 +5,20 @@ import { NearestFilter, RepeatWrapping, TextureLoader } from 'three'
 import { GAME_SPEED, GROUND_HEIGHT, GROUND_Y } from './constants'
 
 const GROUND_WIDTH = 80
-const MESH_OVERFLOW = 1.2
+const MESH_OVERFLOW = 2.1
+const MESH_HEIGHT = GROUND_HEIGHT
 
 export function Ground({ playing }: { playing: boolean }) {
-	const texture = useLoader(TextureLoader, '/game/sprite/ground.png')
+	const texture = useLoader(TextureLoader, '/game/sprite/ground-03.png')
 	const initialized = useRef(false)
 
 	if (!initialized.current) {
 		texture.wrapS = RepeatWrapping
+		// texture.wrapT = RepeatWrapping
 		texture.magFilter = NearestFilter
 		texture.minFilter = NearestFilter
 		const aspect = texture.image.width / texture.image.height
-		texture.repeat.set(
-			(2 * GROUND_WIDTH) / ((GROUND_HEIGHT + MESH_OVERFLOW) * aspect),
-			1,
-		)
+		texture.repeat.set((1 * GROUND_WIDTH) / (MESH_HEIGHT * aspect), 1)
 		initialized.current = true
 	}
 
@@ -35,9 +34,11 @@ export function Ground({ playing }: { playing: boolean }) {
 			colliders={false}
 		>
 			<CuboidCollider args={[GROUND_WIDTH / 2, GROUND_HEIGHT / 2, 0.5]} />
-			<mesh position={[0, -MESH_OVERFLOW + GROUND_HEIGHT / 2, 0]}>
-				<planeGeometry args={[GROUND_WIDTH, GROUND_HEIGHT / 2]} />
-				<meshBasicMaterial map={texture} />
+			<mesh
+				position={[0, MESH_OVERFLOW + GROUND_HEIGHT / 2 - MESH_HEIGHT / 2, 0]}
+			>
+				<planeGeometry args={[GROUND_WIDTH, MESH_HEIGHT]} />
+				<meshBasicMaterial map={texture} transparent alphaTest={0.5} />
 			</mesh>
 		</RigidBody>
 	)

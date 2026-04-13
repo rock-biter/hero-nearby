@@ -12,7 +12,7 @@ import { CABLES_SPRITE, PLAYER_SPRITE, PRINTER_SPRITE } from './constants'
 useLoader.preload(TextureLoader, PLAYER_SPRITE.url)
 useLoader.preload(TextureLoader, CABLES_SPRITE.url)
 useLoader.preload(TextureLoader, PRINTER_SPRITE.url)
-useLoader.preload(TextureLoader, '/game/sprite/ground.png')
+useLoader.preload(TextureLoader, '/game/sprite/ground-03.png')
 useLoader.preload(TextureLoader, '/game/ui/game-over.png')
 
 const debug =

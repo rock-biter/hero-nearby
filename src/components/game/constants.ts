@@ -1,5 +1,5 @@
 export const GROUND_Y = -2
-export const GROUND_HEIGHT = 8
+export const GROUND_HEIGHT = 10
 export const PLAYER_SIZE = 3.5
 export const JUMP_FORCE = 20
 export const BOUNCE_FORCE = 15

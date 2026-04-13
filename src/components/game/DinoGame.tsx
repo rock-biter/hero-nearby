@@ -91,7 +91,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 						e.stopPropagation()
 						handlePlay()
 					}}
-					className='absolute z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-1/2 m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0'
+					className='absolute z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0'
 					style={{ backgroundImage: "url('/game/ui/play.png')" }}
 					aria-label='Avvia il gioco'
 				/>
