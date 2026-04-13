@@ -5,7 +5,7 @@ import { useScore } from './useScore'
 
 export type GameState = 'idle' | 'running' | 'dying'
 
-export function DinoGame() {
+export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [gameState, setGameState] = useState<GameState>('idle')
 	const { score, addDistance, addBonus, reset: resetScore } = useScore()
@@ -44,7 +44,7 @@ export function DinoGame() {
 					}
 				}
 			}}
-			className='relative w-full h-162.5 cursor-pointer select-none overflow-hidden outline-0'
+			className={`relative w-full cursor-pointer select-none overflow-hidden outline-0 ${fullscreen ? 'h-full' : 'h-162.5'}`}
 			style={{ background: '#A1DCFA' }}
 		>
 			<Canvas
