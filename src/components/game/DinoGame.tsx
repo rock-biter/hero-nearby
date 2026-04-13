@@ -132,19 +132,22 @@ export function DinoGame({
 
 			<StatsIndicators stats={stats} />
 
-			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-right drop-shadow-md">
+			<div
+				className="absolute font-['Press_Start_2P'] top-14 right-2 md:top-4 md:right-4 z-10 text-right drop-shadow-md"
+				style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+			>
 				<div
-					className='text-5xl font-bold text-yellow-300'
+					className='text-3xl md:text-5xl font-bold text-yellow-300'
 					style={{
 						textShadow:
 							'5px 0px 0 black, -5px 0px 0 black, 0px -5px 0 black, 0px 5px 0 black',
 					}}
 				>
 					{score}
-					<span className='text-3xl'>pti</span>
+					<span className='text-xl md:text-3xl'>pti</span>
 				</div>
 				<div
-					className='text-3xl mt-3 text-white'
+					className='text-xl md:text-3xl mt-3 text-white'
 					style={{
 						textShadow:
 							'4px 0px 0 black, -4px 0px 0 black, 0px -4px 0 black, 0px 4px 0 black',

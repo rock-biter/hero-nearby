@@ -164,7 +164,10 @@ const INDICATORS: {
 
 export function StatsIndicators({ stats }: { stats: GameStats }) {
 	return (
-		<div className="absolute top-4 left-4 z-10 flex flex-col md:flex-row gap-1 md:gap-3 font-['Press_Start_2P']">
+		<div
+			className="absolute top-14 left-2 md:top-4 md:left-4 z-10 flex flex-col md:flex-row gap-1 md:gap-3 font-['Press_Start_2P'] origin-top-left scale-90 md:scale-100"
+			style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+		>
 			{INDICATORS.map(({ key, icon }) => {
 				const count = stats[key]
 				return (
