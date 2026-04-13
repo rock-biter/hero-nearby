@@ -51,7 +51,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 					}
 				}
 			}}
-			className={`relative w-full cursor-pointer select-none overflow-hidden outline-0 ${fullscreen ? 'h-full' : 'h-screen'}`}
+			className={`relative w-full cursor-pointer select-none overflow-hidden outline-0 ${fullscreen ? 'h-screen' : 'h-full'}`}
 			style={{ background: '#A1DCFA' }}
 		>
 			<Canvas
@@ -98,7 +98,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 						e.stopPropagation()
 						handlePlay()
 					}}
-					className="absolute font-['Press_Start_2P'] z-10 top-1/2 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0"
+					className="absolute font-['Press_Start_2P'] z-10 top-3/4 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0"
 					style={{ backgroundImage: "url('/game/ui/play.png')" }}
 					aria-label='Avvia il gioco'
 				/>

@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import type { GameState } from './DinoGame'
 import { Buildings } from './Buildings'
+import { Clouds } from './Clouds'
 import { EntityManager } from './EntityManager'
 import { Ground } from './Ground'
 import { Player } from './Player'
@@ -24,6 +25,8 @@ useLoader.preload(TextureLoader, '/game/points/100pti.png')
 useLoader.preload(TextureLoader, '/game/points/200pti.png')
 useLoader.preload(TextureLoader, '/game/points/500pti.png')
 useLoader.preload(TextureLoader, '/game/sprite/buildings.png')
+useLoader.preload(TextureLoader, '/game/sprite/cloud-01.png')
+useLoader.preload(TextureLoader, '/game/sprite/cloud-02.png')
 
 const debug =
 	new URLSearchParams(window.location.search).get('debug') === 'true'
@@ -83,6 +86,7 @@ export function Scene({
 			/>
 			<Ground playing={running} />
 			<Buildings playing={running} />
+			<Clouds playing={running} />
 			<EntityManager
 				gameState={gameState}
 				addDistance={addDistance}
