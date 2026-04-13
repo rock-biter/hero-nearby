@@ -192,6 +192,9 @@ export const en: Translations = {
       "If you are a developer who wants to give a different meaning to your skills, if you believe that explaining is as important as building, this is your community.",
     backToHome: "Back to home",
   },
+  game: {
+    jump: "JUMP",
+  },
   seo: {
     homeTitle: "Informatici di Quartiere | Coding & AI in the community",
     homeDescription:

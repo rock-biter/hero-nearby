@@ -190,6 +190,9 @@ export const it = {
       "Se sei un developer che vuole dare un senso diverso alle proprie competenze, se credi che spiegare sia importante quanto costruire, questa è la tua comunità.",
     backToHome: "Torna alla home",
   },
+  game: {
+    jump: "SALTA",
+  },
   seo: {
     homeTitle: "Informatici di Quartiere | Coding e AI sul territorio",
     homeDescription:

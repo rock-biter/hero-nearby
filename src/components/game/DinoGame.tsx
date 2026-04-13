@@ -1,5 +1,7 @@
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
 import { audioManager } from './AudioManager'
 import { Scene } from './Scene'
 import { StatsIndicators } from './StatsIndicators'
@@ -8,9 +10,27 @@ import { useScore } from './useScore'
 
 export type GameState = 'idle' | 'running' | 'dying'
 
-export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
+function AdaptiveCamera({ zoom, offsetY }: { zoom: number; offsetY: number }) {
+	const camera = useThree((s) => s.camera)
+	useEffect(() => {
+		camera.zoom = zoom
+		camera.position.y = offsetY
+		camera.updateProjectionMatrix()
+	}, [camera, zoom, offsetY])
+	return null
+}
+
+export function DinoGame({
+	fullscreen,
+	locale = 'it',
+}: {
+	fullscreen?: boolean
+	locale?: Locale
+}) {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [gameState, setGameState] = useState<GameState>('idle')
+	const [isMobile, setIsMobile] = useState(false)
+	const t = translations[locale]
 	const {
 		score,
 		distance,
@@ -22,6 +42,14 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 
 	useEffect(() => {
 		audioManager.preload()
+	}, [])
+
+	useEffect(() => {
+		const mq = window.matchMedia('(max-width: 767px)')
+		setIsMobile(mq.matches)
+		const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
+		mq.addEventListener('change', handler)
+		return () => mq.removeEventListener('change', handler)
 	}, [])
 
 	const handleClick = useCallback(() => {
@@ -70,7 +98,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 			<Canvas
 				orthographic
 				camera={{
-					zoom: 50,
+					zoom: isMobile ? 25 : 50,
 					position: [0, 0, 50],
 					near: 0.1,
 					far: 100,
@@ -89,6 +117,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 					})
 				}}
 			>
+				<AdaptiveCamera zoom={isMobile ? 25 : 50} offsetY={isMobile ? 4 : 0} />
 				<Suspense fallback={null}>
 					<Scene
 						gameState={gameState}
@@ -132,10 +161,30 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 						e.stopPropagation()
 						handlePlay()
 					}}
-					className="absolute font-['Press_Start_2P'] z-10 top-3/4 left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0"
+					className="absolute font-['Press_Start_2P'] z-10 top-2/3 md:top-3/4 left-1/2 md:left-3/5 -translate-x-1/2 -translate-y-full m-auto w-44 aspect-769/324 bg-contain bg-center bg-no-repeat cursor-pointer border-none outline-none p-0"
 					style={{ backgroundImage: "url('/game/ui/play.png')" }}
 					aria-label='Avvia il gioco'
 				/>
+			)}
+
+			{isMobile && gameState === 'running' && (
+				<button
+					type='button'
+					onPointerDown={(e) => {
+						e.stopPropagation()
+						window.dispatchEvent(
+							new KeyboardEvent('keydown', { code: 'Space' }),
+						)
+					}}
+					className="absolute font-['Press_Start_2P'] z-10 bottom-0 left-0 w-full h-20 text-2xl text-white cursor-pointer border-none outline-none select-none active:opacity-80"
+					style={{
+						background: 'rgba(0,0,0,0.35)',
+						textShadow:
+							'3px 0px 0 black, -3px 0px 0 black, 0px -3px 0 black, 0px 3px 0 black',
+					}}
+				>
+					{t.game.jump}
+				</button>
 			)}
 		</div>
 	)
