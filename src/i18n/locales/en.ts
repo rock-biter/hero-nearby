@@ -131,6 +131,7 @@ export const en: Translations = {
     workshops: "Workshops",
     videos: "Videos",
     contact: "Contact",
+    playGame: "Play",
     copyright: "Informatici di Quartiere. With passion for tech education.",
   },
   videos: {
@@ -192,6 +193,9 @@ export const en: Translations = {
       "If you are a developer who wants to give a different meaning to your skills, if you believe that explaining is as important as building, this is your community.",
     backToHome: "Back to home",
   },
+  game: {
+    jump: "JUMP",
+  },
   seo: {
     homeTitle: "Informatici di Quartiere | Coding & AI in the community",
     homeDescription:
@@ -199,6 +203,8 @@ export const en: Translations = {
     manifestoTitle: "Our Manifesto | Informatici di Quartiere",
     manifestoDescription:
       "The principles and values that guide our digital education mission in the community.",
+    gameTitle: "Game | Informatici di Quartiere",
+    gameDescription: "Play the Informatici di Quartiere pixel minigame.",
     organizationDescription:
       "We bring digital skills where they matter, for a real impact on the community.",
   },

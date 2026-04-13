@@ -1,7 +1,7 @@
 export const it = {
   common: {
     skipToContent: "Salta al contenuto principale",
-    notFound: "Pagina non trovata",
+    notFound: "404",
     backToHome: "Torna alla Home",
   },
   nav: {
@@ -129,6 +129,7 @@ export const it = {
     workshops: "Workshop",
     videos: "Video",
     contact: "Contatti",
+    playGame: "Gioca",
     copyright: "Informatici di Quartiere. Con passione per l'educazione tech.",
   },
   videos: {
@@ -190,6 +191,9 @@ export const it = {
       "Se sei un developer che vuole dare un senso diverso alle proprie competenze, se credi che spiegare sia importante quanto costruire, questa è la tua comunità.",
     backToHome: "Torna alla home",
   },
+  game: {
+    jump: "SALTA",
+  },
   seo: {
     homeTitle: "Informatici di Quartiere | Coding e AI sul territorio",
     homeDescription:
@@ -197,6 +201,9 @@ export const it = {
     manifestoTitle: "Il nostro Manifesto | Informatici di Quartiere",
     manifestoDescription:
       "I principi e valori che guidano la nostra mission di educazione digitale sul territorio.",
+    gameTitle: "Game | Informatici di Quartiere",
+    gameDescription:
+      "Gioca con il minigioco pixel degli Informatici di Quartiere.",
     organizationDescription:
       "Portiamo le competenze digitali dove servono, per un impatto concreto sul territorio.",
   },

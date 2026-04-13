@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125ManifestoRouteImport } from './routes/{-$locale}/manifesto'
+import { Route as Char123LocaleChar125GameRouteImport } from './routes/{-$locale}/game'
 
 const Char123LocaleChar125RouteRoute =
   Char123LocaleChar125RouteRouteImport.update({
@@ -31,28 +32,46 @@ const Char123LocaleChar125ManifestoRoute =
     path: '/manifesto',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125GameRoute =
+  Char123LocaleChar125GameRouteImport.update({
+    id: '/game',
+    path: '/game',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesByTo {
+  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/{-$locale}' | '/{-$locale}/manifesto' | '/{-$locale}/'
+  fullPaths:
+    | '/{-$locale}'
+    | '/{-$locale}/game'
+    | '/{-$locale}/manifesto'
+    | '/{-$locale}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$locale}/manifesto' | '/{-$locale}'
-  id: '__root__' | '/{-$locale}' | '/{-$locale}/manifesto' | '/{-$locale}/'
+  to: '/{-$locale}/game' | '/{-$locale}/manifesto' | '/{-$locale}'
+  id:
+    | '__root__'
+    | '/{-$locale}'
+    | '/{-$locale}/game'
+    | '/{-$locale}/manifesto'
+    | '/{-$locale}/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,16 +101,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125ManifestoRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/game': {
+      id: '/{-$locale}/game'
+      path: '/game'
+      fullPath: '/{-$locale}/game'
+      preLoaderRoute: typeof Char123LocaleChar125GameRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
   }
 }
 
 interface Char123LocaleChar125RouteRouteChildren {
+  Char123LocaleChar125GameRoute: typeof Char123LocaleChar125GameRoute
   Char123LocaleChar125ManifestoRoute: typeof Char123LocaleChar125ManifestoRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
+    Char123LocaleChar125GameRoute: Char123LocaleChar125GameRoute,
     Char123LocaleChar125ManifestoRoute: Char123LocaleChar125ManifestoRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   }

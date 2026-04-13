@@ -5,12 +5,13 @@ import {
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Locale } from "@/i18n/translations";
 import { translations } from "@/i18n/translations";
 import { localeFromPathname, localePath } from "@/i18n/utils";
 import appCss from "@/index.css?url";
+import { DinoGame } from "@/components/game/DinoGame";
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -100,18 +101,25 @@ function NotFound() {
   const t = translations[locale];
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">
+    <div
+      className="relative flex h-dvh flex-col-reverse overflow-hidden"
+      style={{ background: "#A1DCFA" }}
+    >
+      <div className="fixed w-full top-[20%] md:top-20 z-20 flex flex-col items-end md:items-center justify-between px-2 py-4">
+        <h1 className="font-['Press_Start_2P'] text-4xl text-white drop-shadow-md md:text-8xl">
           {t.common.notFound}
-        </p>
+        </h1>
         <a
           href={localePath("/", locale)}
-          className="text-primary underline hover:text-primary/80"
+          className="font-['Press_Start_2P'] text-sm text-white underline drop-shadow-md hover:text-yellow-200 md:text-lg"
         >
           {t.common.backToHome}
         </a>
+      </div>
+      <div className="relative z-10 mt-auto">
+        <Suspense fallback={null}>
+          <DinoGame fullscreen locale={locale} />
+        </Suspense>
       </div>
     </div>
   );
