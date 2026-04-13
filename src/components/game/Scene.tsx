@@ -42,6 +42,7 @@ useLoader.preload(TextureLoader, '/game/sprite/cloud-02.png')
 useLoader.preload(TextureLoader, '/game/sprite/giuppi-camper.png')
 
 const debug =
+	typeof window !== 'undefined' &&
 	new URLSearchParams(window.location.search).get('debug') === 'true'
 
 function GameOver() {
