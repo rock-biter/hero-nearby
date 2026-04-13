@@ -1,0 +1,27 @@
+export const GROUND_Y = -2
+export const GROUND_HEIGHT = 8
+export const PLAYER_SIZE = 2
+export const JUMP_FORCE = 20
+
+export interface SpriteAnimation {
+	row: number
+	startCol: number
+	frames: number
+}
+
+export interface SpritesheetConfig {
+	url: string
+	columns: number
+	rows: number
+	animations: Record<string, SpriteAnimation>
+}
+
+export const PLAYER_SPRITE: SpritesheetConfig = {
+	url: '/game/sprite/main.png',
+	columns: 6,
+	rows: 4,
+	animations: {
+		run: { row: 0, startCol: 0, frames: 6 },
+		jump: { row: 1, startCol: 0, frames: 4 },
+	},
+}

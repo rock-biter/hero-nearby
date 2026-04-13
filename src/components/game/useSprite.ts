@@ -1,0 +1,45 @@
+import { useFrame, useLoader } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { NearestFilter, TextureLoader } from 'three'
+import type { SpritesheetConfig } from './constants'
+
+export function useSprite(config: SpritesheetConfig, animation: string, fps = 10) {
+	const texture = useLoader(TextureLoader, config.url)
+	const frameRef = useRef(0)
+	const elapsedRef = useRef(0)
+
+	const anim = useMemo(() => config.animations[animation], [config, animation])
+
+	useEffect(() => {
+		// Reset frame when animation changes
+		frameRef.current = 0
+		elapsedRef.current = 0
+	}, [animation])
+
+	useMemo(() => {
+		if (!texture) return
+		texture.magFilter = NearestFilter
+		texture.minFilter = NearestFilter
+		texture.repeat.set(1 / config.columns, 1 / config.rows)
+	}, [texture, config])
+
+	useFrame((_, delta) => {
+		if (!texture || !anim) return
+
+		elapsedRef.current += delta
+		const frameDuration = 1 / fps
+
+		if (elapsedRef.current >= frameDuration) {
+			elapsedRef.current -= frameDuration
+			frameRef.current = (frameRef.current + 1) % anim.frames
+		}
+
+		const col = anim.startCol + frameRef.current
+		const row = anim.row
+
+		// UV offset: X goes left-to-right, Y is flipped (bottom = 0)
+		texture.offset.set(col / config.columns, (config.rows - 1 - row) / config.rows)
+	})
+
+	return texture
+}
