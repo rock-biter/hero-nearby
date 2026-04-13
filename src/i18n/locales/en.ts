@@ -202,6 +202,9 @@ export const en: Translations = {
     manifestoTitle: "Our Manifesto | Informatici di Quartiere",
     manifestoDescription:
       "The principles and values that guide our digital education mission in the community.",
+    gameTitle: "Game | Informatici di Quartiere",
+    gameDescription:
+      "Play the Informatici di Quartiere pixel minigame.",
     organizationDescription:
       "We bring digital skills where they matter, for a real impact on the community.",
   },

@@ -200,6 +200,9 @@ export const it = {
     manifestoTitle: "Il nostro Manifesto | Informatici di Quartiere",
     manifestoDescription:
       "I principi e valori che guidano la nostra mission di educazione digitale sul territorio.",
+    gameTitle: "Game | Informatici di Quartiere",
+    gameDescription:
+      "Gioca con il minigioco pixel degli Informatici di Quartiere.",
     organizationDescription:
       "Portiamo le competenze digitali dove servono, per un impatto concreto sul territorio.",
   },
