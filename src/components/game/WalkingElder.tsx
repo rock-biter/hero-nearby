@@ -7,6 +7,7 @@ import { ELDER_FEMALE_SPRITE, ELDER_SPRITE } from './constants'
 import { HelpableEntity, type HelpableState } from './HelpableEntity'
 import type { ObstacleHandle } from './Obstacle'
 import { Points, type PointsHandle } from './Points'
+import type { GameStats } from './useGameStats'
 import { useSprite } from './useSprite'
 
 export type ElderGender = 'male' | 'female'
@@ -18,6 +19,7 @@ interface WalkingElderProps {
 	playing: boolean
 	onFreeze: (id: number) => void
 	addBonus?: (points: number) => void
+	onStat?: (key: keyof GameStats) => void
 	bonusPoints?: number
 	renderOrder?: number
 }
@@ -71,6 +73,7 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 			playing,
 			onFreeze,
 			addBonus,
+			onStat,
 			bonusPoints = 200,
 			renderOrder = 0,
 		},
@@ -81,11 +84,13 @@ export const WalkingElder = forwardRef<ObstacleHandle, WalkingElderProps>(
 		const handleHelp = useCallback(() => {
 			addBonus?.(bonusPoints)
 			pointsRef.current?.trigger()
-		}, [addBonus, bonusPoints])
+			onStat?.('elderHelped')
+		}, [addBonus, bonusPoints, onStat])
 
 		const handleDeath = useCallback(() => {
 			audioManager.playSfx('elderDie')
-		}, [])
+			onStat?.('elderCrushed')
+		}, [onStat])
 
 		const handleFreeze = useCallback(
 			(fid: number) => {

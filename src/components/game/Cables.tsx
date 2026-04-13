@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useState } from 'react'
 import { audioManager } from './AudioManager'
 import { CABLES_SPRITE } from './constants'
 import { Obstacle, type ObstacleHandle } from './Obstacle'
+import type { GameStats } from './useGameStats'
 import { useSprite } from './useSprite'
 
 interface CablesProps {
@@ -9,6 +10,7 @@ interface CablesProps {
 	speedFactor?: number
 	playing: boolean
 	onFreeze: (id: number) => void
+	onStat?: (key: keyof GameStats) => void
 	renderOrder?: number
 }
 
@@ -30,7 +32,7 @@ function CablesSprite({ frozen }: { frozen: boolean }) {
 }
 
 export const Cables = forwardRef<ObstacleHandle, CablesProps>(function Cables(
-	{ id, speedFactor = 1, playing, onFreeze, renderOrder = 0 },
+	{ id, speedFactor = 1, playing, onFreeze, onStat, renderOrder = 0 },
 	ref,
 ) {
 	const [frozen, setFrozen] = useState(false)
@@ -42,7 +44,8 @@ export const Cables = forwardRef<ObstacleHandle, CablesProps>(function Cables(
 	const handleHit = useCallback(() => {
 		setFrozen(true)
 		audioManager.playSfx('slideUp')
-	}, [])
+		onStat?.('cablesSlid')
+	}, [onStat])
 
 	return (
 		<Obstacle

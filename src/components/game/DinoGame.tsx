@@ -2,6 +2,8 @@ import { Canvas } from '@react-three/fiber'
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { audioManager } from './AudioManager'
 import { Scene } from './Scene'
+import { StatsIndicators } from './StatsIndicators'
+import { useGameStats } from './useGameStats'
 import { useScore } from './useScore'
 
 export type GameState = 'idle' | 'running' | 'dying'
@@ -16,6 +18,7 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 		addBonus,
 		reset: resetScore,
 	} = useScore()
+	const { stats, increment: incrementStat, reset: resetStats } = useGameStats()
 
 	useEffect(() => {
 		audioManager.preload()
@@ -35,13 +38,15 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 		setGameState('dying')
 		audioManager.stopMusic()
 		audioManager.playSfx('playerDie')
-	}, [])
+		incrementStat('playerDeaths')
+	}, [incrementStat])
 
 	const handleDeathComplete = useCallback(() => {
 		setGameState('idle')
 		resetScore()
+		resetStats()
 		audioManager.stopSfx('playerDie')
-	}, [resetScore])
+	}, [resetScore, resetStats])
 
 	return (
 		<div
@@ -91,9 +96,12 @@ export function DinoGame({ fullscreen }: { fullscreen?: boolean }) {
 						onDeathComplete={handleDeathComplete}
 						addDistance={addDistance}
 						addBonus={addBonus}
+						onStat={incrementStat}
 					/>
 				</Suspense>
 			</Canvas>
+
+			<StatsIndicators stats={stats} />
 
 			<div className="absolute font-['Press_Start_2P'] top-4 right-4 z-10 text-right drop-shadow-md">
 				<div

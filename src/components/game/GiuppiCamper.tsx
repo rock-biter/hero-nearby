@@ -14,6 +14,8 @@ import { GroundObstacle } from './GroundObstacle'
 import type { ObstacleHandle } from './Obstacle'
 import { Points, type PointsHandle } from './Points'
 
+import type { GameStats } from './useGameStats'
+
 export interface CamperHandle {
 	activate(x: number, hitCount?: number): void
 	freeze(): void
@@ -26,6 +28,7 @@ interface GiuppiCamperProps {
 	onFreeze: (id: number) => void
 	onCamperHit?: () => void
 	addBonus?: (points: number) => void
+	onStat?: (key: keyof GameStats) => void
 	bonusPoints?: number
 	renderOrder?: number
 }
@@ -75,6 +78,7 @@ export const GiuppiCamper = forwardRef<CamperHandle, GiuppiCamperProps>(
 			onFreeze,
 			onCamperHit,
 			addBonus,
+			onStat,
 			bonusPoints = 500,
 			renderOrder = 0,
 		},
@@ -83,10 +87,12 @@ export const GiuppiCamper = forwardRef<CamperHandle, GiuppiCamperProps>(
 		const groundRef = useRef<ObstacleHandle>(null)
 		const pointsRef = useRef<PointsHandle>(null)
 		const walkedRef = useRef(false)
+		const hitCountRef = useRef(0)
 		const [hitCount, setHitCount] = useState(0)
 
 		useImperativeHandle(ref, () => ({
 			activate(x: number, hits = 0) {
+				hitCountRef.current = hits
 				setHitCount(hits)
 				walkedRef.current = false
 				pointsRef.current?.reset()
@@ -98,10 +104,16 @@ export const GiuppiCamper = forwardRef<CamperHandle, GiuppiCamperProps>(
 		}))
 
 		const handleHit = useCallback(() => {
-			setHitCount((c) => Math.min(c + 1, FRAMES - 1))
+			const prev = hitCountRef.current
+			const next = Math.min(prev + 1, FRAMES - 1)
+			hitCountRef.current = next
+			setHitCount(next)
+			if (next === FRAMES - 1 && prev < FRAMES - 1) {
+				onStat?.('camperDestroyed')
+			}
 			audioManager.playSfx('crash')
 			onCamperHit?.()
-		}, [onCamperHit])
+		}, [onCamperHit, onStat])
 
 		const handleWalkOn = useCallback(() => {
 			audioManager.playSfx('punch')
@@ -109,7 +121,8 @@ export const GiuppiCamper = forwardRef<CamperHandle, GiuppiCamperProps>(
 			walkedRef.current = true
 			addBonus?.(bonusPoints)
 			pointsRef.current?.trigger()
-		}, [addBonus, bonusPoints])
+			onStat?.('camperJumped')
+		}, [addBonus, bonusPoints, onStat])
 
 		const handleFreeze = useCallback(
 			(fid: number) => {

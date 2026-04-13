@@ -6,6 +6,7 @@ import { GiuppiCamper, type CamperHandle } from './GiuppiCamper'
 import type { ObstacleHandle } from './Obstacle'
 import { Printer } from './Printer'
 import { WalkingElder } from './WalkingElder'
+import type { GameStats } from './useGameStats'
 import {
 	GAME_SPEED,
 	OBSTACLE_SPAWN_X,
@@ -16,6 +17,7 @@ interface EntityManagerProps {
 	gameState: GameState
 	addDistance: (meters: number) => void
 	addBonus: (points: number) => void
+	onStat: (key: keyof GameStats) => void
 }
 
 const OBSTACLE_POOL_SIZE = 2
@@ -57,6 +59,7 @@ export function EntityManager({
 	gameState,
 	addDistance,
 	addBonus,
+	onStat,
 }: EntityManagerProps) {
 	const obstacleRefs = useRef<(ObstacleHandle | null)[]>([])
 	const camperRef = useRef<CamperHandle | null>(null)
@@ -178,6 +181,7 @@ export function EntityManager({
 					}}
 					playing={running}
 					onFreeze={handleFreeze}
+					onStat={onStat}
 				/>
 			))}
 			{Array.from({ length: PRINTER_POOL_SIZE }, (_, i) => (
@@ -190,6 +194,7 @@ export function EntityManager({
 					playing={running}
 					onFreeze={handleFreeze}
 					addBonus={addBonus}
+					onStat={onStat}
 				/>
 			))}
 			<GiuppiCamper
@@ -205,6 +210,7 @@ export function EntityManager({
 					hitCamperMilestonesRef.current.set(m, prev + 1)
 				}}
 				addBonus={addBonus}
+				onStat={onStat}
 			/>
 			<WalkingElder
 				ref={(el) => {
@@ -214,6 +220,7 @@ export function EntityManager({
 				playing={running}
 				onFreeze={() => {}}
 				addBonus={addBonus}
+				onStat={onStat}
 			/>
 			<WalkingElder
 				ref={(el) => {
@@ -224,6 +231,7 @@ export function EntityManager({
 				playing={running}
 				onFreeze={() => {}}
 				addBonus={addBonus}
+				onStat={onStat}
 			/>
 		</>
 	)

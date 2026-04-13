@@ -5,6 +5,7 @@ import { PRINTER_SPRITE } from './constants'
 import type { ObstacleHandle } from './Obstacle'
 import { BouncyObstacle } from './BouncyObstacle'
 import { Points, type PointsHandle } from './Points'
+import type { GameStats } from './useGameStats'
 import { useSprite } from './useSprite'
 
 interface PrinterProps {
@@ -14,6 +15,7 @@ interface PrinterProps {
 	onFreeze: (id: number) => void
 	bonusPoints?: number
 	addBonus?: (points: number) => void
+	onStat?: (key: keyof GameStats) => void
 	renderOrder?: number
 }
 
@@ -53,6 +55,7 @@ export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 			onFreeze,
 			bonusPoints = 100,
 			addBonus,
+			onStat,
 			renderOrder = 0,
 		},
 		ref,
@@ -66,7 +69,10 @@ export const Printer = forwardRef<ObstacleHandle, PrinterProps>(
 				speedFactor={speedFactor}
 				playing={playing}
 				onFreeze={onFreeze}
-				onStomp={() => addBonus?.(bonusPoints)}
+				onStomp={() => {
+					addBonus?.(bonusPoints)
+					onStat?.('printerFixed')
+				}}
 				onHit={() => audioManager.playSfx('punch')}
 				renderOrder={renderOrder}
 			>

@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react'
 import { NearestFilter, TextureLoader } from 'three'
 import { audioManager } from './AudioManager'
 import type { GameState } from './DinoGame'
+import type { GameStats } from './useGameStats'
 import { Avenue } from './Avenue'
 import { Buildings } from './Buildings'
 import { Clouds } from './Clouds'
@@ -70,12 +71,14 @@ export function Scene({
 	onDeathComplete,
 	addDistance,
 	addBonus,
+	onStat,
 }: {
 	gameState: GameState
 	onHit: () => void
 	onDeathComplete: () => void
 	addDistance: (meters: number) => void
 	addBonus: (points: number) => void
+	onStat: (key: keyof GameStats) => void
 }) {
 	const running = gameState === 'running'
 	const [showGameOver, setShowGameOver] = useState(false)
@@ -108,6 +111,7 @@ export function Scene({
 				gameState={gameState}
 				addDistance={addDistance}
 				addBonus={addBonus}
+				onStat={onStat}
 			/>
 			{showGameOver && (
 				<Suspense fallback={null}>
