@@ -1,73 +1,66 @@
-# Welcome to your Lovable project
+# Informatici di Quartiere
 
-## Project info
+Website for **Informatici di Quartiere** — a non-profit of developers, sysadmins, and tech professionals bringing digital skills to local communities.
 
-**URL**: https://lovable.dev/projects/a4924213-3fef-46ed-97d3-a32b133bd82e
+Live site: [quartiere.dev](https://quartiere.dev)
 
-## How can I edit this code?
+## Tech stack
 
-There are several ways of editing your application.
+- **TanStack Start** + TanStack React Router (SSR + file-based routing)
+- **React 19** · **TypeScript 6** · **Vite 8**
+- **Tailwind CSS 4**
+- **Biome** for lint + format
+- **Three.js** + React Three Fiber + Rapier (WebGL minigame)
+- **Netlify** for hosting
+- **pnpm** as package manager
 
-**Use Lovable**
+## Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a4924213-3fef-46ed-97d3-a32b133bd82e) and start prompting.
+- Bilingual (IT/EN) with locale-aware routing (`{-$locale}` pattern)
+- SSG prerendering of all public routes at build time
+- YouTube RSS integration for the latest videos on the homepage
+- Interactive pixel-art WebGL minigame at `/game`
+- Per-route SEO metadata, hreflang alternates, generated `sitemap.xml`
+- Hardened Netlify response headers (CSP, HSTS, X-Frame-Options)
 
-Changes made via Lovable will be committed automatically to this repo.
+## Routes
 
-**Use your preferred IDE**
+- `/` — Home (hero, about, workshops, videos, contact)
+- `/manifesto` — Values, mission, and principles
+- `/game` — WebGL minigame
+- All routes available under `/en/…` for the English locale
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Local development
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 22+ and pnpm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-**Edit a file directly in GitHub**
+Other scripts:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+pnpm build        # production build + prerender
+pnpm preview      # preview production build
+pnpm typecheck    # tsc --noEmit
+pnpm lint         # biome check
+pnpm lint:fix     # biome check --write
+```
 
-**Use GitHub Codespaces**
+## Project structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+├── routes/       # TanStack Router file-based routes
+├── components/   # UI, sections, characters
+├── game/         # WebGL scene, player, entities, audio
+├── i18n/         # translations, locale context, utils
+├── lib/          # YouTube RSS, SEO, social, shared helpers
+└── assets/       # images, sprites, audio
+```
 
-## What technologies are used for this project?
+## Deployment
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a4924213-3fef-46ed-97d3-a32b133bd82e) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Deployed to Netlify on push to `main`. Config lives in `netlify.toml` (build command, publish dir, redirects, security headers).
