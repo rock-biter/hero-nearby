@@ -5,13 +5,13 @@ import {
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import { Suspense, type ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
+import { DinoGame } from "@/components/game/DinoGame";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Locale } from "@/i18n/translations";
 import { translations } from "@/i18n/translations";
 import { localeFromPathname, localePath } from "@/i18n/utils";
 import appCss from "@/index.css?url";
-import { DinoGame } from "@/components/game/DinoGame";
 export const Route = createRootRoute({
   head: () => ({
     meta: [
