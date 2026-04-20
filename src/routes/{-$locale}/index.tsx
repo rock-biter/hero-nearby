@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
 import { AboutUs } from "@/components/AboutUs";
 import { CTASection } from "@/components/CTASection";
 import { FollowUs } from "@/components/FollowUs";
@@ -14,11 +13,14 @@ import { translations } from "@/i18n/translations";
 import { localePath, resolveLocale } from "@/i18n/utils";
 import { SECTION_IDS } from "@/lib/sections";
 import { seo } from "@/lib/seo";
-import { fetchYouTubeVideos } from "@/lib/youtube";
+import type { YouTubeVideo } from "@/lib/youtube";
 
-const getVideos = createServerFn({ method: "GET" }).handler(async () => {
+async function getVideos(): Promise<YouTubeVideo[]> {
+  if (!import.meta.env.SSR) return [];
+
+  const { fetchYouTubeVideos } = await import("@/lib/youtube");
   return fetchYouTubeVideos();
-});
+}
 
 export const Route = createFileRoute("/{-$locale}/")({
   loader: async () => {
