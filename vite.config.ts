@@ -17,6 +17,12 @@ function localePath(pagePath: string, locale: string): string {
   return `/${locale}${pagePath === "/" ? "" : pagePath}`;
 }
 
+const PRERENDER_ROUTES = PAGES.flatMap((page) =>
+  SUPPORTED_LOCALES.map((locale) => localePath(page, locale)),
+);
+
+const PRERENDER_PAGES = PRERENDER_ROUTES.map((route) => ({ path: route }));
+
 function sitemapPlugin(): Plugin {
   return {
     name: "generate-sitemap",
@@ -64,12 +70,11 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     tanstackStart({
+      pages: PRERENDER_PAGES,
       prerender: {
         enabled: true,
-        crawlLinks: true,
-        routes: SUPPORTED_LOCALES.map((l) =>
-          l === DEFAULT_LOCALE ? "/" : `/${l}`,
-        ),
+        crawlLinks: false,
+        autoStaticPathsDiscovery: false,
       },
     }),
     ...(command === "build" ? [netlify(), sitemapPlugin()] : []),

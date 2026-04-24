@@ -3,14 +3,15 @@ import {
   HeadContent,
   Outlet,
   Scripts,
-  useRouter,
+  useParams,
 } from "@tanstack/react-router";
 import { type ReactNode, Suspense } from "react";
 import { DinoGame } from "@/components/game/DinoGame";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 import type { Locale } from "@/i18n/translations";
 import { translations } from "@/i18n/translations";
-import { localeFromPathname, localePath } from "@/i18n/utils";
+import { localePath, resolveLocale } from "@/i18n/utils";
 import appCss from "@/index.css?url";
 export const Route = createRootRoute({
   head: () => ({
@@ -68,13 +69,18 @@ function RootComponent() {
   );
 }
 
-function useLocaleFromPath(): Locale {
-  const pathname = useRouter().state.location.pathname;
-  return localeFromPathname(pathname);
+function useRouteLocale(): Locale {
+  const params = useParams({ strict: false, shouldThrow: false });
+  const localeParam =
+    params && "locale" in params && typeof params.locale === "string"
+      ? params.locale
+      : undefined;
+
+  return localeParam ? resolveLocale(localeParam) : DEFAULT_LOCALE;
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  const locale = useLocaleFromPath();
+  const locale = useRouteLocale();
   const t = translations[locale];
 
   return (
@@ -97,7 +103,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 }
 
 function NotFound() {
-  const locale = useLocaleFromPath();
+  const locale = useRouteLocale();
   const t = translations[locale];
 
   return (
