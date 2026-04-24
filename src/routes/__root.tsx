@@ -55,6 +55,8 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://i.ytimg.com" },
       { rel: "dns-prefetch", href: "https://i.ytimg.com" },
+      { rel: "preconnect", href: "https://vibej.am" },
+      { rel: "dns-prefetch", href: "https://vibej.am" },
     ],
   }),
   notFoundComponent: NotFound,
@@ -87,6 +89,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     <html lang={locale}>
       <head>
         <HeadContent />
+        <script async src="https://vibej.am/2026/widget.js" />
       </head>
       <body>
         <a
