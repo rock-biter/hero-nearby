@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import divulgazioneImg from "@/assets/divulgazione.webp";
 import impattoImg from "@/assets/impatto.webp";
 import noprofitImg from "@/assets/noprofit.webp";
@@ -69,9 +70,14 @@ export const AboutUs = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="mt-16 flex justify-center">
+        <div className="hidden mt-16  flex-col sm:flex-row justify-center gap-4">
           <Button variant="comic" size="comic" asChild>
-            <a href={localePath("/manifesto", locale)}>{t.aboutUs.ctaButton}</a>
+            <Link to={localePath("/manifesto", locale)}>
+              {t.aboutUs.ctaButton}
+            </Link>
+          </Button>
+          <Button variant="comicBlue" size="comic" asChild>
+            <Link to={localePath("/progress", locale)}>{t.nav.progress}</Link>
           </Button>
         </div>
       </div>

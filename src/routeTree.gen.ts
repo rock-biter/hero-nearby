@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125ProgressRouteImport } from './routes/{-$locale}/progress'
 import { Route as Char123LocaleChar125ManifestoRouteImport } from './routes/{-$locale}/manifesto'
 import { Route as Char123LocaleChar125GameRouteImport } from './routes/{-$locale}/game'
 
@@ -24,6 +25,12 @@ const Char123LocaleChar125IndexRoute =
   Char123LocaleChar125IndexRouteImport.update({
     id: '/',
     path: '/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ProgressRoute =
+  Char123LocaleChar125ProgressRouteImport.update({
+    id: '/progress',
+    path: '/progress',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125ManifestoRoute =
@@ -43,11 +50,13 @@ export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
+  '/{-$locale}/progress': typeof Char123LocaleChar125ProgressRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesByTo {
   '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
+  '/{-$locale}/progress': typeof Char123LocaleChar125ProgressRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesById {
@@ -55,6 +64,7 @@ export interface FileRoutesById {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
   '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
+  '/{-$locale}/progress': typeof Char123LocaleChar125ProgressRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRouteTypes {
@@ -63,14 +73,20 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/{-$locale}/game'
     | '/{-$locale}/manifesto'
+    | '/{-$locale}/progress'
     | '/{-$locale}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$locale}/game' | '/{-$locale}/manifesto' | '/{-$locale}'
+  to:
+    | '/{-$locale}/game'
+    | '/{-$locale}/manifesto'
+    | '/{-$locale}/progress'
+    | '/{-$locale}'
   id:
     | '__root__'
     | '/{-$locale}'
     | '/{-$locale}/game'
     | '/{-$locale}/manifesto'
+    | '/{-$locale}/progress'
     | '/{-$locale}/'
   fileRoutesById: FileRoutesById
 }
@@ -94,6 +110,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/progress': {
+      id: '/{-$locale}/progress'
+      path: '/progress'
+      fullPath: '/{-$locale}/progress'
+      preLoaderRoute: typeof Char123LocaleChar125ProgressRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/manifesto': {
       id: '/{-$locale}/manifesto'
       path: '/manifesto'
@@ -114,6 +137,7 @@ declare module '@tanstack/react-router' {
 interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125GameRoute: typeof Char123LocaleChar125GameRoute
   Char123LocaleChar125ManifestoRoute: typeof Char123LocaleChar125ManifestoRoute
+  Char123LocaleChar125ProgressRoute: typeof Char123LocaleChar125ProgressRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
 }
 
@@ -121,6 +145,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
   {
     Char123LocaleChar125GameRoute: Char123LocaleChar125GameRoute,
     Char123LocaleChar125ManifestoRoute: Char123LocaleChar125ManifestoRoute,
+    Char123LocaleChar125ProgressRoute: Char123LocaleChar125ProgressRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   }
 

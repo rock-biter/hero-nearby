@@ -9,13 +9,31 @@ export const Footer = () => {
   const { locale, t } = useTranslation();
   const homePath = localePath("/", locale);
   const gamePath = localePath("/game", locale);
+  const progressPath = localePath("/progress", locale);
 
   const footerLinks = [
-    { label: t.footer.home, hash: SECTION_IDS.home },
-    { label: t.footer.aboutUs, hash: SECTION_IDS.aboutUs },
-    { label: t.footer.workshops, hash: SECTION_IDS.workshops },
-    { label: t.footer.videos, hash: SECTION_IDS.videos },
-    { label: t.footer.contact, hash: SECTION_IDS.contact },
+    { label: t.footer.home, type: "section" as const, hash: SECTION_IDS.home },
+    {
+      label: t.footer.aboutUs,
+      type: "section" as const,
+      hash: SECTION_IDS.aboutUs,
+    },
+    {
+      label: t.footer.workshops,
+      type: "section" as const,
+      hash: SECTION_IDS.workshops,
+    },
+    {
+      label: t.footer.progress,
+      type: "page" as const,
+      to: progressPath,
+    },
+    { label: t.footer.videos, type: "section" as const, hash: SECTION_IDS.videos },
+    {
+      label: t.footer.contact,
+      type: "section" as const,
+      hash: SECTION_IDS.contact,
+    },
   ];
 
   return (
@@ -41,15 +59,26 @@ export const Footer = () => {
           {/* Navigation links - metro stops style */}
           <div className="flex justify-center gap-4 md:gap-8 flex-wrap mb-8">
             {footerLinks.map((link) => (
-              <Link
-                key={link.hash}
-                to={homePath}
-                hash={link.hash}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
-              >
-                <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
-                {link.label}
-              </Link>
+              link.type === "section" ? (
+                <Link
+                  key={link.hash}
+                  to={homePath}
+                  hash={link.hash}
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
+                >
+                  <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
+                  {link.label}
+                </Link>
+              ) : (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium group"
+                >
+                  <div className="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition-colors" />
+                  {link.label}
+                </Link>
+              )
             ))}
           </div>
 
