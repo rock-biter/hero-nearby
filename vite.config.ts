@@ -10,7 +10,7 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./src/i18n/config";
 const BASE_URL = "https://informaticidiquartiere.org";
 
 /** Pages defined as base paths (without locale prefix). */
-const PAGES = ["/", "/manifesto", "/game"];
+const PAGES = ["/", "/manifesto", "/game", "/bacheca"];
 
 function localePath(pagePath: string, locale: string): string {
   if (locale === DEFAULT_LOCALE) return pagePath;
