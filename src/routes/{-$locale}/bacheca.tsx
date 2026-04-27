@@ -4,7 +4,7 @@ import { translations } from "@/i18n/translations";
 import { localePath, resolveLocale } from "@/i18n/utils";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/{-$locale}/progress")({
+export const Route = createFileRoute("/{-$locale}/bacheca")({
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
     const t = translations[locale];
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/{-$locale}/progress")({
       ...seo({
         title: t.progress.seo.title,
         description: t.progress.seo.description,
-        canonical: localePath("/progress", locale),
+        canonical: localePath("/bacheca", locale),
         locale,
       }),
     };

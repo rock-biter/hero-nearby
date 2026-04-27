@@ -198,7 +198,7 @@ export const Navigation = () => {
                 ) : (
                   <Link
                     key={item.label}
-                    to={item.to ?? localePath("/progress", locale)}
+                    to={item.to ?? localePath("/bacheca", locale)}
                     onClick={closeMenu}
                     className="group relative px-2 lg:px-4 xl:px-6 py-3 font-display text-lg lg:text-2xl xl:text-3xl uppercase whitespace-nowrap hover:bg-muted border-2 border-transparent hover:border-foreground transition-all"
                   >

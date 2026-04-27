@@ -77,7 +77,7 @@ export const AboutUs = () => {
             </Link>
           </Button>
           <Button variant="comicBlue" size="comic" asChild>
-            <Link to={localePath("/progress", locale)}>{t.nav.progress}</Link>
+            <Link to={localePath("/bacheca", locale)}>{t.nav.progress}</Link>
           </Button>
         </div>
       </div>

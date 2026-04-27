@@ -251,7 +251,7 @@ export const it = {
         desc: "Strumenti che costruiamo",
       },
       consulenze: {
-        label: "ALTRE ATTIVITA",
+        label: "ALTRE ATTIVITÀ",
         short: "C",
         desc: "Progetti trasversali e ricerca",
       },
@@ -474,7 +474,7 @@ export const it = {
       {
         area: "tool",
         title: "Piattaforma interna dell'associazione",
-        desc: "Da progettare e costruire una piattaforma interna per coordinare attivita e processi.",
+        desc: "Da progettare e costruire una piattaforma interna per coordinare attività e processi.",
         progress: 0,
         status: "da-fare",
         owner: "Team prodotto",

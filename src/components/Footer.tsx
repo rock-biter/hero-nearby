@@ -9,7 +9,7 @@ export const Footer = ({ showGame = true }: { showGame?: boolean } = {}) => {
   const { locale, t } = useTranslation();
   const homePath = localePath("/", locale);
   const gamePath = localePath("/game", locale);
-  const progressPath = localePath("/progress", locale);
+  const progressPath = localePath("/bacheca", locale);
 
   const footerLinks = [
     { label: t.footer.home, type: "section" as const, hash: SECTION_IDS.home },
