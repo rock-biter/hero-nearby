@@ -5,7 +5,7 @@ import { SECTION_IDS } from "@/lib/sections";
 import { socialLinks } from "@/lib/social";
 import logoImage from "/logo.webp";
 
-export const Footer = () => {
+export const Footer = ({ showGame = true }: { showGame?: boolean } = {}) => {
   const { locale, t } = useTranslation();
   const homePath = localePath("/", locale);
   const gamePath = localePath("/game", locale);
@@ -105,20 +105,22 @@ export const Footer = () => {
           </div>
         </div>
       </div>
-      <div
-        style={{ backgroundImage: "url('/game-background.avif')" }}
-        className="bg-cover bg-center h-[580px] md:h-[780px] relative -mx-4"
-      >
-        <Link
-          to={gamePath}
-          aria-label={t.footer.playGame}
-          className="mx-auto absolute top-[72%] md:top-[72%] left-[60%] -translate-x-1/2 -translate-y-1/2 mb-8 block w-32 md:w-44 aspect-769/324 bg-contain bg-center bg-no-repeat transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-foreground"
-          style={{
-            backgroundImage: "url('/game/ui/play.png')",
-            imageRendering: "pixelated",
-          }}
-        />
-      </div>
+      {showGame && (
+        <div
+          style={{ backgroundImage: "url('/game-background.avif')" }}
+          className="bg-cover bg-center h-[580px] md:h-[780px] relative -mx-4"
+        >
+          <Link
+            to={gamePath}
+            aria-label={t.footer.playGame}
+            className="mx-auto absolute top-[72%] md:top-[72%] left-[60%] -translate-x-1/2 -translate-y-1/2 mb-8 block w-32 md:w-44 aspect-769/324 bg-contain bg-center bg-no-repeat transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-foreground"
+            style={{
+              backgroundImage: "url('/game/ui/play.png')",
+              imageRendering: "pixelated",
+            }}
+          />
+        </div>
+      )}
     </footer>
   );
 };

@@ -70,7 +70,7 @@ export const AboutUs = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="hidden mt-16  flex-col sm:flex-row justify-center gap-4">
+        <div className="flex mt-16  flex-col sm:flex-row justify-center gap-4">
           <Button variant="comic" size="comic" asChild>
             <Link to={localePath("/manifesto", locale)}>
               {t.aboutUs.ctaButton}

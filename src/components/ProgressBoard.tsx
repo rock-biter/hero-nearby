@@ -28,12 +28,13 @@ const NES = {
 
 type AreaId = "ente" | "workshop" | "social" | "bandi" | "tool" | "consulenze";
 
-type QuestStatus =
-  | "in-corso"
-  | "in-attesa"
-  | "non-iniziata"
-  | "completata"
-  | "completata-ko";
+type QuestStatus = "in-corso" | "da-fare" | "completata";
+
+const STATUS_BAND: Record<QuestStatus, string> = {
+  completata: NES.green,
+  "in-corso": NES.yellow,
+  "da-fare": NES.darkStone,
+};
 
 const AREA_ORDER: AreaId[] = [
   "ente",
@@ -57,20 +58,6 @@ const AREA_THEME: Record<
   bandi: { color: NES.red, dark: "#8a1f22" },
   tool: { color: NES.purple, dark: "#6a2a8f" },
   consulenze: { color: NES.sky, dark: "#2a7bb3" },
-};
-
-const STATUS_THEME: Record<
-  QuestStatus,
-  {
-    bg: string;
-    fg: string;
-  }
-> = {
-  "in-corso": { bg: NES.yellow, fg: NES.black },
-  "in-attesa": { bg: NES.stone, fg: NES.black },
-  "non-iniziata": { bg: NES.darkStone, fg: NES.cream },
-  completata: { bg: NES.green, fg: NES.black },
-  "completata-ko": { bg: NES.red, fg: NES.cream },
 };
 
 const HERO_SPRITE = `
@@ -357,33 +344,6 @@ function StatBadge({
   );
 }
 
-function StatusChip({
-  label,
-  status,
-}: Readonly<{
-  label: string;
-  status: QuestStatus;
-}>) {
-  const theme = STATUS_THEME[status];
-
-  return (
-    <span
-      style={{
-        fontFamily: '"Press Start 2P", monospace',
-        fontSize: 8,
-        background: theme.bg,
-        color: theme.fg,
-        padding: "4px 6px",
-        boxShadow: `2px 2px 0 ${NES.black}`,
-        letterSpacing: 1,
-        whiteSpace: "nowrap",
-      }}
-    >
-      {label}
-    </span>
-  );
-}
-
 export function ProgressBoard() {
   const { t } = useTranslation();
   const progress = t.progress;
@@ -393,13 +353,6 @@ export function ProgressBoard() {
     const area = progress.areas[areaId];
     const theme = AREA_THEME[areaId];
     const areaQuests = quests.filter((quest) => quest.area === areaId);
-    const average = areaQuests.length
-      ? Math.round(
-          areaQuests.reduce((sum, quest) => sum + quest.progress, 0) /
-            areaQuests.length,
-        )
-      : 0;
-    const totalXp = areaQuests.reduce((sum, quest) => sum + quest.xp, 0);
 
     return {
       ...area,
@@ -407,13 +360,8 @@ export function ProgressBoard() {
       color: theme.color,
       dark: theme.dark,
       quests: areaQuests,
-      average,
     };
   });
-
-  const inProgressCount = quests.filter(
-    (quest) => quest.status === "in-corso",
-  ).length;
 
   return (
     <main
@@ -461,67 +409,54 @@ export function ProgressBoard() {
       <section className="px-4 py-10 md:px-6 md:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mt-10">
+            <div
+              className="mb-6 text-base md:text-lg"
+              style={{
+                fontFamily: '"Press Start 2P", monospace',
+                color: NES.black,
+                letterSpacing: 2,
+                textTransform: "uppercase",
+              }}
+            >
+              {progress.stats.skillTree}
+            </div>
             <PixelFrame bg={NES.softPanel} border={NES.black} thickness={4}>
-              <div
-                className="mb-6 text-base md:text-lg"
-                style={{
-                  fontFamily: '"Press Start 2P", monospace',
-                  color: NES.black,
-                  letterSpacing: 2,
-                  textTransform: "uppercase",
-                }}
-              >
-                {progress.stats.skillTree}
-              </div>
-
               <div className="flex flex-col gap-4">
                 {areaStats.map((area) => (
                   <div
                     key={area.id}
-                    className="space-y-3 md:grid md:grid-cols-[220px_1fr_96px] md:items-center md:gap-3 md:space-y-0"
+                    className="space-y-2 md:grid md:grid-cols-[240px_1fr] md:items-center md:gap-4 md:space-y-0"
                   >
-                    <div>
+                    <a
+                      href={`#progress-area-${area.id}`}
+                      className="flex items-center justify-start md:justify-end h-full"
+                      style={{ textDecoration: "none" }}
+                    >
                       <div
-                        className="text-sm md:text-base"
+                        className="text-sm md:text-base items-center h-full align-middle flex"
                         style={{
                           fontFamily: '"Press Start 2P", monospace',
                           color: NES.black,
                           letterSpacing: 1,
                           textTransform: "uppercase",
+                          textDecoration: "underline",
+                          textDecorationStyle: "dotted",
+                          textUnderlineOffset: 4,
+                          whiteSpace: "nowrap",
                         }}
                       >
                         {area.label}
                       </div>
-                    </div>
-                    <div className="flex items-center gap-3 md:contents">
-                      <div className="flex-1">
-                        <XPBar
-                          value={area.average}
-                          max={100}
-                          color={area.color}
-                          bg={NES.nightBlue}
-                          height={16}
-                          segments={18}
-                        />
-                      </div>
-                      <a
-                        href={`#progress-area-${area.id}`}
-                        className="shrink-0"
-                        style={{
-                          fontFamily: '"Press Start 2P", monospace',
-                          fontSize: 10,
-                          background: NES.yellow,
-                          color: NES.black,
-                          padding: "8px 12px",
-                          textAlign: "center",
-                          boxShadow: `2px 2px 0 ${NES.black}`,
-                          textDecoration: "none",
-                          textTransform: "uppercase",
-                          minWidth: 72,
-                        }}
-                      >
-                        {progress.stats.jumpToArea}
-                      </a>
+                    </a>
+                    <div className="flex-1">
+                      <XPBar
+                        value={area.quests.length}
+                        max={10}
+                        color={area.color}
+                        bg={NES.nightBlue}
+                        height={16}
+                        segments={10}
+                      />
                     </div>
                   </div>
                 ))}
@@ -609,28 +544,32 @@ export function ProgressBoard() {
 
                 <div className="flex flex-col gap-3">
                   {area.quests.map((quest) => {
-                    const isBandi = quest.deadline != null;
+                    const status = quest.status as QuestStatus;
+                    const isBandi = "deadline" in quest;
                     const isXpStyle =
                       quest.area === "workshop" || quest.area === "tool";
+                    const isDone = status === "completata";
+                    const bandColor = STATUS_BAND[status];
 
                     return (
                       <div
                         key={`${quest.area}-${quest.title}`}
                         style={{
-                          background: NES.softCard,
+                          background: isDone ? "#f5f5f3" : NES.softCard,
                           padding: 12,
                           boxShadow:
                             "inset 0 0 0 2px #0c0c0c, 3px 3px 0 rgba(0,0,0,0.12)",
-                          borderLeft: `6px solid ${area.color}`,
+                          borderLeft: `10px solid ${bandColor}`,
+                          filter: isDone ? "saturate(0.5)" : "none",
                         }}
                       >
-                        <div className="mb-3">
+                        <div className={isDone ? "mb-2" : "mb-3"}>
                           <div
-                            className="mb-2 text-sm md:text-base"
+                            className="mb-2 text-sm md:text-xl font-bold"
                             style={{
-                              fontFamily: '"Press Start 2P", monospace',
                               color: NES.black,
-                              lineHeight: 1.5,
+                              lineHeight: 1.4,
+                              opacity: isDone ? 0.7 : 1,
                             }}
                           >
                             {quest.title}
@@ -640,7 +579,7 @@ export function ProgressBoard() {
                             style={{
                               fontFamily: '"DM Sans", sans-serif',
                               color: NES.black,
-                              opacity: 0.86,
+                              opacity: isDone ? 0.65 : 0.86,
                               lineHeight: 1.25,
                             }}
                           >
@@ -648,38 +587,64 @@ export function ProgressBoard() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
-                          <div className="flex-1">
-                            {isXpStyle ? (
-                              <XPBar
-                                value={quest.progress}
-                                max={100}
-                                color={area.color}
-                                bg={NES.nightBlue}
-                                height={12}
-                                segments={16}
-                              />
-                            ) : (
-                              <HPBar
-                                value={quest.progress}
-                                max={100}
-                                color={area.color}
-                                bg={isBandi ? "#2a0a0a" : "#1f1408"}
-                                height={12}
-                                segments={isBandi ? 15 : 12}
-                              />
-                            )}
+                        {isDone ? (
+                          <div className="flex justify-end">
+                            <span
+                              style={{
+                                fontFamily: '"Press Start 2P", monospace',
+                                fontSize: 8,
+                                background: bandColor,
+                                color: NES.black,
+                                padding: "4px 6px",
+                                boxShadow: `2px 2px 0 ${NES.black}`,
+                                letterSpacing: 1,
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              {progress.statuses[status]}
+                            </span>
                           </div>
-                          <div className="shrink-0">
-                            <StatusChip
-                              label={progress.statuses[quest.status]}
-                              status={quest.status}
-                            />
+                        ) : (
+                          <div className="flex items-center gap-3">
+                            <div className="flex-1">
+                              {isXpStyle ? (
+                                <XPBar
+                                  value={quest.progress}
+                                  max={100}
+                                  color={area.color}
+                                  bg={NES.nightBlue}
+                                  height={12}
+                                  segments={16}
+                                />
+                              ) : (
+                                <HPBar
+                                  value={quest.progress}
+                                  max={100}
+                                  color={area.color}
+                                  bg={isBandi ? "#2a0a0a" : "#1f1408"}
+                                  height={12}
+                                  segments={isBandi ? 15 : 12}
+                                />
+                              )}
+                            </div>
+                            <div
+                              className="shrink-0"
+                              style={{
+                                fontFamily: '"Press Start 2P", monospace',
+                                fontSize: 8,
+                                color: NES.black,
+                                letterSpacing: 1,
+                                whiteSpace: "nowrap",
+                                opacity: 0.65,
+                              }}
+                            >
+                              {progress.statuses[status]}
+                            </div>
                           </div>
+                        )}
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
                 </div>
               </PixelFrame>
             </div>
@@ -747,7 +712,7 @@ export function ProgressBoard() {
         </div>
       </section>
 
-      <Footer />
+      <Footer showGame={false} />
     </main>
   );
 }
