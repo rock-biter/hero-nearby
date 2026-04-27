@@ -55,6 +55,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 		<html lang='it'>
 			<head>
 				<HeadContent />
+				<script async src='https://vibej.am/2026/widget.js' />
 			</head>
 			<body>
 				<TooltipProvider>{children}</TooltipProvider>
