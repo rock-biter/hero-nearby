@@ -11,9 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
-import { Route as Char123LocaleChar125ManifestoRouteImport } from './routes/{-$locale}/manifesto'
-import { Route as Char123LocaleChar125GameRouteImport } from './routes/{-$locale}/game'
-import { Route as Char123LocaleChar125BachecaRouteImport } from './routes/{-$locale}/bacheca'
 
 const Char123LocaleChar125RouteRoute =
   Char123LocaleChar125RouteRouteImport.update({
@@ -27,67 +24,25 @@ const Char123LocaleChar125IndexRoute =
     path: '/',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const Char123LocaleChar125ManifestoRoute =
-  Char123LocaleChar125ManifestoRouteImport.update({
-    id: '/manifesto',
-    path: '/manifesto',
-    getParentRoute: () => Char123LocaleChar125RouteRoute,
-  } as any)
-const Char123LocaleChar125GameRoute =
-  Char123LocaleChar125GameRouteImport.update({
-    id: '/game',
-    path: '/game',
-    getParentRoute: () => Char123LocaleChar125RouteRoute,
-  } as any)
-const Char123LocaleChar125BachecaRoute =
-  Char123LocaleChar125BachecaRouteImport.update({
-    id: '/bacheca',
-    path: '/bacheca',
-    getParentRoute: () => Char123LocaleChar125RouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
-  '/{-$locale}/bacheca': typeof Char123LocaleChar125BachecaRoute
-  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
-  '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesByTo {
-  '/{-$locale}/bacheca': typeof Char123LocaleChar125BachecaRoute
-  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
-  '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
-  '/{-$locale}/bacheca': typeof Char123LocaleChar125BachecaRoute
-  '/{-$locale}/game': typeof Char123LocaleChar125GameRoute
-  '/{-$locale}/manifesto': typeof Char123LocaleChar125ManifestoRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/{-$locale}'
-    | '/{-$locale}/bacheca'
-    | '/{-$locale}/game'
-    | '/{-$locale}/manifesto'
-    | '/{-$locale}/'
+  fullPaths: '/{-$locale}' | '/{-$locale}/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/{-$locale}/bacheca'
-    | '/{-$locale}/game'
-    | '/{-$locale}/manifesto'
-    | '/{-$locale}'
-  id:
-    | '__root__'
-    | '/{-$locale}'
-    | '/{-$locale}/bacheca'
-    | '/{-$locale}/game'
-    | '/{-$locale}/manifesto'
-    | '/{-$locale}/'
+  to: '/{-$locale}'
+  id: '__root__' | '/{-$locale}' | '/{-$locale}/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -110,42 +65,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/manifesto': {
-      id: '/{-$locale}/manifesto'
-      path: '/manifesto'
-      fullPath: '/{-$locale}/manifesto'
-      preLoaderRoute: typeof Char123LocaleChar125ManifestoRouteImport
-      parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
-    '/{-$locale}/game': {
-      id: '/{-$locale}/game'
-      path: '/game'
-      fullPath: '/{-$locale}/game'
-      preLoaderRoute: typeof Char123LocaleChar125GameRouteImport
-      parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
-    '/{-$locale}/bacheca': {
-      id: '/{-$locale}/bacheca'
-      path: '/bacheca'
-      fullPath: '/{-$locale}/bacheca'
-      preLoaderRoute: typeof Char123LocaleChar125BachecaRouteImport
-      parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
   }
 }
 
 interface Char123LocaleChar125RouteRouteChildren {
-  Char123LocaleChar125BachecaRoute: typeof Char123LocaleChar125BachecaRoute
-  Char123LocaleChar125GameRoute: typeof Char123LocaleChar125GameRoute
-  Char123LocaleChar125ManifestoRoute: typeof Char123LocaleChar125ManifestoRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
-    Char123LocaleChar125BachecaRoute: Char123LocaleChar125BachecaRoute,
-    Char123LocaleChar125GameRoute: Char123LocaleChar125GameRoute,
-    Char123LocaleChar125ManifestoRoute: Char123LocaleChar125ManifestoRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   }
 

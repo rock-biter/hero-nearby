@@ -23,19 +23,6 @@ export const Route = createRootRoute({
 		links: [
 			{ rel: 'stylesheet', href: appCss },
 			{
-				rel: 'preload',
-				href: '/poster.webp',
-				as: 'image',
-				type: 'image/webp',
-				fetchPriority: 'high',
-			},
-			{
-				rel: 'preload',
-				href: '/logo.webp',
-				as: 'image',
-				type: 'image/webp',
-			},
-			{
 				rel: 'apple-touch-icon',
 				sizes: '180x180',
 				href: '/apple-touch-icon.png',
@@ -53,10 +40,6 @@ export const Route = createRootRoute({
 				href: '/favicon-16x16.png',
 			},
 			{ rel: 'manifest', href: '/site.webmanifest' },
-			{ rel: 'preconnect', href: 'https://i.ytimg.com' },
-			{ rel: 'dns-prefetch', href: 'https://i.ytimg.com' },
-			{ rel: 'preconnect', href: 'https://vibej.am' },
-			{ rel: 'dns-prefetch', href: 'https://vibej.am' },
 		],
 	}),
 	notFoundComponent: NotFound,
