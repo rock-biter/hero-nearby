@@ -3,16 +3,12 @@ import {
 	HeadContent,
 	Outlet,
 	Scripts,
-	useParams,
 } from '@tanstack/react-router'
 import { type ReactNode, Suspense } from 'react'
 import { DinoGame } from '@/components/game/DinoGame'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { DEFAULT_LOCALE } from '@/i18n/config'
-import type { Locale } from '@/i18n/translations'
-import { translations } from '@/i18n/translations'
-import { localePath, resolveLocale } from '@/i18n/utils'
 import appCss from '@/index.css?url'
+
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
@@ -54,33 +50,13 @@ function RootComponent() {
 	)
 }
 
-function useRouteLocale(): Locale {
-	const params = useParams({ strict: false, shouldThrow: false })
-	const localeParam =
-		params && 'locale' in params && typeof params.locale === 'string'
-			? params.locale
-			: undefined
-
-	return localeParam ? resolveLocale(localeParam) : DEFAULT_LOCALE
-}
-
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-	const locale = useRouteLocale()
-	const t = translations[locale]
-
 	return (
-		<html lang={locale}>
+		<html lang='it'>
 			<head>
 				<HeadContent />
-				<script async src='https://vibej.am/2026/widget.js' />
 			</head>
 			<body>
-				<a
-					href='#main-content'
-					className='sr-only border-0 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:border-2 focus:border-black focus:font-bold'
-				>
-					{t.common.skipToContent}
-				</a>
 				<TooltipProvider>{children}</TooltipProvider>
 				<Scripts />
 			</body>
@@ -89,9 +65,6 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 }
 
 function NotFound() {
-	const locale = useRouteLocale()
-	const t = translations[locale]
-
 	return (
 		<div
 			className='relative flex h-dvh flex-col-reverse overflow-hidden'
@@ -99,18 +72,18 @@ function NotFound() {
 		>
 			<div className='fixed w-full top-[20%] md:top-20 z-20 flex flex-col items-end md:items-center justify-between px-2 py-4'>
 				<h1 className="font-['Press_Start_2P'] text-4xl text-white drop-shadow-md md:text-8xl">
-					{t.common.notFound}
+					404
 				</h1>
 				<a
-					href={localePath('/', locale)}
+					href='/'
 					className="font-['Press_Start_2P'] text-sm text-white underline drop-shadow-md hover:text-yellow-200 md:text-lg"
 				>
-					{t.common.backToHome}
+					Home
 				</a>
 			</div>
 			<div className='relative z-10 mt-auto'>
 				<Suspense fallback={null}>
-					<DinoGame fullscreen locale={locale} />
+					<DinoGame fullscreen locale='it' />
 				</Suspense>
 			</div>
 		</div>
