@@ -9,7 +9,7 @@ export const en: Translations = {
   nav: {
     aboutUs: "ABOUT US",
     workshops: "WORKSHOPS",
-    progress: "PROGRESS",
+    progress: "PUBLIC BOARD",
     videos: "VIDEOS",
     contact: "CONTACT",
     followUs: "FOLLOW US",
@@ -133,7 +133,7 @@ export const en: Translations = {
     home: "Home",
     aboutUs: "About Us",
     workshops: "Workshops",
-    progress: "Progress",
+    progress: "Public board",
     videos: "Videos",
     contact: "Contact",
     playGame: "Play",
@@ -200,13 +200,13 @@ export const en: Translations = {
   },
   progress: {
     seo: {
-      title: "Progress | Informatici di Quartiere",
+      title: "Public board | Informatici di Quartiere",
       description:
         "A public board of projects, workshops, grants and tools the association is actively moving forward.",
     },
     hero: {
       eyebrow: "PUBLIC BOARD",
-      title: "PROGRESS",
+      title: "PUBLIC BOARD",
       subtitle:
         "Open missions for the neighborhood. A public board showing where the association is making concrete progress.",
       notice:

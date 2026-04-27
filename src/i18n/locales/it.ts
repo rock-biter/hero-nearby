@@ -7,7 +7,7 @@ export const it = {
   nav: {
     aboutUs: "CHI SIAMO",
     workshops: "WORKSHOP",
-    progress: "ATTIVITÀ IN CORSO",
+    progress: "BACHECA PUBBLICA",
     videos: "VIDEO",
     contact: "CONTATTI",
     followUs: "SEGUICI",
@@ -131,7 +131,7 @@ export const it = {
     home: "Home",
     aboutUs: "Chi Siamo",
     workshops: "Workshop",
-    progress: "Progressi",
+    progress: "Bacheca pubblica",
     videos: "Video",
     contact: "Contatti",
     playGame: "Gioca",
@@ -198,13 +198,13 @@ export const it = {
   },
   progress: {
     seo: {
-      title: "I Progressi | Informatici di Quartiere",
+      title: "Bacheca pubblica | Informatici di Quartiere",
       description:
         "Una bacheca pubblica dei progetti, workshop, bandi e strumenti su cui l'associazione sta lavorando.",
     },
     hero: {
       eyebrow: "BACHECA PUBBLICA",
-      title: "PROGRESS BOARD",
+      title: "BACHECA",
       subtitle:
         "Una bacheca pubblica per mostrare dove l'associazione sta avanzando davvero.",
       notice:
