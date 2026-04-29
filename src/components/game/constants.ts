@@ -32,7 +32,7 @@ export interface SpritesheetConfig {
 }
 
 export const PLAYER_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/main.png",
+  url: "/game/sprite/main.avif",
   columns: 6,
   rows: 4,
   animations: {
@@ -44,7 +44,7 @@ export const PLAYER_SPRITE: SpritesheetConfig = {
 };
 
 export const PRINTER_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/print.png",
+  url: "/game/sprite/print.avif",
   columns: 2,
   rows: 1,
   animations: {
@@ -54,7 +54,7 @@ export const PRINTER_SPRITE: SpritesheetConfig = {
 };
 
 export const CABLES_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/cables.png",
+  url: "/game/sprite/cables.avif",
   columns: 3,
   rows: 1,
   animations: {
@@ -64,7 +64,7 @@ export const CABLES_SPRITE: SpritesheetConfig = {
 };
 
 export const BOSS_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/boss.png",
+  url: "/game/sprite/boss.avif",
   columns: 2,
   rows: 1,
   animations: {
@@ -74,7 +74,7 @@ export const BOSS_SPRITE: SpritesheetConfig = {
 };
 
 export const ELDER_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/elder.png",
+  url: "/game/sprite/elder.avif",
   columns: 2,
   rows: 2,
   animations: {
@@ -84,7 +84,7 @@ export const ELDER_SPRITE: SpritesheetConfig = {
 };
 
 export const ELDER_FEMALE_SPRITE: SpritesheetConfig = {
-  url: "/game/sprite/elder-female.png",
+  url: "/game/sprite/elder-female.avif",
   columns: 2,
   rows: 2,
   animations: {
